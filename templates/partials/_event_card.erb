@@ -1,0 +1,40 @@
+<%- rows = site.results_for_event(e['id']) -%>
+        <article class="card event-card" id="<%= h e['id'] %>">
+          <div class="tags">
+<%- if e['level'] -%>
+            <span class="badge"><%= h e['level'] %></span>
+<%- end -%>
+<%- if e['organisedByClub'] -%>
+            <span class="badge badge--neutral">Organizado por el club</span>
+<%- end -%>
+          </div>
+          <h3><%= h e['name'] %></h3>
+          <p class="event-meta"><span><%= h [e['city'], e['region']].compact.join(', ') %></span><time datetime="<%= h e['date'] %>"><%= h date(e['date']) %></time><% if show_results && rows.any? %><%= medal_summary(site.medals(rows), empty: '') %><% end %></p>
+<%- if e['notes'] -%>
+          <p><%= h e['notes'] %></p>
+<%- end -%>
+<%- if e['stats'] -%>
+<%- labels = { 'athletes' => 'atletas', 'clubs' => 'clubes', 'spectators' => 'espectadores' } -%>
+          <p class="event-stats"><% labels.each do |k, lbl| %><% if e['stats'][k] %><span><%= e['stats'][k] %> <%= lbl %></span><% end %><% end %></p>
+<%- end -%>
+<%- if e['chronicle'] -%>
+          <div class="chronicle">
+<%- e['chronicle'].split(/\n{2,}/).each do |para| -%>
+            <p><%= h para %></p>
+<%- end -%>
+          </div>
+<%- end -%>
+<%- if Array(e['photos']).any? -%>
+          <ul class="photos">
+<%- e['photos'].each do |ph| -%>
+            <li><img src="<%= h img(ph['file']) %>" alt="<%= h ph['alt'] %>" loading="lazy"></li>
+<%- end -%>
+          </ul>
+<%- end -%>
+<%- if show_results -%>
+<%= partial('event_results', e: e) %>
+<%- end -%>
+<%- if e['resultsUrl'] -%>
+          <p class="more"><a class="link-arrow" href="<%= h e['resultsUrl'] %>" rel="noopener">Resultados oficiales<span class="visually-hidden"> de <%= h e['name'] %></span></a></p>
+<%- end -%>
+        </article>

@@ -1,0 +1,12 @@
+    <header class="page-header">
+      <div class="container">
+<%- if defined?(eyebrow) && eyebrow -%>
+        <span class="eyebrow"><%= h eyebrow %></span>
+<%- end -%>
+        <h1><%= h heading %></h1>
+<%- if defined?(lead) && lead -%>
+        <p class="lead"><%= h lead %></p>
+<%- end -%>
+<%= defined?(extra) && extra ? extra : '' %>
+      </div>
+    </header>

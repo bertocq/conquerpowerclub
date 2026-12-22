@@ -1,0 +1,100 @@
+<%-
+  a = s[:athlete]
+  extra = +''
+  extra << %(        <p><span class="badge badge--draft">Borrador: sin consentimiento</span></p>\n) if site.draft_badge?(a)
+  meta = [years_label(a), (class_label(s[:weight_class]) if s[:weight_class]), "#{s[:competitions]} #{s[:competitions] == 1 ? 'competición' : 'competiciones'}"].compact.join(' · ')
+  extra << %(        <p class="muted">#{h meta}</p>\n)
+  links = [%(<a href="#{h u('atletas.html')}">← Todos los atletas</a>)]
+  links << %(<a href="#{h a['openpowerlifting']}" rel="noopener">OpenPowerlifting</a>) if a['openpowerlifting']
+  links << %(<a href="#{h instagram_url(a['instagram'])}" rel="noopener">Instagram @#{h a['instagram']}</a>) if a['instagram']
+  extra << %(        <p class="inline-links">#{links.join(' ')}</p>)
+-%>
+<%= partial('page_header', eyebrow: site.active?(a) ? 'Atleta en activo' : 'Ha pasado por el club', heading: a['name'], extra: extra) %>
+
+<%- if a['bio'] || Array(a['photos']).any? -%>
+    <section class="section">
+      <div class="container">
+<%- if a['bio'] -%>
+        <div class="prose">
+<%- a['bio'].split(/\n{2,}/).each do |para| -%>
+          <p><%= h para %></p>
+<%- end -%>
+        </div>
+<%- end -%>
+<%- if Array(a['photos']).any? -%>
+        <ul class="photos">
+<%- a['photos'].each do |ph| -%>
+          <li><img src="<%= h img(ph['file']) %>" alt="<%= h ph['alt'] %>" loading="lazy"></li>
+<%- end -%>
+        </ul>
+<%- end -%>
+      </div>
+    </section>
+<%- end -%>
+
+    <section class="section section--alt">
+      <div class="container">
+        <h2>Mejores marcas</h2>
+        <dl class="bests">
+<%- Site::LIFTS.each do |l| -%>
+<%- b = s[:bests][l] -%>
+          <div class="card<%= ' is-total' if l == 'total' %>">
+            <dt><%= h Site::LIFT_LABELS[l] %></dt>
+            <dd><%= h kg(b && b[:value]) %></dd>
+<%- if b -%>
+            <dd class="where"><%= h best_note(b) %></dd>
+<%- end -%>
+          </div>
+<%- end -%>
+        </dl>
+        <h2 class="section-sub">Medallero</h2>
+        <p><%= medal_summary(s[:medals], empty: 'Sin medallas todavía') %></p>
+<%- if s[:medals]['trophies'].any? -%>
+        <p><span aria-hidden="true">🏆</span> <%= h s[:medals]['trophies'].join(' · ') %></p>
+<%- end -%>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Historial de competición</h2>
+<%- if s[:results].empty? -%>
+        <p class="muted">Sin competiciones registradas todavía.</p>
+<%- else -%>
+        <div class="table-wrap table-compact">
+          <table>
+            <caption>Competiciones de <%= h a['name'] %> con el club</caption>
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Competición</th>
+                <th scope="col">Categoría</th>
+                <th scope="col" class="num">Peso corp.</th>
+                <th scope="col" class="num">Sentadilla</th>
+                <th scope="col" class="num">Press banca</th>
+                <th scope="col" class="num">Peso muerto</th>
+                <th scope="col" class="num">Total</th>
+                <th scope="col" class="num">Puesto</th>
+              </tr>
+            </thead>
+            <tbody>
+<%- s[:results].each do |r| -%>
+<%- e = site.event(r['eventId']) -%>
+              <tr>
+                <td><time datetime="<%= h e['date'] %>"><%= h date(e['date']) %></time></td>
+                <th scope="row"><a href="<%= h event_url(e) %>"><%= h e['name'] %></a><% if e['level'] %><span class="cell-sub"><%= h e['level'] %></span><% end %></th>
+                <td><%= h [r['division'], class_label(r['weightClass']), r['event']].compact.join(' · ') %></td>
+                <td class="num"><%= h number(r['bodyweight']) %></td>
+                <td class="num"><%= h kg(r['squat']) %></td>
+                <td class="num"><%= h kg(r['bench']) %></td>
+                <td class="num"><%= h kg(r['deadlift']) %></td>
+                <td class="num"><strong><%= h kg(r['total']) %></strong></td>
+                <td class="num"><%= h(r['place'] ? "#{r['place']}.º" : '—') %> <%= medal_icon(r['medal']) %></td>
+              </tr>
+<%- end -%>
+            </tbody>
+          </table>
+        </div>
+<%- end -%>
+      </div>
+    </section>

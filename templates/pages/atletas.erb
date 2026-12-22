@@ -1,0 +1,96 @@
+<%-
+  records = site.club_records
+  groups = site.athlete_groups
+-%>
+<%- extra = groups.any? ? %(        <nav class="jump" aria-label="En esta página">\n          <a href="#records">Récords del club</a>\n) + groups.map { |sex, _| %(          <a href="#atletas-#{sex.downcase}">#{h Site::SEX_LABEL[sex]}</a>\n) }.join + %(        </nav>) : nil -%>
+<%= partial('page_header', eyebrow: 'Nuestros atletas', heading: 'Atletas', lead: 'Gente normal que entrena fuerte. Estas son sus mejores marcas en competición oficial de la ' + config['federation']['short'] + '.', extra: extra) %>
+
+<%- if records.any? -%>
+    <section id="records" class="section">
+      <div class="container">
+        <h2>Récords del club</h2>
+        <p class="muted">Mejor marca de un atleta del club en competición oficial, por sexo y categoría de peso. El total solo cuenta en competiciones de los tres movimientos.</p>
+<%- records.group_by { |r| r[:sex] }.each do |sex, rows| -%>
+        <h3 class="section-sub"><%= h Site::SEX_LABEL[sex] %></h3>
+        <div class="table-wrap table-compact">
+          <table>
+            <caption class="visually-hidden">Récords del club · <%= h Site::SEX_LABEL[sex] %></caption>
+            <thead>
+              <tr>
+                <th scope="col">Categoría</th>
+<%- Site::LIFTS.each do |l| -%>
+                <th scope="col" class="num"><%= h Site::LIFT_LABELS[l] %></th>
+<%- end -%>
+              </tr>
+            </thead>
+            <tbody>
+<%- rows.each do |r| -%>
+              <tr>
+                <th scope="row"><%= h class_label(r[:weight_class]) %></th>
+<%- Site::LIFTS.each do |l| -%>
+<%- b = r[:bests][l] -%>
+                <td class="num"><%= partial('lift', best: b) %><% if b %><span class="cell-sub"><%= athlete_link(site.athlete(b[:athlete_id])) %></span><% end %></td>
+<%- end -%>
+              </tr>
+<%- end -%>
+            </tbody>
+          </table>
+        </div>
+<%- end -%>
+      </div>
+    </section>
+<%- end -%>
+
+    <section class="section section--alt">
+      <div class="container">
+        <h2>Todos los atletas</h2>
+<%- if groups.empty? -%>
+        <p class="muted">Pronto presentaremos a los atletas del club.</p>
+<%- else -%>
+        <p class="muted">Agrupados por categoría de peso de su última competición. Primero los atletas en activo y después quienes han pasado por el club.</p>
+<%- end -%>
+<%- groups.each do |sex, classes| -%>
+        <h3 class="section-sub" id="atletas-<%= h sex.downcase %>"><%= h Site::SEX_LABEL[sex] %></h3>
+        <div class="table-wrap table-compact">
+          <table>
+            <caption class="visually-hidden">Atletas del club · <%= h Site::SEX_LABEL[sex] %>, por categoría de peso</caption>
+            <thead>
+              <tr>
+                <th scope="col">Atleta</th>
+                <th scope="col">Años</th>
+<%- Site::LIFTS.each do |l| -%>
+                <th scope="col" class="num"><%= h Site::LIFT_LABELS[l] %></th>
+<%- end -%>
+                <th scope="col">Medallas</th>
+                <th scope="col" class="num">Compet.</th>
+                <th scope="col"><abbr title="OpenPowerlifting">OPL</abbr></th>
+              </tr>
+            </thead>
+<%- classes.each do |wc, rows| -%>
+            <tbody>
+              <tr class="group-row"><th scope="rowgroup" colspan="10"><%= wc ? h(class_label(wc)) : 'Sin categoría' %></th></tr>
+<%- rows.each do |s| -%>
+<%- a = s[:athlete] -%>
+              <tr<%= ' class="is-former"' unless site.active?(a) %>>
+                <th scope="row"><%= athlete_link(a) %></th>
+                <td><%= h years_label(a) %></td>
+<%- Site::LIFTS.each do |l| -%>
+                <td class="num"><%= partial('lift', best: s[:bests][l]) %></td>
+<%- end -%>
+                <td><%= medal_summary(s[:medals]) %></td>
+                <td class="num"><%= s[:competitions] %></td>
+                <td><% if a['openpowerlifting'] %><a href="<%= h a['openpowerlifting'] %>" rel="noopener">Ver<span class="visually-hidden"> perfil en OpenPowerlifting de <%= h a['name'] %></span></a><% else %><span class="muted">—</span><% end %></td>
+              </tr>
+<%- end -%>
+            </tbody>
+<%- end -%>
+          </table>
+        </div>
+<%- end -%>
+<%- if groups.any? -%>
+        <p class="muted legend">Pasa el ratón (o toca) sobre una marca para ver en qué competición se hizo. Años: 2025–presente = en activo.</p>
+<%- end -%>
+      </div>
+    </section>
+
+<%= partial('cta', title: '¿Quieres salir en esta página?', text: 'Ven a entrenar con nosotros y prepara tu primera competición. Te acompañamos desde el primer día.') %>

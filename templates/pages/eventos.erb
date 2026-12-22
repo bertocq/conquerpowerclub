@@ -1,0 +1,45 @@
+<%-
+  upcoming = site.upcoming_events
+  organised = site.organised_events
+  by_year = site.attended_events.group_by { |e| e['date'][0, 4] }
+  lead = organised.any? ? "#{organised.size} #{organised.size == 1 ? 'campeonato organizado' : 'campeonatos organizados'} por el club y #{site.attended_events.size} competiciones más en las que hemos levantado." : 'Competiciones en las que ha levantado el club.'
+-%>
+<%= partial('page_header', eyebrow: 'Eventos', heading: 'Organizamos y competimos', lead: lead) %>
+
+<%- if upcoming.any? -%>
+    <section class="section">
+      <div class="container">
+        <h2>Próximos eventos</h2>
+<%- upcoming.each do |e| -%>
+<%= partial('event_card', e: e, show_results: false) %>
+<%- end -%>
+      </div>
+    </section>
+<%- end -%>
+
+<%- if organised.any? -%>
+    <section class="section<%= ' section--alt' if upcoming.any? %>">
+      <div class="container">
+        <h2>Organizados por el club</h2>
+<%- organised.each do |e| -%>
+<%= partial('event_card', e: e, show_results: true) %>
+<%- end -%>
+      </div>
+    </section>
+<%- end -%>
+
+<%- if by_year.any? -%>
+    <section class="section<%= ' section--alt' unless upcoming.any? %>">
+      <div class="container">
+        <h2>Competiciones en las que hemos participado</h2>
+<%- by_year.each do |year, list| -%>
+        <h3 class="year"><%= h year %></h3>
+<%- list.each do |e| -%>
+<%= partial('event_card', e: e, show_results: true) %>
+<%- end -%>
+<%- end -%>
+      </div>
+    </section>
+<%- end -%>
+
+<%= partial('cta', title: '¿Compites con nosotros?', text: 'Si quieres competir con el club, ayudar como voluntario o colaborar en nuestro próximo campeonato, escríbenos.') %>

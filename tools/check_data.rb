@@ -1,0 +1,267 @@
+# frozen_string_literal: true
+
+# Validates the JSON files in data/. Ruby standard library only.
+#
+#   ruby tools/check_data.rb      # exit 0 if everything is fine, 1 otherwise
+#
+# build.rb runs these checks first and aborts on any error.
+
+require 'json'
+require 'date'
+
+module CheckData
+  ROOT = File.expand_path('..', __dir__)
+  DATA_DIR = File.join(ROOT, 'data')
+  IMG_DIR = File.join(ROOT, 'assets', 'img')
+
+  FILES = %w[site athletes events results locations shop sponsors].freeze
+
+  # IPF weight classes. -53 (M) and -43 (F) are only for sub-juniors and juniors.
+  WEIGHT_CLASSES = {
+    'M' => %w[-53 -59 -66 -74 -83 -93 -105 -120 120+],
+    'F' => %w[-43 -47 -52 -57 -63 -69 -76 -84 84+]
+  }.freeze
+  YOUTH_ONLY = { 'M' => '-53', 'F' => '-43' }.freeze
+  YOUTH_DIVISION = /\A(sub-?junior|junior)/i
+
+  MEDALS = [nil, 'gold', 'silver', 'bronze'].freeze
+  DATE_RE = /\A\d{4}-\d{2}-\d{2}\z/
+
+  module_function
+
+  # Returns [data_hash, errors_array]. data_hash is nil when a file does not parse.
+  def run(data_dir = DATA_DIR)
+    errors = []
+    data = {}
+    FILES.each do |name|
+      path = File.join(data_dir, "#{name}.json")
+      unless File.exist?(path)
+        errors << "#{name}.json: file not found"
+        next
+      end
+      begin
+        data[name] = JSON.parse(File.read(path))
+      rescue JSON::ParserError => e
+        errors << "#{name}.json: invalid JSON (#{e.message.lines.first&.strip})"
+      end
+    end
+    return [nil, errors] unless errors.empty?
+
+    check_site(data['site'], errors)
+    athlete_ids = check_athletes(data['athletes'], errors)
+    event_ids = check_events(data['events'], errors)
+    check_results(data['results'], data['athletes'], athlete_ids, event_ids, errors)
+    check_simple_list('locations', data['locations'], errors)
+    check_shop(data['shop'], errors)
+    check_sponsors(data['sponsors'], errors)
+    [data, errors]
+  end
+
+  def valid_date?(value)
+    return false unless value.is_a?(String) && value.match?(DATE_RE)
+
+    Date.iso8601(value)
+    true
+  rescue Date::Error
+    false
+  end
+
+  def bool?(value) = [true, false].include?(value)
+
+  def check_unique_ids(file, list, errors)
+    ids = []
+    list.each_with_index do |item, i|
+      id = item.is_a?(Hash) ? item['id'] : nil
+      if !id.is_a?(String) || id.strip.empty?
+        errors << "#{file}[#{i}]: missing \"id\""
+      elsif !id.match?(/\A[a-z0-9][a-z0-9-]*\z/)
+        errors << "#{file}: id \"#{id}\" must use only lowercase letters, digits and hyphens"
+      end
+      ids << id
+    end
+    ids.compact.tally.each { |id, n| errors << "#{file}: duplicate id \"#{id}\" (#{n} times)" if n > 1 }
+    ids.compact
+  end
+
+  def check_image(file, label, rel, errors)
+    return if rel.nil?
+
+    if !rel.is_a?(String) || rel.start_with?('/') || rel.include?('..')
+      errors << "#{file}: #{label}: image path must be relative to assets/img/ (got #{rel.inspect})"
+    elsif !File.exist?(File.join(IMG_DIR, rel))
+      errors << "#{file}: #{label}: image assets/img/#{rel} not found"
+    end
+  end
+
+  def check_photos(file, label, photos, errors)
+    unless photos.is_a?(Array)
+      errors << "#{file}: #{label}: \"photos\" must be an array"
+      return
+    end
+    photos.each_with_index do |ph, i|
+      unless ph.is_a?(Hash) && ph['file'].is_a?(String) && ph['alt'].is_a?(String) && !ph['alt'].strip.empty?
+        errors << "#{file}: #{label}: photos[#{i}] needs \"file\" and a non-empty \"alt\""
+        next
+      end
+      check_image(file, "#{label} photos[#{i}]", ph['file'], errors)
+    end
+  end
+
+  def check_site(site, errors)
+    unless site.is_a?(Hash)
+      errors << 'site.json: must be an object'
+      return
+    end
+    %w[name tagline description hqCity instagramHandle].each do |k|
+      errors << "site.json: \"#{k}\" is required" unless site[k].is_a?(String) && !site[k].empty?
+    end
+    if site['whatsappNumber'] && !site['whatsappNumber'].to_s.match?(/\A\d{8,15}\z/)
+      errors << 'site.json: "whatsappNumber" must be digits only in international format (e.g. "34600000000") or null'
+    end
+    if site['email'] && !site['email'].to_s.match?(/\A[^@\s]+@[^@\s]+\.[^@\s]+\z/)
+      errors << 'site.json: "email" is not a valid address'
+    end
+    pricing = site['pricing']
+    unless pricing.is_a?(Hash) && %w[kitMin kitMax aepLicence firstCompAep3].all? { |k| pricing[k].is_a?(Numeric) }
+      errors << 'site.json: "pricing" needs numeric kitMin, kitMax, aepLicence and firstCompAep3'
+    end
+  end
+
+  def check_athletes(list, errors)
+    unless list.is_a?(Array)
+      errors << 'athletes.json: must be an array'
+      return []
+    end
+
+    ids = check_unique_ids('athletes.json', list, errors)
+    list.each do |a|
+      next unless a.is_a?(Hash)
+
+      tag = "athletes.json: \"#{a['id']}\""
+      errors << "#{tag}: \"name\" is required" unless a['name'].is_a?(String) && !a['name'].strip.empty?
+      errors << "#{tag}: \"sex\" must be \"M\" or \"F\"" unless %w[M F].include?(a['sex'])
+      errors << "#{tag}: \"startYear\" must be a year" unless a['startYear'].is_a?(Integer)
+      unless a['endYear'].nil? || a['endYear'].is_a?(Integer)
+        errors << "#{tag}: \"endYear\" must be a year or null (null = active)"
+      end
+      if a['startYear'].is_a?(Integer) && a['endYear'].is_a?(Integer) && a['endYear'] < a['startYear']
+        errors << "#{tag}: \"endYear\" is before \"startYear\""
+      end
+      %w[listed profile].each do |k|
+        errors << "#{tag}: \"#{k}\" must be true or false" unless bool?(a[k])
+      end
+      if a['profile'] == true && a['listed'] != true
+        errors << "#{tag}: \"profile\": true requires \"listed\": true"
+      end
+      if a['instagram'] && !a['instagram'].to_s.match?(/\A[A-Za-z0-9._]+\z/)
+        errors << "#{tag}: \"instagram\" must be the handle only, without @ or URL"
+      end
+      errors << "#{tag}: \"bio\" must be text or null" unless a['bio'].nil? || a['bio'].is_a?(String)
+      check_photos('athletes.json', "\"#{a['id']}\"", a['photos'] || [], errors)
+      %w[active publish].each do |old|
+        errors << "#{tag}: field \"#{old}\" is no longer used (use endYear / listed / profile)" if a.key?(old)
+      end
+    end
+    ids
+  end
+
+  def check_events(list, errors)
+    unless list.is_a?(Array)
+      errors << 'events.json: must be an array'
+      return []
+    end
+
+    ids = check_unique_ids('events.json', list, errors)
+    list.each do |e|
+      next unless e.is_a?(Hash)
+
+      tag = "events.json: \"#{e['id']}\""
+      errors << "#{tag}: \"name\" is required" unless e['name'].is_a?(String) && !e['name'].empty?
+      errors << "#{tag}: \"date\" must be a valid YYYY-MM-DD date (got #{e['date'].inspect})" unless valid_date?(e['date'])
+      errors << "#{tag}: \"organisedByClub\" must be true or false" unless bool?(e['organisedByClub'])
+      check_photos('events.json', "\"#{e['id']}\"", e['photos'] || [], errors)
+      stats = e['stats']
+      unless stats.nil? || (stats.is_a?(Hash) && stats.values.all? { |v| v.nil? || v.is_a?(Integer) })
+        errors << "#{tag}: \"stats\" must be null or {athletes, clubs, spectators} with whole numbers"
+      end
+    end
+    ids
+  end
+
+  def check_results(list, athletes, athlete_ids, event_ids, errors)
+    return errors << 'results.json: must be an array' unless list.is_a?(Array)
+
+    sex_of = athletes.to_h { |a| [a['id'], a['sex']] }
+    seen = Hash.new(0)
+    list.each_with_index do |r, i|
+      tag = "results.json[#{i}] (#{r['athleteId']} @ #{r['eventId']})"
+      errors << "#{tag}: eventId \"#{r['eventId']}\" not found in events.json" unless event_ids.include?(r['eventId'])
+      errors << "#{tag}: athleteId \"#{r['athleteId']}\" not found in athletes.json" unless athlete_ids.include?(r['athleteId'])
+      seen[[r['athleteId'], r['eventId'], r['event']]] += 1
+
+      lifts = r.values_at('squat', 'bench', 'deadlift')
+      (lifts + [r['total'], r['bodyweight']]).each do |v|
+        errors << "#{tag}: lifts, total and bodyweight must be numbers or null" unless v.nil? || v.is_a?(Numeric)
+      end
+      if r['event'].to_s.upcase == 'SBD' && lifts.all? { |v| v.is_a?(Numeric) } && r['total'].is_a?(Numeric) &&
+         (lifts.sum - r['total']).abs > 0.001
+        errors << "#{tag}: total #{r['total']} != squat + bench + deadlift (#{lifts.sum})"
+      end
+      errors << "#{tag}: \"medal\" must be gold, silver, bronze or null" unless MEDALS.include?(r['medal'])
+      errors << "#{tag}: \"trophies\" must be an array" unless r['trophies'].nil? || r['trophies'].is_a?(Array)
+
+      wc = r['weightClass']
+      sex = sex_of[r['athleteId']]
+      next if wc.nil? || sex.nil?
+
+      if !WEIGHT_CLASSES[sex].include?(wc)
+        errors << "#{tag}: weightClass \"#{wc}\" is not an IPF class for sex #{sex} " \
+                  "(valid: #{WEIGHT_CLASSES[sex].join(', ')})"
+      elsif wc == YOUTH_ONLY[sex] && !r['division'].to_s.match?(YOUTH_DIVISION)
+        errors << "#{tag}: weightClass \"#{wc}\" is only for sub-junior/junior, but division is #{r['division'].inspect}"
+      end
+    end
+    seen.each { |k, n| errors << "results.json: duplicate result for #{k[0]} @ #{k[1]} (#{k[2]})" if n > 1 }
+  end
+
+  def check_simple_list(file, list, errors)
+    return errors << "#{file}.json: must be an array" unless list.is_a?(Array)
+
+    check_unique_ids("#{file}.json", list, errors)
+  end
+
+  def check_shop(list, errors)
+    return errors << 'shop.json: must be an array' unless list.is_a?(Array)
+
+    check_unique_ids('shop.json', list, errors)
+    list.each do |s|
+      tag = "\"#{s['id']}\""
+      errors << "shop.json: #{tag}: \"status\" must be \"on-sale\" or \"past\"" unless %w[on-sale past].include?(s['status'])
+      check_image('shop.json', tag, s['image'], errors)
+    end
+  end
+
+  def check_sponsors(obj, errors)
+    unless obj.is_a?(Hash) && obj['sponsors'].is_a?(Array) && obj['tiers'].is_a?(Array)
+      return errors << 'sponsors.json: must be an object with "tiers" and "sponsors" arrays'
+    end
+
+    check_unique_ids('sponsors.json (tiers)', obj['tiers'], errors)
+    check_unique_ids('sponsors.json (sponsors)', obj['sponsors'], errors)
+    obj['sponsors'].each do |s|
+      check_image('sponsors.json', "\"#{s['id']}\"", s['logo'], errors)
+      errors << "sponsors.json: \"#{s['id']}\": \"visible\" must be true or false" unless bool?(s['visible'])
+    end
+  end
+end
+
+if $PROGRAM_NAME == __FILE__
+  _data, errors = CheckData.run
+  if errors.empty?
+    puts 'Data OK: all checks passed.'
+  else
+    warn "Data check failed with #{errors.size} error(s):"
+    errors.each { |e| warn "  - #{e}" }
+    exit 1
+  end
+end

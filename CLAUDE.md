@@ -1,0 +1,85 @@
+# Conquer Power Club website: notes for AI sessions
+
+Static website for an amateur powerlifting club (AEP/IPF, HQ Oviedo). Site text is Spanish (Spain); code,
+comments and this file are English.
+
+## Hard rules
+
+- **No Node.js, no npm, no gems.** Ruby standard library only (`erb`, `json`, `date`, `fileutils`). Output is plain
+  HTML + CSS. No JavaScript unless truly necessary (currently none).
+- **Never publish profile data without consent.** An athlete's own page, bio, photos and Instagram only appear with
+  `"profile": true`, which the club sets only after written consent (guardian consent for minors).
+  `"listed": false` removes the athlete and all their results from the public site.
+- **Never publish a draft.** `ruby build.rb --draft` writes to `tmp/preview/` (gitignored). Never copy it into `docs/`.
+- All internal links are **relative** (use the `u()` / `img()` helpers). The site must work opened via `file://`
+  and under the GitHub Pages sub-path `/conquerpowerclub/`. Never write `href="/..."`.
+- HTML-escape every data value in templates with `h(...)`. Only helper output that is already escaped
+  (`athlete_link`, `medal_summary`, `medal_icon`, `partial`) is printed raw.
+- Research notes and raw research data live outside this repo; never copy them in.
+
+## Commands
+
+```bash
+ruby tools/check_data.rb   # validate data/ (exit 1 with clear messages on error)
+ruby build.rb              # check data, then regenerate docs/ from scratch (this is what GitHub Pages serves)
+ruby build.rb --draft      # tmp/preview/: ALL athletes incl. no consent, yellow banner, noindex, "Borrador" badges
+BUILD_DATE=2026-01-01 ruby build.rb   # override "today" (decides which events are upcoming)
+```
+
+After every change: run the check and the build, then review `git diff docs/` before committing. `docs/` is
+committed output: commit it together with the source change.
+
+## Layout
+
+- `build.rb`: data model (`Site`: bests, medals, records, groups, stats), view helpers (`View`) and the page list.
+- `tools/check_data.rb`: validations (`CheckData.run`), also run by `build.rb`.
+- `templates/layout.erb`, `templates/partials/_*.erb`, `templates/pages/*.erb` (ERB, `trim_mode: '-'`).
+  Call partials with `partial('name', key: value)`.
+- `assets/css/site.css` (single stylesheet), `assets/img/` (copied to `docs/assets/`).
+- `docs/`: generated, never edit by hand. Contains `.nojekyll` and `404.html`.
+
+## Data files (`data/`)
+
+- `site.json`: name, tagline, description, hqCity, foundedYear, instagramHandle (club IG; DM link is
+  `ig.me/m/<handle>`), gymInstagramHandle, gymWebsite, whatsappNumber (digits, e.g. `"34600000000"`, or `null` to
+  hide every WhatsApp button), email (`null` hides it; shown in the footer when set), federation, pricing
+  (kitMin, kitMax, aepLicence, firstCompAep3), openDay.
+- `athletes.json`: `{id, name, sex: "M"|"F", startYear, endYear (null = active), openpowerlifting, listed, profile,
+  instagram (handle only, or null), bio (text, blank line = new paragraph, or null), photos: [{file, alt}]}`.
+- `events.json`: `{id, name, date: "YYYY-MM-DD", city, region, level, organisedByClub, resultsUrl, notes}`; organised
+  events may also have `chronicle` (text or null), `photos: [{file, alt}]`, `stats: {athletes, clubs, spectators}`
+  or null. An event is "upcoming" when its date is after the build date.
+- `results.json`: one row per athlete per event: `{eventId, athleteId, division, weightClass, bodyweight, squat,
+  bench, deadlift, total, place, event: "SBD"|"B"|..., medal: "gold"|"silver"|"bronze"|null, trophies: []}`.
+  Weight classes use IPF notation: `-83`, `120+`, `84+`. Totals only count for `SBD`.
+- `locations.json` (gyms, `hq: true` for the seat), `shop.json` (`status: "on-sale"|"past"`; current items are
+  placeholders), `sponsors.json` (`tiers`, `sponsors` with `visible`).
+- Image paths in data are relative to `assets/img/` (e.g. `"shop/x.svg"`, `"athletes/<id>-1.jpg"`).
+
+## Common tasks
+
+**Add a competition's results**
+1. Add the event to `events.json` (unique kebab-case id, ISO date, level, `resultsUrl` of the official AEP page).
+2. Add one row per club athlete to `results.json` (take numbers from the official AEP table). New athletes go in
+   `athletes.json` with `"listed": true, "profile": false` unless told otherwise.
+3. Set `medal` from the place in the athlete's class and division (1 gold, 2 silver, 3 bronze).
+4. `ruby tools/check_data.rb && ruby build.rb`, then review the `docs/` diff.
+
+**Grant consent for a profile page**: set `"profile": true` (and `"listed": true`), optionally `bio`, `instagram`,
+`photos` (files under `assets/img/athletes/`). Build: `docs/atletas/<id>.html` appears and the name gets linked.
+
+**Revoke consent**: set `"profile": false` (and clear `bio`, `instagram`, `photos`), or `"listed": false` to remove
+the athlete entirely. Rebuild: `build.rb` wipes `docs/` first, so the old page is deleted. Commit the deletion.
+
+## Design
+
+- Brand is monochrome (black, greys, white), matching the Conquer kit and conquerfitclub.es. All colours are CSS
+  custom properties in `:root` of `assets/css/site.css`; do not add hex values elsewhere. Only the draft banner
+  (yellow) and the WhatsApp button (green) are off-brand on purpose.
+- Fonts are **self-hosted** (`assets/fonts/*.woff2`, declared in `assets/css/fonts.css`, latin subset, SIL OFL):
+  Anton (display), Barlow Condensed (nav, buttons, labels), Barlow (body). Never load fonts or any other asset from
+  third-party servers (Google Fonts, CDNs): the site makes no external requests, so it needs no cookie/consent banner.
+
+## TODO
+
+- Replace text logo with official club logo files once provided by the club.

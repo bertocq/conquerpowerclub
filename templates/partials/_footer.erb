@@ -1,0 +1,38 @@
+<%- fed = config['federation'] -%>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="logo"><span class="logo-mark">CONQUER</span> <span class="logo-sub">Power Club</span></p>
+        <p class="muted">Club de powerlifting con sede en <%= h config['hqCity'] %>. Afiliado a la <a href="<%= h fed['url'] %>" rel="noopener"><%= h fed['short'] %></a> (<%= h fed['international'] %>).</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Explora</h2>
+        <ul class="footer-links">
+          <li><a href="<%= h u %>">Inicio</a></li>
+<%- View::NAV.each do |_key, href, label| -%>
+          <li><a href="<%= h u(href) %>"><%= h label %></a></li>
+<%- end -%>
+          <li><a href="<%= h u('empieza.html') %>">Empieza aquí</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Contacto</h2>
+        <ul class="footer-links">
+          <li><a href="<%= h instagram_dm_url %>" rel="noopener">Escríbenos por Instagram (DM)</a></li>
+          <li><a href="<%= h instagram_url %>" rel="noopener">Instagram @<%= h config['instagramHandle'] %></a></li>
+<%- if whatsapp_url -%>
+          <li><a href="<%= h whatsapp_url('Hola, quiero información sobre ' + config['name']) %>" rel="noopener">WhatsApp</a></li>
+<%- end -%>
+<%- if config['email'] -%>
+          <li><a href="mailto:<%= h config['email'] %>"><%= h config['email'] %></a></li>
+<%- end -%>
+<%- if config['gymInstagramHandle'] -%>
+          <li><a href="<%= h instagram_url(config['gymInstagramHandle']) %>" rel="noopener">Gimnasio @<%= h config['gymInstagramHandle'] %></a></li>
+<%- end -%>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom muted">
+      <small>© <%= site.today.year %> <%= h config['name'] %>. Hecho por el equipo, para el equipo.</small>
+    </div>
+  </footer>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Diseño de camiseta de ejemplo 2">
+  <rect width="400" height="400" fill="#18181b"/>
+  <path d="M130 70 L170 55 Q200 80 230 55 L270 70 L340 120 L305 170 L280 150 L280 345 L120 345 L120 150 L95 170 L60 120 Z" fill="#27272a" stroke="#f5f5f4" stroke-width="4" stroke-linejoin="round"/>
+  <text x="200" y="210" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="30" fill="#f5f5f4">CONQUER</text>
+  <text x="200" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="16" letter-spacing="5" fill="#f5f5f4">POWER CLUB</text>
+  <text x="200" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#71717a">DISEÑO DE EJEMPLO 2</text>
+</svg>

@@ -1,0 +1,42 @@
+<%- st = site.stats -%>
+<%= partial('page_header', eyebrow: 'Patrocinadores', heading: 'Nos apoyan', lead: 'Negocios locales que creen en el deporte de fuerza y en nuestra comunidad. Gracias a ellos podemos competir y organizar campeonatos.') %>
+
+    <section class="section">
+      <div class="container">
+<%- if site.sponsors.empty? -%>
+        <p class="muted">Aún no hay patrocinadores publicados. ¿Quieres ser el primero?</p>
+<%- else -%>
+<%= partial('sponsors') %>
+<%- end -%>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="patrocina">
+      <div class="container">
+        <span class="eyebrow">Colabora</span>
+        <h2>¿Quieres patrocinarnos?</h2>
+        <p class="lead">Llega a una comunidad que entrena, compite y se cuida<% if st[:athletes] > 0 %>: <%= st[:athletes] %> atletas<% if st[:organised] > 0 %>, <%= st[:organised] %> campeonatos organizados<% end %> y presencia en competiciones de toda España<% end %>.</p>
+<%- if site.sponsor_tiers.any? -%>
+        <ul class="tiers">
+<%- site.sponsor_tiers.each do |t| -%>
+          <li class="card tier tier--<%= h t['id'] %>">
+            <h3><%= h t['name'] %></h3>
+            <p class="price"><%= h t['price'] %></p>
+            <ul>
+<%- Array(t['perks']).each do |perk| -%>
+              <li><%= h perk %></li>
+<%- end -%>
+            </ul>
+          </li>
+<%- end -%>
+        </ul>
+<%- end -%>
+        <p class="muted">También aceptamos patrocinio en especie: producto para premios, servicio de fisioterapia en eventos, catering para jueces y voluntarios… Cuéntanos tu idea.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="<%= h instagram_dm_url %>" rel="noopener">Escríbenos por Instagram</a>
+<%- if config['email'] -%>
+          <a class="btn btn--ghost" href="mailto:<%= h config['email'] %>">Escríbenos un email</a>
+<%- end -%>
+        </div>
+      </div>
+    </section>

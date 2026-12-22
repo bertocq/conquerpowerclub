@@ -1,0 +1,22 @@
+<%- compact = defined?(compact) && compact -%>
+        <ul class="sponsors<%= ' compact' if compact %>">
+<%- site.sponsors.each do |sp| -%>
+          <li class="sponsor">
+<%- if sp['logo'] -%>
+            <a href="<%= h(sp['url'] || u('patrocinadores.html')) %>"<%= ' rel="noopener sponsored"' if sp['url'] %>><img src="<%= h img(sp['logo']) %>" alt="Logo de <%= h sp['name'] %>" width="320" height="120" loading="lazy"></a>
+<%- end -%>
+<%- unless compact -%>
+            <div class="info">
+              <h3><%= h sp['name'] %></h3>
+              <p class="muted"><%= h [sp['sector'], sp['city']].compact.join(' · ') %></p>
+<%- if sp['description'] -%>
+              <p><%= h sp['description'] %></p>
+<%- end -%>
+<%- if draft? && sp['status'] -%>
+              <span class="badge badge--draft">Estado: <%= h sp['status'] %></span>
+<%- end -%>
+            </div>
+<%- end -%>
+          </li>
+<%- end -%>
+        </ul>

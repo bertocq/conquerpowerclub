@@ -1,0 +1,35 @@
+[
+  {
+    "id": "oviedo",
+    "name": "Conquer Oviedo",
+    "city": "Oviedo",
+    "region": "Asturias",
+    "hq": true,
+    "address": "Calle Dinamarca, 19, Pol. Ind. Espíritu Santo, 33010 Oviedo, Asturias",
+    "hours": "L–V 6:00–24:00 · S 8:00–23:00 · D 10:00–22:00",
+    "mapQuery": "Calle Dinamarca 19, 33010 Oviedo",
+    "source": "https://conquerfitclub.es/sedes"
+  },
+  {
+    "id": "gijon",
+    "name": "Conquer Gijón",
+    "city": "Gijón",
+    "region": "Asturias",
+    "hq": false,
+    "address": "Calle Antonio Gaudí y Cornet, 23, Pol. Ind. Roces 3, 33211 Gijón, Asturias",
+    "hours": "L–V 6:00–24:00 · S 8:00–23:00 · D 10:00–22:00",
+    "mapQuery": "Calle Antonio Gaudí y Cornet 23, 33211 Gijón",
+    "source": "https://conquerfitclub.es/sedes"
+  },
+  {
+    "id": "leon",
+    "name": "Conquer León",
+    "city": "León",
+    "region": "Castilla y León",
+    "hq": false,
+    "address": "C/ Luis de Góngora 1, 24009 León",
+    "hours": "L–V 6:00–24:00 · S 8:00–23:00 · D 10:00–22:00",
+    "mapQuery": "Calle Luis de Góngora 1, 24009 León",
+    "source": "https://conquerfitclub.es/sedes"
+  }
+]

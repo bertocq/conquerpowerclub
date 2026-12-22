@@ -1,0 +1,28 @@
+<%- rows = site.results_for_event(e['id']) -%>
+<%- if rows.any? -%>
+            <div class="table-wrap">
+              <table>
+                <caption class="visually-hidden">Resultados del club en <%= h e['name'] %></caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Atleta y categoría</th>
+                    <th scope="col" class="num">Total</th>
+                    <th scope="col" class="num">Puesto</th>
+                  </tr>
+                </thead>
+                <tbody>
+<%- rows.each do |r| -%>
+                  <tr>
+                    <th scope="row"><%= athlete_link(site.athlete(r['athleteId'])) %><span class="cell-sub"><%= h [r['division'], class_label(r['weightClass']), (r['event'] if r['event'] != 'SBD')].compact.join(' · ') %></span></th>
+                    <td class="num"><%= h kg(r['total']) %></td>
+                    <td class="num"><%= h(r['place'] ? "#{r['place']}.º" : '—') %> <%= medal_icon(r['medal']) %></td>
+                  </tr>
+<%- end -%>
+                </tbody>
+              </table>
+            </div>
+<%- trophies = rows.flat_map { |r| r['trophies'] }.uniq -%>
+<%- if trophies.any? -%>
+            <p class="small"><span aria-hidden="true">🏆</span> <%= h trophies.join(' · ') %></p>
+<%- end -%>
+<%- end -%>

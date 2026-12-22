@@ -1,0 +1,54 @@
+[
+  {
+    "id": "camiseta-ejemplo-2026",
+    "name": "Camiseta de ejemplo 2026",
+    "year": 2026,
+    "image": "shop/design-placeholder-1.svg",
+    "status": "on-sale",
+    "price": 20,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Diseño de ejemplo en preventa. Se encarga al llegar al pedido mínimo."
+  },
+  {
+    "id": "sudadera-ejemplo-2026",
+    "name": "Sudadera de ejemplo 2026",
+    "year": 2026,
+    "image": "shop/design-placeholder-2.svg",
+    "status": "on-sale",
+    "price": 35,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "description": "Versión \"fan\" de ejemplo para familia y amigos."
+  },
+  {
+    "id": "camiseta-ejemplo-2024",
+    "name": "Camiseta de ejemplo 2024",
+    "year": 2024,
+    "image": "shop/design-placeholder-3.svg",
+    "status": "past",
+    "price": null,
+    "sizes": [],
+    "description": null
+  },
+  {
+    "id": "camiseta-ejemplo-2022",
+    "name": "Camiseta de ejemplo 2022",
+    "year": 2022,
+    "image": "shop/design-placeholder-4.svg",
+    "status": "past",
+    "price": null,
+    "sizes": [],
+    "description": null
+  }
+]

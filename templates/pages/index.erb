@@ -1,0 +1,166 @@
+<%-
+  st = site.stats
+  fed = config['federation']
+  p = config['pricing']
+  featured = site.featured_athletes(6)
+  home_events = (site.upcoming_events + site.organised_events + site.attended_events.first(1)).uniq
+  on_sale = site.on_sale
+-%>
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="eyebrow">Club de powerlifting · <%= h fed['short'] %> / <%= h fed['international'] %></span>
+        <h1>Conquer<br><span class="accent">Power Club</span></h1>
+        <p class="lead"><%= h config['tagline'] %></p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="<%= h instagram_dm_url %>" rel="noopener">Ven a probar</a>
+<%- if site.athletes.any? -%>
+          <a class="btn btn--ghost" href="<%= h u('atletas.html') %>">Conoce a los atletas</a>
+<%- end -%>
+        </div>
+      </div>
+    </section>
+
+    <section id="que-es" class="section">
+      <div class="container">
+        <span class="eyebrow">Qué es el powerlifting</span>
+        <h2>Tres levantamientos.<br>Un total.</h2>
+        <p class="lead">Un deporte de fuerza en el que compites contra ti mismo: tienes tres intentos en cada movimiento y suma tu mejor marca de cada uno. No necesitas experiencia previa para empezar.</p>
+        <ol class="lifts-grid">
+          <li class="card"><span class="num-tag" aria-hidden="true">01</span><h3>Sentadilla</h3><p class="muted">Barra a la espalda, bajas por debajo del paralelo y vuelves a subir.</p></li>
+          <li class="card"><span class="num-tag" aria-hidden="true">02</span><h3>Press banca</h3><p class="muted">Tumbado en el banco, bajas la barra al pecho, pausa, y la empujas arriba.</p></li>
+          <li class="card"><span class="num-tag" aria-hidden="true">03</span><h3>Peso muerto</h3><p class="muted">Levantas la barra del suelo hasta quedar de pie, con rodillas y cadera bloqueadas.</p></li>
+        </ol>
+        <a class="link-arrow" href="<%= h u('empieza.html') %>">Cómo empezar desde cero</a>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <span class="eyebrow">Empieza aquí</span>
+        <h2>Tres pasos para empezar</h2>
+        <ol class="steps">
+          <li class="card"><span class="num-tag" aria-hidden="true">01</span><h3>Escríbenos</h3><p class="muted">Un DM por Instagram: dinos en qué gimnasio entrenas y tu experiencia, aunque sea cero.</p></li>
+          <li class="card"><span class="num-tag" aria-hidden="true">02</span><h3>Ven a entrenar</h3><p class="muted">Entrena con el grupo de tu gimnasio y aprende la técnica de los tres movimientos con cargas cómodas.</p></li>
+          <li class="card"><span class="num-tag" aria-hidden="true">03</span><h3>Compite si quieres</h3><p class="muted">Cuando te sientas preparado, te ayudamos con la licencia <%= h fed['short'] %> y tu primer campeonato AEP-3.</p></li>
+        </ol>
+        <p class="muted">Material para empezar: <%= h eur(p['kitMin']) %>–<%= h eur(p['kitMax']) %>. Licencia <%= h fed['short'] %>: <%= h eur(p['aepLicence']) %> al año. Primer AEP-3: unos <%= h eur(p['firstCompAep3']) %>.</p>
+        <a class="link-arrow" href="<%= h u('empieza.html') %>">Todos los detalles en Empieza aquí</a>
+      </div>
+    </section>
+
+<%- if st[:athletes] > 0 || st[:competitions] > 0 -%>
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">El club en cifras</span>
+        <h2>Hechos, no palabras</h2>
+        <div class="stats">
+<%- if st[:athletes] > 0 -%>
+          <div class="stat"><strong><%= st[:athletes] %></strong><span>atletas</span></div>
+<%- end -%>
+<%- if st[:competitions] > 0 -%>
+          <div class="stat"><strong><%= st[:competitions] %></strong><span>competiciones</span></div>
+<%- end -%>
+<%- if st[:organised] > 0 -%>
+          <div class="stat"><strong><%= st[:organised] %></strong><span>campeonatos organizados</span></div>
+<%- end -%>
+<%- if st[:medals]['total'] > 0 -%>
+          <div class="stat"><strong><%= st[:medals]['total'] %></strong><span>medallas</span><span class="medal-split"><%= medal_summary(st[:medals]) %></span></div>
+<%- end -%>
+        </div>
+<%- if st[:since] -%>
+        <p class="muted more">Compitiendo en la <%= h fed['short'] %> desde <%= st[:since] %>. <a class="link-arrow" href="<%= h u('eventos.html') %>">Ver competiciones</a></p>
+<%- end -%>
+      </div>
+    </section>
+<%- end -%>
+
+<%- if featured.any? -%>
+    <section class="section section--alt">
+      <div class="container">
+        <span class="eyebrow">Nuestros atletas</span>
+        <h2>En la plataforma</h2>
+        <ul class="grid">
+<%- featured.each do |s| -%>
+<%= partial('athlete_card', s: s) %>
+<%- end -%>
+        </ul>
+        <p class="more"><a class="link-arrow" href="<%= h u('atletas.html') %>">Todos los atletas y récords del club</a></p>
+      </div>
+    </section>
+<%- end -%>
+
+<%- if home_events.any? -%>
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">Eventos</span>
+        <h2>Organizamos y competimos</h2>
+        <ul class="event-list">
+<%- home_events.each do |e| -%>
+          <li>
+            <span class="badge"><%= h(Date.iso8601(e['date']) > site.today ? 'Próximo' : (e['organisedByClub'] ? 'Organizado' : (e['level'] || 'Competición'))) %></span>
+            <a href="<%= h event_url(e) %>"><%= h e['name'] %></a>
+            <span class="muted"><%= h e['city'] %> · <time datetime="<%= h e['date'] %>"><%= h date(e['date']) %></time></span>
+          </li>
+<%- end -%>
+        </ul>
+        <a class="link-arrow" href="<%= h u('eventos.html') %>">Ver todos los eventos</a>
+      </div>
+    </section>
+<%- end -%>
+
+<%- if site.locations.any? -%>
+    <section class="section section--alt">
+      <div class="container">
+        <span class="eyebrow">Dónde entrenamos</span>
+        <h2>Tres gimnasios, un equipo</h2>
+        <p class="lead">Entrenamos en los gimnasios Conquer y tenemos la sede en <strong><%= h config['hqCity'] %></strong>.</p>
+        <ul class="grid">
+<%- site.locations.each do |l| -%>
+          <li class="card">
+<%- if l['hq'] -%>
+            <span class="badge">Sede</span>
+<%- end -%>
+            <h3 class="gym-name"><%= h l['city'] %></h3>
+            <p class="muted"><%= h l['name'] %></p>
+          </li>
+<%- end -%>
+        </ul>
+        <p class="more"><a class="link-arrow" href="<%= h u('club.html') %>">Direcciones y horarios</a></p>
+      </div>
+    </section>
+<%- end -%>
+
+<%- if on_sale.any? -%>
+    <section class="section">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Tienda</span>
+          <h2>Viste los colores</h2>
+          <p class="lead">Ropa del club en preventa. Cada compra ayuda a pagar licencias, viajes y material.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="<%= h u('tienda.html') %>">Ver la tienda</a>
+          </div>
+        </div>
+        <div class="shop-images">
+<%- on_sale.first(2).each do |item| -%>
+<%- if item['image'] -%>
+          <img src="<%= h img(item['image']) %>" alt="Diseño: <%= h item['name'] %>" width="400" height="400" loading="lazy">
+<%- end -%>
+<%- end -%>
+        </div>
+      </div>
+    </section>
+<%- end -%>
+
+<%- if site.sponsors.any? -%>
+    <section class="section section--alt">
+      <div class="container">
+        <span class="eyebrow">Nos apoyan</span>
+        <h2>Patrocinadores</h2>
+<%= partial('sponsors', compact: true) %>
+        <p class="more"><a class="link-arrow" href="<%= h u('patrocinadores.html') %>">¿Quieres patrocinarnos?</a></p>
+      </div>
+    </section>
+<%- end -%>
+
+<%= partial('cta', title: 'Ven a probar') %>

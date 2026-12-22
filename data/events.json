@@ -1,0 +1,107 @@
+[
+  {
+    "id": "caldas-de-reis-2025",
+    "name": "I Campeonato Caldas de Reis – Villa Termal (AEP-2 Regional Noroeste-1)",
+    "date": "2025-03-29",
+    "city": "Caldas de Reis",
+    "region": "Galicia",
+    "level": "AEP-2",
+    "organisedByClub": false,
+    "resultsUrl": "https://powerliftingspain.es/aep-2-noroeste-1-caldas-de-reis-villa-termal-pontevedra-2025/",
+    "notes": "Primera competición del club en la AEP, inscrito como «Conquer Power Team Asturias». 14.º en la clasificación por equipos. Organiza: Gim Vital."
+  },
+  {
+    "id": "grind-team-oviedo-2025",
+    "name": "I Campeonato Grind Team (AEP-3)",
+    "date": "2025-06-21",
+    "city": "Oviedo",
+    "region": "Asturias",
+    "level": "AEP-3",
+    "organisedByClub": true,
+    "resultsUrl": "https://powerliftingspain.es/aep-3-campeonato-grind-team-oviedo-asturias-2025/",
+    "notes": "Organizado junto a Grind Team Gijón (pendiente de confirmar). Celebrado el 21 y 22 de junio de 2025.",
+    "chronicle": null,
+    "photos": [],
+    "stats": null
+  },
+  {
+    "id": "young-ambition-cup-2025",
+    "name": "I Campeonato The Young Ambition Cup (AEP-3)",
+    "date": "2025-10-26",
+    "city": "Soto de la Marina (Santa Cruz de Bezana)",
+    "region": "Cantabria",
+    "level": "AEP-3",
+    "organisedByClub": false,
+    "resultsUrl": "https://powerliftingspain.es/aep-3-the-young-ambition-cup-soto-de-la-marina-cantabria-2025/",
+    "notes": "Organiza: Young Ambition."
+  },
+  {
+    "id": "reino-de-leon-2025",
+    "name": "IV Campeonato Reino de León (AEP-2 Regional Noroeste-1)",
+    "date": "2025-11-16",
+    "city": "León",
+    "region": "Castilla y León",
+    "level": "AEP-2",
+    "organisedByClub": false,
+    "resultsUrl": "https://powerliftingspain.es/aep-2-regional-noroeste-1-reino-de-leon-leon-2025/",
+    "notes": "Organiza: Fuerza Norte."
+  },
+  {
+    "id": "conquer-power-cup-2026",
+    "name": "Conquer Power Cup (AEP-3)",
+    "date": "2026-03-28",
+    "city": "Gijón",
+    "region": "Asturias",
+    "level": "AEP-3",
+    "organisedByClub": true,
+    "resultsUrl": "https://powerliftingspain.es/aep-3-conquer-power-cup-gijon-asturias-2026/",
+    "notes": "Organizado por Conquer Power Club en Conquer Fit Club Gijón (P.I. de Roces). AEP-3 de iniciación Noroeste-1 y clubes invitados.",
+    "chronicle": null,
+    "photos": [],
+    "stats": null
+  },
+  {
+    "id": "campeonato-espana-master-2026",
+    "name": "Campeonato de España Master (AEP-1)",
+    "date": "2026-04-25",
+    "city": "Narón",
+    "region": "Galicia",
+    "level": "Campeonato de España (AEP-1)",
+    "organisedByClub": false,
+    "resultsUrl": "https://powerliftingspain.es/aep-1-campeonato-de-espana-de-master-naron-a-coruna-2026/",
+    "notes": "El club compitió como «Conquer Power Team Asturias»: 4.º en la clasificación masculina por equipos. Organiza: Club Power Fénix."
+  },
+  {
+    "id": "clasificatorio-nacional-2026",
+    "name": "Clasificatorio Nacional (AEP-2)",
+    "date": "2026-06-07",
+    "city": "Velilla de San Antonio",
+    "region": "Madrid",
+    "level": "AEP-2",
+    "organisedByClub": false,
+    "resultsUrl": "https://powerliftingspain.es/aep-2-clasificatorio-nacional-velilla-de-san-antonio-madrid-2026/",
+    "notes": "Un levantador del club estaba inscrito, pero no figura en los resultados finales."
+  },
+  {
+    "id": "valkiria-cup-3-aep2-2026",
+    "name": "Valkiria Cup 3 (AEP-2 Regional Norte-1)",
+    "date": "2026-11-07",
+    "city": "La Pedraja de Portillo",
+    "region": "Castilla y León",
+    "level": "AEP-2",
+    "organisedByClub": false,
+    "resultsUrl": "https://powerliftingspain.es/aep-2-valkiria-cup-3-la-pedraja-de-portillo-valladolid-2026/",
+    "notes": "Organiza: Valkyria PT Valladolid."
+  },
+  {
+    "id": "valkiria-cup-3-aep3-2026",
+    "name": "Valkiria Cup 3 (AEP-3)",
+    "date": "2026-11-07",
+    "city": "La Pedraja de Portillo",
+    "region": "Castilla y León",
+    "level": "AEP-3",
+    "organisedByClub": false,
+    "resultsUrl": "https://powerliftingspain.es/aep-3-valkiria-cup-3-la-pedraja-de-portillo-valladolid-2026/",
+    "notes": "Organiza: Valkyria PT Valladolid. Mismo día y sede que la Valkiria Cup 3 AEP-2."
+  }
+]

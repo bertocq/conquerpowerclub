@@ -1,0 +1,33 @@
+<%- full_title = title ? "#{title} · #{config['name']}" : "#{config['name']} · Powerlifting en Oviedo, Gijón y León" -%>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= h full_title %></title>
+  <meta name="description" content="<%= h description %>">
+  <meta name="theme-color" content="#09090b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<%= h full_title %>">
+  <meta property="og:description" content="<%= h description %>">
+  <meta property="og:locale" content="es_ES">
+<%- if draft? -%>
+  <meta name="robots" content="noindex, nofollow">
+<%- end -%>
+  <link rel="preload" href="<%= h u('assets/fonts/anton-400.woff2') %>" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="<%= h u('assets/css/fonts.css') %>">
+  <link rel="icon" type="image/svg+xml" href="<%= h img('favicon.svg') %>">
+  <link rel="stylesheet" href="<%= h u('assets/css/site.css') %>">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+<%- if draft? -%>
+  <div class="preview-banner" role="note">Vista previa: incluye datos sin consentimiento — no publicar</div>
+<%- end -%>
+<%= partial('header') %>
+  <main id="contenido">
+<%= content %>
+  </main>
+<%= partial('footer') %>
+</body>
+</html>

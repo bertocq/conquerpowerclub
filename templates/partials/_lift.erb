@@ -1,0 +1,1 @@
+<%- if best -%><span class="lift-value" title="<%= h best_note(best) %>"><%= h kg(best[:value]) %><span class="visually-hidden"> (<%= h best_note(best) %>)</span></span><%- else -%><span class="muted">—</span><%- end -%>

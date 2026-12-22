@@ -1,0 +1,82 @@
+<%-
+  fed = config['federation']
+  p = config['pricing']
+  steps = [
+    ['Escríbenos', 'Mándanos un DM por Instagram contándonos en qué gimnasio entrenas (o te gustaría entrenar) y tu experiencia, aunque sea cero.'],
+    ['Ven a un entreno o al día abierto', "Entrena con el grupo: te enseñamos la técnica de los tres movimientos con cargas cómodas. Día abierto: #{config['openDay']}."],
+    ['Entrena con el equipo', 'Te integramos en el grupo de tu gimnasio (Oviedo, Gijón o León). Compartimos programación, consejos y muchos ánimos.'],
+    ['Tu primera competición', "Cuando te sientas preparado, te ayudamos a sacar la licencia #{fed['short']} y a elegir un campeonato de nivel AEP-3, pensado para debutar."]
+  ]
+  faq = [
+    ['¿Necesito ser muy fuerte para empezar?', 'No. Todo el mundo empieza con la barra vacía o casi. En competición compites por categoría de peso y edad, y lo que más se celebra es tu récord personal.'],
+    ['¿Tengo que ser socio de Conquer?', 'Entrenamos en los gimnasios Conquer, así que para entrenar con nosotros de forma habitual necesitas estar dado de alta en el gimnasio. Para venir a probar, escríbenos y lo vemos.'],
+    ['¿Qué material necesito?', "Para empezar, ropa cómoda y zapatillas planas: #{eur(p['kitMin'])}. Si te engancha, lo básico (cinturón, rodilleras, muñequeras) ronda los #{eur(p['kitMax'])}. Para competir necesitas material homologado por la IPF; te asesoramos antes de comprar nada."],
+    ['¿Cuánto cuesta competir?', "La licencia anual de la #{fed['short']} cuesta unos #{eur(p['aepLicence'])} al año y la inscripción a un AEP-3 ronda los #{eur(p['firstCompAep3'])}. Precios orientativos: pueden cambiar cada temporada."],
+    ['¿Hay edad mínima o máxima?', 'Hay categorías desde subjunior (14 años) hasta máster 4 (70 años o más). Los menores necesitan autorización de su tutor.'],
+    ['¿Es un deporte peligroso?', 'Con buena técnica y una progresión sensata, es de los deportes de fuerza más seguros. Por eso empezamos despacio y corregimos la técnica en grupo.'],
+    ['¿Y si no quiero competir?', 'Perfecto también. Puedes entrenar con el grupo, aprender y venir a animar a los compañeros. La comunidad es para todos.']
+  ]
+  extra = %(        <div class="btn-row">\n          <a class="btn btn--primary" href="#{h instagram_dm_url}" rel="noopener">Quiero probar</a>\n          <a class="btn btn--ghost" href="#{h u('club.html')}">Dónde entrenamos</a>\n        </div>)
+-%>
+<%= partial('page_header', eyebrow: 'Empieza aquí', heading: 'Prueba el power', lead: 'No hace falta experiencia ni ser el más fuerte del gimnasio. Solo ganas de aprender y de pasarlo bien levantando con un equipo.', extra: extra) %>
+
+    <section class="section">
+      <div class="container">
+        <h2>Cuatro pasos</h2>
+        <ol class="steps">
+<%- steps.each_with_index do |(t, txt), i| -%>
+          <li class="card"><span class="num-tag" aria-hidden="true"><%= format('%02d', i + 1) %></span><h3><%= h t %></h3><p class="muted"><%= h txt %></p></li>
+<%- end -%>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <h2>Lo que cuesta</h2>
+        <p class="muted">Precios orientativos, revisados cada temporada.</p>
+        <div class="stats">
+          <div class="stat"><strong><%= h p['kitMin'] %>–<%= h eur(p['kitMax']) %></strong><span>material para empezar</span></div>
+          <div class="stat"><strong><%= h eur(p['aepLicence']) %></strong><span>licencia <%= h fed['short'] %> al año</span></div>
+          <div class="stat"><strong><%= h eur(p['firstCompAep3']) %></strong><span>inscripción a tu primer AEP-3</span></div>
+        </div>
+        <div class="prose section-sub">
+          <h3>Material mínimo</h3>
+          <ul>
+            <li><strong>Para empezar (<%= h eur(p['kitMin']) %>):</strong> ropa cómoda y zapatillas de suela plana. La barra y los discos los pone el gimnasio.</li>
+            <li><strong>Si te engancha (hasta unos <%= h eur(p['kitMax']) %>):</strong> cinturón, rodilleras y muñequeras. Pregúntanos antes de comprar: para competir el material debe estar homologado por la <%= h fed['international'] %>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <h2>Cómo es una competición</h2>
+        <p>Un campeonato de powerlifting dura un día (a veces dos) y se compite por sexo, edad y categoría de peso.</p>
+        <ul>
+          <li><strong>Pesaje:</strong> unas horas antes te pesas para confirmar tu categoría y entregas tus primeros intentos.</li>
+          <li><strong>Tres intentos por movimiento:</strong> sentadilla, press banca y peso muerto, en ese orden. Cuenta el mejor intento válido de cada uno.</li>
+          <li><strong>Tres jueces:</strong> cada intento se valida con luces blancas (válido) o rojas (nulo). Hacen falta dos blancas.</li>
+          <li><strong>El total:</strong> la suma de tus tres mejores marcas decide la clasificación en tu categoría.</li>
+          <li><strong>Para debutar:</strong> los campeonatos AEP-3 son de iniciación, con un ambiente muy cercano. Vamos en grupo y nos animamos entre todos.</li>
+        </ul>
+        <p><a class="link-arrow" href="<%= h u('eventos.html') %>">Competiciones en las que hemos estado</a></p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container prose">
+        <h2>Preguntas frecuentes</h2>
+        <div class="faq">
+<%- faq.each do |q, a| -%>
+          <details>
+            <summary><%= h q %></summary>
+            <p><%= h a %></p>
+          </details>
+<%- end -%>
+        </div>
+      </div>
+    </section>
+
+<%= partial('cta', title: 'Tu primer entreno te espera', label: 'Escríbenos y te guardamos sitio') %>

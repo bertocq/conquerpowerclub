@@ -1,0 +1,63 @@
+<%-
+  on_sale = site.on_sale
+  past = site.past_designs
+-%>
+<%= partial('page_header', eyebrow: 'Tienda', heading: 'Viste los colores', lead: 'Trabajamos en preventa: reservas tu talla y, cuando llegamos al pedido mínimo, se encarga. Así no sobra nada y todo lo que se gana va al club.') %>
+
+    <section class="section">
+      <div class="container">
+        <h2>A la venta</h2>
+<%- if on_sale.empty? -%>
+        <p class="muted">Ahora mismo no hay ningún diseño en preventa. Síguenos en <a href="<%= h instagram_url %>" rel="noopener">Instagram</a> para enterarte del próximo.</p>
+<%- else -%>
+        <ul class="grid">
+<%- on_sale.each do |item| -%>
+<%- wa = whatsapp_url("Hola, quiero reservar: #{item['name']}. Talla: ") -%>
+          <li class="card product">
+<%- if item['image'] -%>
+            <img src="<%= h img(item['image']) %>" alt="Diseño: <%= h item['name'] %>" width="400" height="400" loading="lazy">
+<%- end -%>
+            <h3><%= h item['name'] %></h3>
+<%- if item['price'] -%>
+            <p class="price"><%= h eur(item['price']) %></p>
+<%- end -%>
+<%- if item['description'] -%>
+            <p class="muted"><%= h item['description'] %></p>
+<%- end -%>
+<%- if Array(item['sizes']).any? -%>
+            <p class="sizes"><span class="visually-hidden">Tallas disponibles: </span><% item['sizes'].each do |sz| %><span class="size"><%= h sz %></span><% end %></p>
+<%- end -%>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="<%= h instagram_dm_url %>" rel="noopener">Reservar por Instagram<span class="visually-hidden">: <%= h item['name'] %></span></a>
+<%- if wa -%>
+              <a class="btn btn--whatsapp" href="<%= h wa %>" rel="noopener">WhatsApp</a>
+<%- end -%>
+            </div>
+          </li>
+<%- end -%>
+        </ul>
+<%- end -%>
+        <p class="notice more">Cómo reservar: escríbenos por Instagram con el diseño, la talla y cuántas unidades quieres. Te confirmamos el precio final, el pago y la fecha de entrega en el gimnasio.</p>
+      </div>
+    </section>
+
+<%- if past.any? -%>
+    <section class="section section--alt">
+      <div class="container">
+        <h2>Diseños anteriores</h2>
+        <p class="muted">Nuestra pequeña historia en camisetas.</p>
+        <ul class="gallery">
+<%- past.each do |item| -%>
+          <li>
+            <figure>
+<%- if item['image'] -%>
+              <img src="<%= h img(item['image']) %>" alt="Diseño anterior: <%= h item['name'] %>" width="400" height="400" loading="lazy">
+<%- end -%>
+              <figcaption><%= h item['name'] %><% if item['year'] %><span class="muted"> · <%= h item['year'] %></span><% end %></figcaption>
+            </figure>
+          </li>
+<%- end -%>
+        </ul>
+      </div>
+    </section>
+<%- end -%>

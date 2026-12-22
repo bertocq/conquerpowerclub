@@ -1,0 +1,358 @@
+# frozen_string_literal: true
+
+# Static site generator for Conquer Power Club. Ruby standard library only.
+#
+#   ruby build.rb           # validates data/, then regenerates docs/ (published by GitHub Pages)
+#   ruby build.rb --draft   # writes tmp/preview/ with ALL athletes (incl. no consent). Never publish.
+#
+# Optional: BUILD_DATE=YYYY-MM-DD overrides "today" (decides which events are upcoming).
+
+require 'erb'
+require 'json'
+require 'date'
+require 'fileutils'
+require_relative 'tools/check_data'
+
+ROOT = __dir__
+DRAFT = ARGV.include?('--draft')
+OUT_DIR = File.join(ROOT, DRAFT ? 'tmp/preview' : 'docs')
+TEMPLATES = File.join(ROOT, 'templates')
+BUILD_DATE = ENV['BUILD_DATE'] ? Date.iso8601(ENV['BUILD_DATE']) : Date.today
+
+# ---------------------------------------------------------------------------
+# Data model: loads data/*.json and derives every number shown on the site.
+# Pages never hardcode numbers.
+# ---------------------------------------------------------------------------
+class Site
+  LIFTS = %w[squat bench deadlift total].freeze
+  LIFT_LABELS = { 'squat' => 'Sentadilla', 'bench' => 'Press banca', 'deadlift' => 'Peso muerto',
+                  'total' => 'Total' }.freeze
+  MEDAL_EMOJI = { 'gold' => '🥇', 'silver' => '🥈', 'bronze' => '🥉' }.freeze
+  MEDAL_LABEL = { 'gold' => 'oro', 'silver' => 'plata', 'bronze' => 'bronce' }.freeze
+  SEX_LABEL = { 'F' => 'Mujeres', 'M' => 'Hombres' }.freeze
+
+  attr_reader :config, :draft, :today, :all_athletes, :athletes, :events, :results,
+              :locations, :shop, :sponsor_tiers, :sponsors
+
+  def initialize(data, draft:, today:)
+    @draft = draft
+    @today = today
+    @config = data['site']
+    @all_athletes = data['athletes']
+    # Consent gate: the public site only shows listed athletes. The draft shows everyone.
+    @athletes = draft ? @all_athletes : @all_athletes.select { |a| a['listed'] }
+    visible = @athletes.to_h { |a| [a['id'], a] }
+    @athlete_by_id = visible
+    @events = data['events'].sort_by { |e| e['date'] }.reverse
+    @event_by_id = @events.to_h { |e| [e['id'], e] }
+    @results = data['results'].select { |r| visible.key?(r['athleteId']) }
+                              .map { |r| r.merge('trophies' => Array(r['trophies'])) }
+    @locations = data['locations'].sort_by { |l| l['hq'] ? 0 : 1 }
+    @shop = data['shop']
+    @sponsor_tiers = data['sponsors']['tiers']
+    @sponsors = data['sponsors']['sponsors'].select { |s| s['visible'] }
+  end
+
+  def athlete(id) = @athlete_by_id[id]
+  def event(id) = @event_by_id[id]
+
+  # An athlete gets a detail page only with explicit consent (profile: true). Draft: everyone.
+  def profile_page?(athlete) = draft || athlete['profile'] == true
+  # "Borrador" badge in the draft for anything the public build would not show.
+  def draft_badge?(athlete) = draft && !(athlete['listed'] && athlete['profile'])
+  def profile_athletes = athletes.select { |a| profile_page?(a) }
+
+  def active?(athlete) = athlete['endYear'].nil?
+
+  def upcoming_events = events.select { |e| Date.iso8601(e['date']) > today }.reverse
+  def past_events = events.reject { |e| Date.iso8601(e['date']) > today }
+  def organised_events = past_events.select { |e| e['organisedByClub'] }
+  def attended_events = past_events.reject { |e| e['organisedByClub'] }
+
+  def results_for_athlete(id)
+    results.select { |r| r['athleteId'] == id }.sort_by { |r| event(r['eventId'])['date'] }.reverse
+  end
+
+  def results_for_event(id)
+    results.select { |r| r['eventId'] == id }
+           .sort_by { |r| [Site.class_order(r['weightClass']), r['place'] || 99] }
+  end
+
+  # Totals only count when the athlete competed in full power (SBD).
+  def self.counts_for?(result, lift)
+    lift != 'total' || result['event'].nil? || result['event'].upcase == 'SBD'
+  end
+
+  def best_of(list, lift)
+    best = nil
+    list.each do |r|
+      v = r[lift]
+      next unless v.is_a?(Numeric) && v.positive? && Site.counts_for?(r, lift)
+      next if best && v <= best[:value]
+
+      ev = event(r['eventId'])
+      best = { value: v, event: ev, athlete_id: r['athleteId'], weight_class: r['weightClass'] }
+    end
+    best
+  end
+
+  def bests(list) = LIFTS.to_h { |l| [l, best_of(list, l)] }
+
+  def medals(list)
+    c = { 'gold' => 0, 'silver' => 0, 'bronze' => 0 }
+    list.each { |r| c[r['medal']] += 1 if r['medal'] }
+    c.merge('total' => c.values.sum, 'trophies' => list.flat_map { |r| r['trophies'] }.uniq)
+  end
+
+  def summary(athlete)
+    @summaries ||= {}
+    @summaries[athlete['id']] ||= begin
+      list = results_for_athlete(athlete['id'])
+      medal_dates = list.select { |r| r['medal'] }.map { |r| event(r['eventId'])['date'] }
+      {
+        athlete: athlete,
+        results: list,
+        bests: bests(list),
+        medals: medals(list),
+        weight_class: list.find { |r| r['weightClass'] }&.dig('weightClass'),
+        competitions: list.map { |r| r['eventId'] }.uniq.size,
+        last_medal: medal_dates.max
+      }
+    end
+  end
+
+  # Athletes table: sex -> IPF class (of the most recent result) -> active first, then former.
+  def athlete_groups
+    athletes.map { |a| summary(a) }.group_by { |s| s[:athlete]['sex'] }
+            .sort_by { |sex, _| sex == 'F' ? 0 : 1 }
+            .map do |sex, list|
+              classes = list.group_by { |s| s[:weight_class] }
+                            .sort_by { |wc, _| Site.class_order(wc) }
+                            .map { |wc, rows| [wc, rows.sort_by { |s| athlete_sort_key(s) }] }
+              [sex, classes]
+            end
+  end
+
+  def athlete_sort_key(s)
+    [active?(s[:athlete]) ? 0 : 1, -(s[:bests]['total']&.dig(:value) || 0), s[:athlete]['name']]
+  end
+
+  # Club records: best lift per sex and weight class (the class of each result).
+  def club_records
+    results.group_by { |r| [athlete(r['athleteId'])['sex'], r['weightClass']] }
+           .reject { |(_, wc), _| wc.nil? }
+           .map { |(sex, wc), list| { sex: sex, weight_class: wc, bests: bests(list) } }
+           .sort_by { |r| [r[:sex] == 'F' ? 0 : 1, Site.class_order(r[:weight_class])] }
+  end
+
+  # Featured: most recent medal first, then best total. Listed athletes only (via @athletes).
+  def featured_athletes(limit = 6)
+    athletes.map { |a| summary(a) }.select { |s| s[:bests]['total'] }
+            .sort_by { |s| [-(s[:last_medal] ? Date.iso8601(s[:last_medal]).jd : 0), -s[:bests]['total'][:value], s[:athlete]['name']] }
+            .first(limit)
+  end
+
+  def stats
+    @stats ||= {
+      athletes: athletes.size,
+      active: athletes.count { |a| active?(a) },
+      competitions: past_events.size,
+      organised: organised_events.size,
+      attended: attended_events.size,
+      medals: medals(results),
+      since: athletes.map { |a| a['startYear'] }.compact.min || config['foundedYear']
+    }
+  end
+
+  def on_sale = shop.select { |s| s['status'] == 'on-sale' }
+  def past_designs = shop.select { |s| s['status'] == 'past' }.sort_by { |s| -(s['year'] || 0) }
+
+  def self.class_order(wc)
+    return 9_999 if wc.nil?
+
+    n = wc.delete('^0-9.').to_f
+    wc.include?('+') ? n + 0.5 : n
+  end
+end
+
+# ---------------------------------------------------------------------------
+# View: helpers available inside every ERB template.
+# ---------------------------------------------------------------------------
+class View
+  include ERB::Util
+
+  MONTHS = %w[enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre].freeze
+  NAV = [
+    ['club', 'club.html', 'Club'],
+    ['atletas', 'atletas.html', 'Atletas'],
+    ['eventos', 'eventos.html', 'Eventos'],
+    ['tienda', 'tienda.html', 'Tienda'],
+    ['patrocinadores', 'patrocinadores.html', 'Patrocinadores']
+  ].freeze
+
+  @cache = {}
+  class << self
+    attr_reader :cache
+  end
+
+  attr_reader :site, :root, :current
+
+  def initialize(site, root:, current:)
+    @site = site
+    @root = root
+    @current = current
+  end
+
+  def config = site.config
+  def draft? = site.draft
+
+  def render(template, locals = {})
+    erb = (View.cache[template] ||= ERB.new(File.read(File.join(TEMPLATES, template)), trim_mode: '-').tap do |e|
+      e.filename = File.join(TEMPLATES, template)
+    end)
+    b = binding
+    locals.each { |k, v| b.local_variable_set(k, v) }
+    erb.result(b)
+  end
+
+  def partial(name, **locals) = render("partials/_#{name}.erb", locals)
+
+  # Relative URL to a page or file inside the site (works on file:// and under any sub-path).
+  def u(path = 'index.html') = "#{root}#{path}"
+  def img(path) = u("assets/img/#{path}")
+
+  def athlete_url(a) = u("atletas/#{a['id']}.html")
+  def event_url(e) = u("eventos.html##{e['id']}")
+
+  # Athlete name, linked to their page only when they have one.
+  def athlete_link(a)
+    name = h(a['name'])
+    html = site.profile_page?(a) ? %(<a href="#{h athlete_url(a)}">#{name}</a>) : name
+    html += ' <span class="badge badge--draft">Borrador</span>' if site.draft_badge?(a)
+    html
+  end
+
+  def instagram_url(handle = config['instagramHandle']) = "https://www.instagram.com/#{handle}/"
+  def instagram_dm_url(handle = config['instagramHandle']) = "https://ig.me/m/#{handle}"
+
+  def whatsapp_url(text = nil)
+    return nil unless config['whatsappNumber']
+
+    "https://wa.me/#{config['whatsappNumber']}#{text ? "?text=#{url_encode(text)}" : ''}"
+  end
+
+  def osm_url(query) = "https://www.openstreetmap.org/search?query=#{url_encode(query)}"
+
+  def number(v)
+    return '—' if v.nil?
+
+    s = v.to_f == v.to_i ? v.to_i.to_s : format('%.2f', v).sub(/0+\z/, '')
+    int, dec = s.split('.')
+    int = int.reverse.scan(/\d{1,3}/).join('.').reverse if int.length > 4
+    dec ? "#{int},#{dec}" : int
+  end
+
+  def kg(v) = v.nil? ? '—' : "#{number(v)} kg"
+  def eur(v) = "#{number(v)} €"
+
+  def date(iso)
+    return 'Fecha por confirmar' unless iso
+
+    d = Date.iso8601(iso)
+    "#{d.day} de #{MONTHS[d.month - 1]} de #{d.year}"
+  end
+
+  def class_label(wc)
+    return '—' unless wc
+
+    wc.include?('+') ? "#{wc.delete('+')}+ kg" : "#{wc.start_with?('-') ? wc : "-#{wc}"} kg"
+  end
+
+  def years_label(a) = "#{a['startYear']}–#{a['endYear'] || 'presente'}"
+
+  def best_note(best) = best ? "#{best[:event]['name']} · #{date(best[:event]['date'])}" : ''
+
+  # Medal counts with screen-reader friendly labels. Empty string when there are none.
+  def medal_summary(m, empty: '—')
+    parts = %w[gold silver bronze].filter_map do |k|
+      next if m[k].zero?
+
+      %(<span class="medal"><span aria-hidden="true">#{Site::MEDAL_EMOJI[k]}</span> #{m[k]}) +
+        %(<span class="visually-hidden"> de #{Site::MEDAL_LABEL[k]}</span></span>)
+    end
+    parts.empty? ? %(<span class="muted">#{h empty}</span>) : %(<span class="medals">#{parts.join(' ')}</span>)
+  end
+
+  def medal_icon(medal)
+    return '' unless medal
+
+    %(<span title="Medalla de #{Site::MEDAL_LABEL[medal]}"><span aria-hidden="true">#{Site::MEDAL_EMOJI[medal]}</span>) +
+      %(<span class="visually-hidden">medalla de #{Site::MEDAL_LABEL[medal]}</span></span>)
+  end
+
+  def nav_current(key) = key == current ? ' aria-current="page"' : ''
+end
+
+# ---------------------------------------------------------------------------
+# Build
+# ---------------------------------------------------------------------------
+data, errors = CheckData.run
+unless errors.empty?
+  warn "Build aborted: data check failed with #{errors.size} error(s):"
+  errors.each { |e| warn "  - #{e}" }
+  exit 1
+end
+
+site = Site.new(data, draft: DRAFT, today: BUILD_DATE)
+
+PAGES = [
+  { out: 'index.html', tpl: 'index', nav: 'inicio', title: nil },
+  { out: 'club.html', tpl: 'club', nav: 'club', title: 'El club',
+    description: 'Quiénes somos y dónde entrenamos: gimnasios Conquer de Oviedo (sede), Gijón y León. Cómo hacerte del club.' },
+  { out: 'empieza.html', tpl: 'empieza', nav: 'empieza', title: 'Empieza aquí',
+    description: 'Cómo empezar en el powerlifting con Conquer Power Club: pasos, material, costes, tu primera competición y preguntas frecuentes.' },
+  { out: 'atletas.html', tpl: 'atletas', nav: 'atletas', title: 'Atletas',
+    description: 'Atletas de Conquer Power Club: mejores marcas en competición oficial, medallas y récords del club.' },
+  { out: 'eventos.html', tpl: 'eventos', nav: 'eventos', title: 'Eventos',
+    description: 'Campeonatos organizados por Conquer Power Club y competiciones AEP en las que ha participado el club.' },
+  { out: 'tienda.html', tpl: 'tienda', nav: 'tienda', title: 'Tienda',
+    description: 'Camisetas y sudaderas de Conquer Power Club. Reserva por Instagram.' },
+  { out: 'patrocinadores.html', tpl: 'patrocinadores', nav: 'patrocinadores', title: 'Patrocinadores',
+    description: 'Negocios que apoyan a Conquer Power Club y cómo patrocinar al club.' },
+  { out: '404.html', tpl: '404', nav: nil, title: 'Página no encontrada' }
+].freeze
+
+def write_page(site, out:, tpl:, nav:, title:, description: nil, locals: {})
+  depth = out.count('/')
+  view = View.new(site, root: '../' * depth, current: nav)
+  content = view.render("pages/#{tpl}.erb", locals)
+  html = view.render('layout.erb', content: content, title: title,
+                                   description: description || site.config['description'])
+  path = File.join(OUT_DIR, out)
+  FileUtils.mkdir_p(File.dirname(path))
+  File.write(path, html)
+end
+
+FileUtils.rm_rf(OUT_DIR)
+FileUtils.mkdir_p(OUT_DIR)
+FileUtils.mkdir_p(File.join(OUT_DIR, 'assets'))
+FileUtils.cp_r(File.join(ROOT, 'assets', 'css'), File.join(OUT_DIR, 'assets'))
+FileUtils.cp_r(File.join(ROOT, 'assets', 'img'), File.join(OUT_DIR, 'assets'))
+FileUtils.cp_r(File.join(ROOT, 'assets', 'fonts'), File.join(OUT_DIR, 'assets'))
+Dir.glob(File.join(OUT_DIR, '**', '.DS_Store')).each { |f| File.delete(f) }
+File.write(File.join(OUT_DIR, '.nojekyll'), '')
+
+PAGES.each { |p| write_page(site, **p) }
+site.profile_athletes.each do |a|
+  write_page(site, out: "atletas/#{a['id']}.html", tpl: 'atleta', nav: 'atletas', title: a['name'],
+                   description: "#{a['name']}: mejores marcas e historial de competición con #{site.config['name']}.",
+                   locals: { s: site.summary(a) })
+end
+
+st = site.stats
+m = st[:medals]
+puts "#{DRAFT ? 'DRAFT preview' : 'Site'} built in #{OUT_DIR.sub("#{ROOT}/", '')}/ (date #{BUILD_DATE})"
+puts "  athletes: #{st[:athletes]} · competitions: #{st[:competitions]} · organised: #{st[:organised]} · " \
+     "medals: #{m['total']} (#{m['gold']} gold, #{m['silver']} silver, #{m['bronze']} bronze) · " \
+     "upcoming: #{site.upcoming_events.size} · athlete pages: #{site.profile_athletes.size}"
+puts '  Draft preview: do NOT publish this folder.' if DRAFT

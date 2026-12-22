@@ -1,0 +1,26 @@
+{
+  "name": "Conquer Power Club",
+  "shortName": "CPC",
+  "tagline": "Club de powerlifting en Asturias y León. Fuerza, técnica y comunidad.",
+  "description": "Conquer Power Club: club de powerlifting afiliado a la AEP con sede en Oviedo y grupos de entrenamiento en los gimnasios Conquer de Oviedo, Gijón y León.",
+  "hqCity": "Oviedo",
+  "foundedYear": 2025,
+  "instagramHandle": "conquerpowerclub",
+  "gymInstagramHandle": "conquer.fitclub",
+  "gymWebsite": "https://conquerfitclub.es/",
+  "whatsappNumber": null,
+  "email": null,
+  "federation": {
+    "name": "Asociación Española de Powerlifting (AEP)",
+    "short": "AEP",
+    "url": "https://powerliftingspain.es/",
+    "international": "IPF"
+  },
+  "pricing": {
+    "kitMin": 0,
+    "kitMax": 80,
+    "aepLicence": 75,
+    "firstCompAep3": 30
+  },
+  "openDay": "Primer sábado de cada mes (fecha por confirmar)"
+}

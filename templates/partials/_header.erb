@@ -1,0 +1,18 @@
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="<%= h u %>">
+        <span class="logo-mark">CONQUER</span>
+        <span class="logo-sub">Power Club</span>
+        <span class="visually-hidden">, inicio</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Principal">
+<%= partial('nav_list') %>
+      </nav>
+      <details class="nav-mobile">
+        <summary><span class="bar" aria-hidden="true"></span> Menú</summary>
+        <nav aria-label="Principal (móvil)">
+<%= partial('nav_list') %>
+        </nav>
+      </details>
+    </div>
+  </header>
