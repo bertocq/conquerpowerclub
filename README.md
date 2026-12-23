@@ -59,3 +59,5 @@ revisar; **nunca se publica** (la carpeta `tmp/` no se sube al repositorio).
 
 La web queda en `https://<usuario-u-organización>.github.io/conquerpowerclub/`. Todos los enlaces son relativos, así
 que funciona igual en esa dirección, con un dominio propio o abriendo los ficheros en local.
+La única excepción es `404.html`, que usa enlaces absolutos a partir de `"basePath"` en `data/site.json`
+(`"/conquerpowerclub/"`). Si publicas con un dominio propio en la raíz, cámbialo a `"/"`.

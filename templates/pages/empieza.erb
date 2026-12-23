@@ -65,7 +65,32 @@
       </div>
     </section>
 
-    <section class="section section--alt">
+    <section id="glosario" class="section section--alt">
+      <div class="container prose">
+        <h2>Glosario</h2>
+        <p class="muted">Las palabras que oirás en el gimnasio y verás en esta web, explicadas desde cero.</p>
+        <dl class="glossary">
+          <dt>Powerlifting</dt>
+          <dd>Deporte de fuerza con tres movimientos: sentadilla, press banca y peso muerto (en inglés <abbr title="Squat, Bench, Deadlift">SBD</abbr>). Tienes tres intentos en cada uno.</dd>
+          <dt>Total</dt>
+          <dd>La suma de tu mejor intento válido en cada uno de los tres movimientos. Es lo que decide la clasificación.</dd>
+          <dt><%= h fed['short'] %> e <%= h fed['international'] %></dt>
+          <dd>La <%= h fed['name'] %> organiza las competiciones en España y es miembro de la <%= h fed['international'] %> (Federación Internacional de Powerlifting), que fija las reglas y el material homologado.</dd>
+          <dt id="glosario-niveles">AEP-3, AEP-2 y AEP-1</dt>
+          <dd><strong>AEP-3:</strong> campeonatos de iniciación, ideales para debutar. <strong>AEP-2:</strong> campeonatos regionales. <strong>AEP-1</strong> y <strong>Campeonato de España:</strong> nivel nacional, con marcas mínimas para participar.</dd>
+          <dt>Categorías de peso</dt>
+          <dd>Compites con gente de tu peso corporal. «−69 kg» significa hasta 69 kg; «84+ kg» o «120+ kg», más de 84 o de 120 kg. Te pesas el mismo día de la competición.</dd>
+          <dt>Divisiones por edad</dt>
+          <dd><strong>Subjúnior</strong> (14 a 18 años), <strong>Júnior</strong> (19 a 23), <strong>Open</strong> (la categoría absoluta, abierta a cualquier edad) y <strong>Máster 1 a 4</strong> (a partir de 40 años, por tramos de diez).</dd>
+          <dt>Puntos <abbr title="International Powerlifting Federation">IPF</abbr> GL</dt>
+          <dd>Una fórmula que compara a levantadores de distinto peso corporal y sexo. Sirve para elegir al mejor levantador de un campeonato.</dd>
+          <dt>Jueces, banderas e intento nulo</dt>
+          <dd>Tres jueces valoran cada intento con luz (o bandera) blanca si es válido o roja si no lo es. Con dos blancas el intento cuenta; si no, es un «intento nulo» y no suma.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="container prose">
         <h2>Preguntas frecuentes</h2>
         <div class="faq">

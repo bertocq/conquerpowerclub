@@ -4,7 +4,8 @@
   by_year = site.attended_events.group_by { |e| e['date'][0, 4] }
   lead = organised.any? ? "#{organised.size} #{organised.size == 1 ? 'campeonato organizado' : 'campeonatos organizados'} por el club y #{site.attended_events.size} competiciones más en las que hemos levantado." : 'Competiciones en las que ha levantado el club.'
 -%>
-<%= partial('page_header', eyebrow: 'Eventos', heading: 'Organizamos y competimos', lead: lead) %>
+<%- extra = %(        <p class="small muted">¿Qué significan AEP-3, AEP-2 u Open? <a href="#{h glossary_url('glosario-niveles')}">Míralo en el glosario</a>.</p>) -%>
+<%= partial('page_header', eyebrow: 'Eventos', heading: 'Organizamos y competimos', lead: lead, extra: extra) %>
 
 <%- if upcoming.any? -%>
     <section class="section">

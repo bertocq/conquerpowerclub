@@ -61,7 +61,24 @@
 <%- if s[:results].empty? -%>
         <p class="muted">Sin competiciones registradas todavía.</p>
 <%- else -%>
-        <div class="table-wrap table-compact">
+<%- # Mobile first: one card per competition; the table replaces the cards on wide screens. -%>
+        <ol class="history-cards">
+<%- s[:results].each do |r| -%>
+<%- e = site.event(r['eventId']) -%>
+          <li class="card">
+            <p class="small muted"><time datetime="<%= h e['date'] %>"><%= h date(e['date']) %></time><% if e['level'] %> · <%= h e['level'] %><% end %></p>
+            <h3><a href="<%= h event_url(e) %>"><%= h e['name'] %></a></h3>
+            <p class="small muted"><%= h [r['division'], class_label(r['weightClass']), r['event'], (r['bodyweight'] ? "#{number(r['bodyweight'])} kg corporales" : nil)].compact.join(' · ') %></p>
+            <dl class="lifts">
+<%- Site::LIFTS.each do |l| -%>
+              <div<%= ' class="is-total"' if l == 'total' %>><dt><%= h Site::LIFT_LABELS[l] %></dt><dd><%= h kg(r[l]) %></dd></div>
+<%- end -%>
+            </dl>
+            <p>Puesto: <strong><%= h(r['place'] ? "#{r['place']}.º" : '—') %></strong> <%= medal_icon(r['medal']) %></p>
+          </li>
+<%- end -%>
+        </ol>
+        <div class="table-wrap table-compact history-table">
           <table>
             <caption>Competiciones de <%= h a['name'] %> con el club</caption>
             <thead>

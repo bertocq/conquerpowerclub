@@ -69,8 +69,18 @@ class Site
   def organised_events = past_events.select { |e| e['organisedByClub'] }
   def attended_events = past_events.reject { |e| e['organisedByClub'] }
 
+  # Chronological key of a result: event date, then event id (deterministic for same-day events).
+  # Every "first" / "most recent" decision on the site goes through this key.
+  def result_key(r) = [event(r['eventId'])['date'], r['eventId']]
+
+  # Most recent first (date desc, then eventId desc).
   def results_for_athlete(id)
-    results.select { |r| r['athleteId'] == id }.sort_by { |r| event(r['eventId'])['date'] }.reverse
+    results.select { |r| r['athleteId'] == id }.sort_by { |r| result_key(r) }.reverse
+  end
+
+  # Weight class of the most recent result that has one (date desc, then eventId desc).
+  def latest_weight_class(list)
+    list.select { |r| r['weightClass'] }.max_by { |r| result_key(r) }&.dig('weightClass')
   end
 
   def results_for_event(id)
@@ -83,17 +93,14 @@ class Site
     lift != 'total' || result['event'].nil? || result['event'].upcase == 'SBD'
   end
 
+  # Best mark for a lift. On equal weight the FIRST time it was achieved wins (earliest date, then eventId),
+  # whatever the order of results.json. Athlete bests, cards, profiles and club records all use this.
   def best_of(list, lift)
-    best = nil
-    list.each do |r|
-      v = r[lift]
-      next unless v.is_a?(Numeric) && v.positive? && Site.counts_for?(r, lift)
-      next if best && v <= best[:value]
+    r = list.select { |x| x[lift].is_a?(Numeric) && x[lift].positive? && Site.counts_for?(x, lift) }
+            .min_by { |x| [-x[lift], *result_key(x)] }
+    return nil unless r
 
-      ev = event(r['eventId'])
-      best = { value: v, event: ev, athlete_id: r['athleteId'], weight_class: r['weightClass'] }
-    end
-    best
+    { value: r[lift], event: event(r['eventId']), athlete_id: r['athleteId'], weight_class: r['weightClass'] }
   end
 
   def bests(list) = LIFTS.to_h { |l| [l, best_of(list, l)] }
@@ -114,7 +121,7 @@ class Site
         results: list,
         bests: bests(list),
         medals: medals(list),
-        weight_class: list.find { |r| r['weightClass'] }&.dig('weightClass'),
+        weight_class: latest_weight_class(list),
         competitions: list.map { |r| r['eventId'] }.uniq.size,
         last_medal: medal_dates.max
       }
@@ -271,6 +278,9 @@ class View
   def years_label(a) = "#{a['startYear']}–#{a['endYear'] || 'presente'}"
 
   def best_note(best) = best ? "#{best[:event]['name']} · #{date(best[:event]['date'])}" : ''
+  # Short form for tight spaces (records): competition and year.
+  def best_note_short(best) = best ? "#{best[:event]['name']} · #{best[:event]['date'][0, 4]}" : ''
+  def glossary_url(anchor = 'glosario') = u("empieza.html##{anchor}")
 
   # Medal counts with screen-reader friendly labels. Empty string when there are none.
   def medal_summary(m, empty: '—')
@@ -319,14 +329,16 @@ PAGES = [
     description: 'Camisetas y sudaderas de Conquer Power Club. Reserva por Instagram.' },
   { out: 'patrocinadores.html', tpl: 'patrocinadores', nav: 'patrocinadores', title: 'Patrocinadores',
     description: 'Negocios que apoyan a Conquer Power Club y cómo patrocinar al club.' },
-  { out: '404.html', tpl: '404', nav: nil, title: 'Página no encontrada' }
+  # GitHub Pages serves 404.html at the missing URL itself, so relative links would break at nested paths:
+  # this page alone uses absolute links built from site.json "basePath".
+  { out: '404.html', tpl: '404', nav: nil, title: 'Página no encontrada', absolute: true, noindex: true }
 ].freeze
 
-def write_page(site, out:, tpl:, nav:, title:, description: nil, locals: {})
-  depth = out.count('/')
-  view = View.new(site, root: '../' * depth, current: nav)
+def write_page(site, out:, tpl:, nav:, title:, description: nil, locals: {}, absolute: false, noindex: false)
+  root = absolute ? site.config['basePath'] : '../' * out.count('/')
+  view = View.new(site, root: root, current: nav)
   content = view.render("pages/#{tpl}.erb", locals)
-  html = view.render('layout.erb', content: content, title: title,
+  html = view.render('layout.erb', content: content, title: title, noindex: noindex,
                                    description: description || site.config['description'])
   path = File.join(OUT_DIR, out)
   FileUtils.mkdir_p(File.dirname(path))

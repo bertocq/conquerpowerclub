@@ -9,10 +9,27 @@
     <section id="records" class="section">
       <div class="container">
         <h2>Récords del club</h2>
-        <p class="muted">Mejor marca de un atleta del club en competición oficial, por sexo y categoría de peso. El total solo cuenta en competiciones de los tres movimientos.</p>
+        <p class="muted">Mejor marca de un atleta del club en competición oficial, por sexo y categoría de peso. El total solo cuenta en competiciones de los tres movimientos. ¿Dudas con las categorías o el total? <a href="<%= h glossary_url %>">Mira el glosario</a>.</p>
 <%- records.group_by { |r| r[:sex] }.each do |sex, rows| -%>
         <h3 class="section-sub"><%= h Site::SEX_LABEL[sex] %></h3>
-        <div class="table-wrap table-compact">
+<%- # Mobile first: one card per weight class; the table replaces the cards on wide screens. -%>
+        <ul class="record-cards">
+<%- rows.each do |r| -%>
+          <li class="card record-card">
+            <h4><%= h class_label(r[:weight_class]) %></h4>
+            <dl>
+<%- Site::LIFTS.each do |l| -%>
+<%- b = r[:bests][l] -%>
+              <div<%= ' class="is-total"' if l == 'total' %>>
+                <dt><%= h Site::LIFT_LABELS[l] %></dt>
+                <dd><%= partial('lift', best: b) %><% if b %> <span class="holder"><%= athlete_link(site.athlete(b[:athlete_id])) %></span><span class="cell-sub"><%= h best_note_short(b) %></span><% end %></dd>
+              </div>
+<%- end -%>
+            </dl>
+          </li>
+<%- end -%>
+        </ul>
+        <div class="table-wrap table-compact records-table">
           <table>
             <caption class="visually-hidden">Récords del club · <%= h Site::SEX_LABEL[sex] %></caption>
             <thead>
@@ -29,7 +46,7 @@
                 <th scope="row"><%= h class_label(r[:weight_class]) %></th>
 <%- Site::LIFTS.each do |l| -%>
 <%- b = r[:bests][l] -%>
-                <td class="num"><%= partial('lift', best: b) %><% if b %><span class="cell-sub"><%= athlete_link(site.athlete(b[:athlete_id])) %></span><% end %></td>
+                <td class="num"><%= partial('lift', best: b) %><% if b %><span class="cell-sub"><%= athlete_link(site.athlete(b[:athlete_id])) %></span><span class="cell-sub where"><%= h best_note_short(b) %></span><% end %></td>
 <%- end -%>
               </tr>
 <%- end -%>
@@ -51,7 +68,33 @@
 <%- end -%>
 <%- groups.each do |sex, classes| -%>
         <h3 class="section-sub" id="atletas-<%= h sex.downcase %>"><%= h Site::SEX_LABEL[sex] %></h3>
-        <div class="table-wrap table-compact">
+<%- # Mobile first: compact list (name, total, medals), tap to see every lift; full table on wide screens. -%>
+        <div class="athlete-list">
+<%- classes.each do |wc, rows| -%>
+          <h4 class="group-title"><%= wc ? h(class_label(wc)) : 'Sin categoría' %></h4>
+          <ul>
+<%- rows.each do |s| -%>
+<%- a = s[:athlete] -%>
+            <li<%= ' class="is-former"' unless site.active?(a) %>>
+              <details>
+                <summary>
+                  <span class="ar-name"><%= athlete_link(a) %><span class="cell-sub"><%= h years_label(a) %></span></span>
+                  <span class="ar-total"><span class="visually-hidden">Total: </span><%= partial('lift', best: s[:bests]['total']) %></span>
+                  <span class="ar-medals"><%= medal_summary(s[:medals]) %></span>
+                </summary>
+                <dl class="lifts">
+<%- Site::LIFTS.each do |l| -%>
+                  <div<%= ' class="is-total"' if l == 'total' %>><dt><%= h Site::LIFT_LABELS[l] %></dt><dd><%= partial('lift', best: s[:bests][l]) %></dd></div>
+<%- end -%>
+                </dl>
+                <p class="small muted"><%= s[:competitions] %> <%= s[:competitions] == 1 ? 'competición' : 'competiciones' %><% if a['openpowerlifting'] %> · <a href="<%= h a['openpowerlifting'] %>" rel="noopener">OpenPowerlifting<span class="visually-hidden"> de <%= h a['name'] %></span></a><% end %></p>
+              </details>
+            </li>
+<%- end -%>
+          </ul>
+<%- end -%>
+        </div>
+        <div class="table-wrap table-compact athletes-table">
           <table>
             <caption class="visually-hidden">Atletas del club · <%= h Site::SEX_LABEL[sex] %>, por categoría de peso</caption>
             <thead>
@@ -88,7 +131,7 @@
         </div>
 <%- end -%>
 <%- if groups.any? -%>
-        <p class="muted legend">Pasa el ratón (o toca) sobre una marca para ver en qué competición se hizo. Años: 2025–presente = en activo.</p>
+        <p class="muted legend"><span class="athlete-list-hint">Toca un atleta para ver todas sus marcas. </span>Años: 2025–presente = en activo. Las categorías de peso y las divisiones (Open, Máster…) se explican en el <a href="<%= h glossary_url %>">glosario</a>.</p>
 <%- end -%>
       </div>
     </section>

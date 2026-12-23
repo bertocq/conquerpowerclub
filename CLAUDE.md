@@ -12,7 +12,8 @@ comments and this file are English.
   `"listed": false` removes the athlete and all their results from the public site.
 - **Never publish a draft.** `ruby build.rb --draft` writes to `tmp/preview/` (gitignored). Never copy it into `docs/`.
 - All internal links are **relative** (use the `u()` / `img()` helpers). The site must work opened via `file://`
-  and under the GitHub Pages sub-path `/conquerpowerclub/`. Never write `href="/..."`.
+  and under the GitHub Pages sub-path `/conquerpowerclub/`. Never write `href="/..."`. Only exception: `404.html`
+  (GitHub Pages serves it at the missing URL, so it is rendered with absolute links from `site.json` `basePath`).
 - HTML-escape every data value in templates with `h(...)`. Only helper output that is already escaped
   (`athlete_link`, `medal_summary`, `medal_icon`, `partial`) is printed raw.
 - Research notes and raw research data live outside this repo; never copy them in.
@@ -41,9 +42,10 @@ committed output: commit it together with the source change.
 ## Data files (`data/`)
 
 - `site.json`: name, tagline, description, hqCity, foundedYear, instagramHandle (club IG; DM link is
-  `ig.me/m/<handle>`), gymInstagramHandle, gymWebsite, whatsappNumber (digits, e.g. `"34600000000"`, or `null` to
-  hide every WhatsApp button), email (`null` hides it; shown in the footer when set), federation, pricing
-  (kitMin, kitMax, aepLicence, firstCompAep3), openDay.
+  `ig.me/m/<handle>`), gymInstagramHandle, basePath (URL path the site is served from, used only by `404.html`:
+  `"/conquerpowerclub/"` on GitHub Pages; change to `"/"` if a custom domain serves the site at the root), gymWebsite,
+  whatsappNumber (digits, e.g. `"34600000000"`, or `null` to hide every WhatsApp button), email (`null` hides it;
+  shown in the footer when set), federation, pricing (kitMin, kitMax, aepLicence, firstCompAep3), openDay.
 - `athletes.json`: `{id, name, sex: "M"|"F", startYear, endYear (null = active), openpowerlifting, listed, profile,
   instagram (handle only, or null), bio (text, blank line = new paragraph, or null), photos: [{file, alt}]}`.
 - `events.json`: `{id, name, date: "YYYY-MM-DD", city, region, level, organisedByClub, resultsUrl, notes}`; organised
@@ -73,6 +75,11 @@ the athlete entirely. Rebuild: `build.rb` wipes `docs/` first, so the old page i
 
 ## Design
 
+- **Mobile-first.** Base CSS targets ~360–390px phones; desktop is the enhancement (`min-width` media queries).
+  Most visitors arrive from Instagram on their phone. Every layout/table/component change must work without
+  horizontal page scroll at 360px first. Prefer stacked cards over wide tables on mobile (records, athletes and
+  profile history render cards/lists on phones and the full table only from a breakpoint). Do not rely on `title`
+  tooltips or hover: they do not work on touch.
 - Brand is monochrome (black, greys, white), matching the Conquer kit and conquerfitclub.es. All colours are CSS
   custom properties in `:root` of `assets/css/site.css`; do not add hex values elsewhere. Only the draft banner
   (yellow) and the WhatsApp button (green) are off-brand on purpose.

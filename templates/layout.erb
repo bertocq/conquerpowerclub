@@ -13,6 +13,8 @@
   <meta property="og:locale" content="es_ES">
 <%- if draft? -%>
   <meta name="robots" content="noindex, nofollow">
+<%- elsif noindex -%>
+  <meta name="robots" content="noindex">
 <%- end -%>
   <link rel="preload" href="<%= h u('assets/fonts/anton-400.woff2') %>" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<%= h u('assets/css/fonts.css') %>">

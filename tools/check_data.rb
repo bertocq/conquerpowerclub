@@ -121,6 +121,9 @@ module CheckData
     if site['email'] && !site['email'].to_s.match?(/\A[^@\s]+@[^@\s]+\.[^@\s]+\z/)
       errors << 'site.json: "email" is not a valid address'
     end
+    unless site['basePath'].is_a?(String) && site['basePath'].match?(%r{\A/([^/\s]+/)*\z})
+      errors << 'site.json: "basePath" must be the URL path where the site is served, starting and ending with "/" (e.g. "/conquerpowerclub/" or "/")'
+    end
     pricing = site['pricing']
     unless pricing.is_a?(Hash) && %w[kitMin kitMax aepLicence firstCompAep3].all? { |k| pricing[k].is_a?(Numeric) }
       errors << 'site.json: "pricing" needs numeric kitMin, kitMax, aepLicence and firstCompAep3'
