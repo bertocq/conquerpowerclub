@@ -64,7 +64,7 @@
 <%- if groups.empty? -%>
         <p class="muted">Pronto presentaremos a los atletas del club.</p>
 <%- else -%>
-        <p class="muted">Agrupados por categoría de peso de su última competición. Primero los atletas en activo y después quienes han pasado por el club.</p>
+        <p class="muted">Agrupados por categoría de peso de su última competición. Primero los atletas en activo y después quienes han pasado por el club.<span class="athlete-list-hint"> Toca un atleta para ver todas sus marcas.</span></p>
 <%- end -%>
 <%- groups.each do |sex, classes| -%>
         <h3 class="section-sub" id="atletas-<%= h sex.downcase %>"><%= h Site::SEX_LABEL[sex] %></h3>
@@ -131,7 +131,7 @@
         </div>
 <%- end -%>
 <%- if groups.any? -%>
-        <p class="muted legend"><span class="athlete-list-hint">Toca un atleta para ver todas sus marcas. </span>Años: 2025–presente = en activo. Las categorías de peso y las divisiones (Open, Máster…) se explican en el <a href="<%= h glossary_url %>">glosario</a>.</p>
+        <p class="muted legend">Años: 2025–presente = en activo. Las categorías de peso y las divisiones (Open, Máster…) se explican en el <a href="<%= h glossary_url %>">glosario</a>.</p>
 <%- end -%>
       </div>
     </section>

@@ -1,5 +1,15 @@
 [
   {
+    "id": "singlet-competicion",
+    "name": "Singlet de competición",
+    "year": null,
+    "image": "shop/singlet-placeholder.svg",
+    "status": "on-sale",
+    "price": null,
+    "sizes": [],
+    "description": "El singlet oficial del club para competir. Bajo pedido: escríbenos con tu talla y te confirmamos precio y plazo de entrega."
+  },
+  {
     "id": "camiseta-ejemplo-2026",
     "name": "Camiseta de ejemplo 2026",
     "year": 2026,

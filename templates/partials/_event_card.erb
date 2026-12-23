@@ -25,11 +25,11 @@
           </div>
 <%- end -%>
 <%- if Array(e['photos']).any? -%>
-          <ul class="photos">
-<%- e['photos'].each do |ph| -%>
-            <li><img src="<%= h img(ph['file']) %>" alt="<%= h ph['alt'] %>" loading="lazy"></li>
-<%- end -%>
-          </ul>
+<%# Collapsed by default so a long gallery does not stretch the events page on phones. -%>
+          <details class="event-photos">
+            <summary>Ver fotos (<%= e['photos'].size %>)</summary>
+<%= partial('gallery', photos: e['photos'], label: "Fotos: #{e['name']}") %>
+          </details>
 <%- end -%>
 <%- if show_results -%>
 <%= partial('event_results', e: e) %>

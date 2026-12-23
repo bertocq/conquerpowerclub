@@ -15,7 +15,7 @@ Todo el contenido está en ficheros JSON dentro de `data/`:
 
 | Fichero | Qué contiene |
 |---|---|
-| `site.json` | Nombre, textos generales, Instagram, WhatsApp y email (opcionales), precios de «Empieza aquí», día abierto. |
+| `site.json` | Nombre, textos generales, Instagram, WhatsApp y email (opcionales), precios de «Empieza en el powerlifting», día abierto. |
 | `athletes.json` | Atletas. `listed` = aparece en la web pública; `profile` = tiene página propia (solo con consentimiento). `endYear: null` = en activo. |
 | `events.json` | Competiciones. `organisedByClub: true` para las organizadas por el club (admiten crónica, fotos y cifras). |
 | `results.json` | Un resultado por atleta y competición (marcas en kg, puesto, medalla). |

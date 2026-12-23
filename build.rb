@@ -171,6 +171,9 @@ class Site
     }
   end
 
+  # Most recent past event with photos (home "El club en acción" strip), or nil.
+  def latest_photo_event = past_events.find { |e| Array(e['photos']).any? }
+
   def on_sale = shop.select { |s| s['status'] == 'on-sale' }
   def past_designs = shop.select { |s| s['status'] == 'past' }.sort_by { |s| -(s['year'] || 0) }
 
@@ -227,6 +230,43 @@ class View
   # Relative URL to a page or file inside the site (works on file:// and under any sub-path).
   def u(path = 'index.html') = "#{root}#{path}"
   def img(path) = u("assets/img/#{path}")
+
+  # <img> for a data photo ({file, alt}) with intrinsic size (avoids layout shift), lazy and async.
+  def photo_tag(ph, cls: nil)
+    size = View.image_size(ph['file'])
+    attrs = [%(src="#{h img(ph['file'])}"), %(alt="#{h ph['alt']}")]
+    attrs << %(width="#{size[0]}" height="#{size[1]}") if size
+    attrs << %(class="#{h cls}") if cls
+    "<img #{attrs.join(' ')} loading=\"lazy\" decoding=\"async\">"
+  end
+
+  # [width, height] of a JPEG under assets/img/ (reads the SOF marker), nil for other formats.
+  def self.image_size(rel)
+    @sizes ||= {}
+    return @sizes[rel] if @sizes.key?(rel)
+
+    @sizes[rel] = File.open(File.join(ROOT, 'assets', 'img', rel), 'rb') do |io|
+      next nil unless io.read(2) == "\xFF\xD8".b
+
+      size = nil
+      until size || io.eof?
+        next unless io.readbyte == 0xFF
+
+        marker = io.readbyte
+        marker = io.readbyte while marker == 0xFF
+        next if marker == 0x01 || (0xD0..0xD8).cover?(marker)
+
+        len = io.read(2).unpack1('n')
+        if (0xC0..0xCF).cover?(marker) && ![0xC4, 0xC8, 0xCC].include?(marker)
+          height, width = io.read(5).unpack('Cnn').drop(1)
+          size = [width, height]
+        else
+          io.seek(len - 2, IO::SEEK_CUR)
+        end
+      end
+      size
+    end
+  end
 
   def athlete_url(a) = u("atletas/#{a['id']}.html")
   def event_url(e) = u("eventos.html##{e['id']}")
@@ -319,7 +359,7 @@ PAGES = [
   { out: 'index.html', tpl: 'index', nav: 'inicio', title: nil },
   { out: 'club.html', tpl: 'club', nav: 'club', title: 'El club',
     description: 'Quiénes somos y dónde entrenamos: gimnasios Conquer de Oviedo (sede), Gijón y León. Cómo hacerte del club.' },
-  { out: 'empieza.html', tpl: 'empieza', nav: 'empieza', title: 'Empieza aquí',
+  { out: 'empieza.html', tpl: 'empieza', nav: 'empieza', title: 'Empieza en el powerlifting',
     description: 'Cómo empezar en el powerlifting con Conquer Power Club: pasos, material, costes, tu primera competición y preguntas frecuentes.' },
   { out: 'atletas.html', tpl: 'atletas', nav: 'atletas', title: 'Atletas',
     description: 'Atletas de Conquer Power Club: mejores marcas en competición oficial, medallas y récords del club.' },
@@ -351,6 +391,7 @@ FileUtils.mkdir_p(File.join(OUT_DIR, 'assets'))
 FileUtils.cp_r(File.join(ROOT, 'assets', 'css'), File.join(OUT_DIR, 'assets'))
 FileUtils.cp_r(File.join(ROOT, 'assets', 'img'), File.join(OUT_DIR, 'assets'))
 FileUtils.cp_r(File.join(ROOT, 'assets', 'fonts'), File.join(OUT_DIR, 'assets'))
+FileUtils.cp_r(File.join(ROOT, 'assets', 'video'), File.join(OUT_DIR, 'assets'))
 Dir.glob(File.join(OUT_DIR, '**', '.DS_Store')).each { |f| File.delete(f) }
 File.write(File.join(OUT_DIR, '.nojekyll'), '')
 

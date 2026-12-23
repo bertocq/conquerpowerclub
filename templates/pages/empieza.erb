@@ -3,8 +3,8 @@
   p = config['pricing']
   steps = [
     ['Escríbenos', 'Mándanos un DM por Instagram contándonos en qué gimnasio entrenas (o te gustaría entrenar) y tu experiencia, aunque sea cero.'],
-    ['Ven a un entreno o al día abierto', "Entrena con el grupo: te enseñamos la técnica de los tres movimientos con cargas cómodas. Día abierto: #{config['openDay']}."],
-    ['Entrena con el equipo', 'Te integramos en el grupo de tu gimnasio (Oviedo, Gijón o León). Compartimos programación, consejos y muchos ánimos.'],
+    ['Ven a un entreno o al día abierto', "Queda con alguien del club en el gimnasio: te enseñamos la técnica de los tres movimientos con cargas cómodas. Día abierto: #{config['openDay']}."],
+    ['Entrena con el equipo', 'Entrena cuando te venga bien en tu gimnasio (Oviedo, Gijón o León) y coincide con otros atletas del club para ayudaros, compartir consejos y muchos ánimos.'],
     ['Tu primera competición', "Cuando te sientas preparado, te ayudamos a sacar la licencia #{fed['short']} y a elegir un campeonato de nivel AEP-3, pensado para debutar."]
   ]
   faq = [
@@ -13,12 +13,12 @@
     ['¿Qué material necesito?', "Para empezar, ropa cómoda y zapatillas planas: #{eur(p['kitMin'])}. Si te engancha, lo básico (cinturón, rodilleras, muñequeras) ronda los #{eur(p['kitMax'])}. Para competir necesitas material homologado por la IPF; te asesoramos antes de comprar nada."],
     ['¿Cuánto cuesta competir?', "La licencia anual de la #{fed['short']} cuesta unos #{eur(p['aepLicence'])} al año y la inscripción a un AEP-3 ronda los #{eur(p['firstCompAep3'])}. Precios orientativos: pueden cambiar cada temporada."],
     ['¿Hay edad mínima o máxima?', 'Hay categorías desde subjunior (14 años) hasta máster 4 (70 años o más). Los menores necesitan autorización de su tutor.'],
-    ['¿Es un deporte peligroso?', 'Con buena técnica y una progresión sensata, es de los deportes de fuerza más seguros. Por eso empezamos despacio y corregimos la técnica en grupo.'],
-    ['¿Y si no quiero competir?', 'Perfecto también. Puedes entrenar con el grupo, aprender y venir a animar a los compañeros. La comunidad es para todos.']
+    ['¿Es un deporte peligroso?', 'Con buena técnica y una progresión sensata, es de los deportes de fuerza más seguros. Por eso empezamos despacio y nos corregimos la técnica entre compañeros.'],
+    ['¿Y si no quiero competir?', 'Perfecto también. Puedes entrenar con nosotros, aprender y venir a animar a los compañeros. La comunidad es para todos.']
   ]
   extra = %(        <div class="btn-row">\n          <a class="btn btn--primary" href="#{h instagram_dm_url}" rel="noopener">Quiero probar</a>\n          <a class="btn btn--ghost" href="#{h u('club.html')}">Dónde entrenamos</a>\n        </div>)
 -%>
-<%= partial('page_header', eyebrow: 'Empieza aquí', heading: 'Prueba el power', lead: 'No hace falta experiencia ni ser el más fuerte del gimnasio. Solo ganas de aprender y de pasarlo bien levantando con un equipo.', extra: extra) %>
+<%= partial('page_header', eyebrow: 'Empieza en el powerlifting', heading: 'Prueba el power', lead: 'No hace falta experiencia ni ser el más fuerte del gimnasio. Solo ganas de aprender y de pasarlo bien levantando con un equipo.', extra: extra) %>
 
     <section class="section">
       <div class="container">
@@ -40,6 +40,9 @@
           <div class="stat"><strong><%= h eur(p['aepLicence']) %></strong><span>licencia <%= h fed['short'] %> al año</span></div>
           <div class="stat"><strong><%= h eur(p['firstCompAep3']) %></strong><span>inscripción a tu primer AEP-3</span></div>
         </div>
+<%- if config['gymInstagramHandle'] -%>
+        <p class="muted more">Cuota del gimnasio: consulta las tarifas en las historias destacadas de <a class="handle" href="<%= h instagram_url(config['gymInstagramHandle']) %>" rel="noopener">@<%= h config['gymInstagramHandle'] %></a>.</p>
+<%- end -%>
         <div class="prose section-sub">
           <h3>Material mínimo</h3>
           <ul>

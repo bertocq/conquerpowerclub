@@ -44,7 +44,19 @@
     "level": "AEP-2",
     "organisedByClub": false,
     "resultsUrl": "https://powerliftingspain.es/aep-2-regional-noroeste-1-reino-de-leon-leon-2025/",
-    "notes": "Organiza: Fuerza Norte."
+    "notes": "Organiza: Fuerza Norte.",
+    "photos": [
+      { "file": "club/leon-2025-01.jpg", "alt": "Atletas del club con el singlet negro de Conquer celebrando en la zona de calentamiento", "featured": true },
+      { "file": "club/leon-2025-02.jpg", "alt": "Dos atletas del club preparados en la zona de calentamiento antes de salir a la plataforma" },
+      { "file": "club/leon-2025-03.jpg", "alt": "Un atleta del club celebra con el puño en alto una sentadilla en la plataforma", "featured": true },
+      { "file": "club/leon-2025-04.jpg", "alt": "Una atleta del club con el singlet de Conquer abraza a una compañera tras su intento", "featured": true },
+      { "file": "club/leon-2025-05.jpg", "alt": "Un atleta del club en la plataforma con la barra cargada, ante el cartel del campeonato" },
+      { "file": "club/leon-2025-06.jpg", "alt": "Un atleta del club en la plataforma delante del cartel del AEP-2 de León" },
+      { "file": "club/leon-2025-07.jpg", "alt": "Un atleta del club con muñequeras rosas sonríe junto a los discos" },
+      { "file": "club/leon-2025-08.jpg", "alt": "Un atleta del club en lo más alto del podio, con la medalla al cuello, mientras le aplauden", "featured": true },
+      { "file": "club/leon-2025-09.jpg", "alt": "Podio de una categoría de peso con atletas del club, junto a los jueces del campeonato" },
+      { "file": "club/leon-2025-10.jpg", "alt": "Foto de grupo del club al terminar el campeonato, con medallas y trofeo", "featured": true }
+    ]
   },
   {
     "id": "conquer-power-cup-2026",

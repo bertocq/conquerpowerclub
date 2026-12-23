@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Singlet de competición negro con laterales grises (imagen provisional)">
+  <rect width="400" height="400" fill="#18181b"/>
+  <!-- Whole singlet in grey: side panels, straps and leg hems -->
+  <path d="M138 38 H166 Q200 112 234 38 H262 Q262 110 287 135 L291 250 Q300 285 305 352 L216 358 Q203 330 200 322 Q197 330 184 358 L95 352 Q100 285 109 250 L113 135 Q138 110 138 38 Z" fill="#71717a" stroke="#fafafa" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Black front panel: torso centre, crotch and inner thighs -->
+  <path d="M146 64 Q155 100 200 106 Q245 100 254 64 Q256 115 266 140 L268 252 Q282 290 290 334 L214 340 Q203 318 200 312 Q197 318 186 340 L110 334 Q118 290 132 252 L134 140 Q144 115 146 64 Z" fill="#0b0b0d"/>
+  <!-- Logo: CONQUER + crown -->
+  <text x="200" y="165" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="19" fill="#fafafa">CONQUER</text>
+  <path d="M168 180 L178 207 L189 184 L200 207 L211 184 L222 207 L232 180 L227 224 H173 Z" fill="#fafafa"/>
+  <path d="M176 231 H224 L216 256 Q200 266 184 256 Z" fill="none" stroke="#fafafa" stroke-width="3" stroke-linejoin="round"/>
+  <text x="200" y="388" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#71717a">IMAGEN PROVISIONAL</text>
+</svg>

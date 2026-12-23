@@ -51,6 +51,7 @@ module CheckData
     athlete_ids = check_athletes(data['athletes'], errors)
     event_ids = check_events(data['events'], errors)
     check_results(data['results'], data['athletes'], athlete_ids, event_ids, errors)
+    check_team_photo(data['site'], event_ids, errors)
     check_simple_list('locations', data['locations'], errors)
     check_shop(data['shop'], errors)
     check_sponsors(data['sponsors'], errors)
@@ -104,6 +105,9 @@ module CheckData
         next
       end
       check_image(file, "#{label} photos[#{i}]", ph['file'], errors)
+      if ph.key?('featured') && !bool?(ph['featured'])
+        errors << "#{file}: #{label}: photos[#{i}] \"featured\" must be true or false"
+      end
     end
   end
 
@@ -127,6 +131,18 @@ module CheckData
     pricing = site['pricing']
     unless pricing.is_a?(Hash) && %w[kitMin kitMax aepLicence firstCompAep3].all? { |k| pricing[k].is_a?(Numeric) }
       errors << 'site.json: "pricing" needs numeric kitMin, kitMax, aepLicence and firstCompAep3'
+    end
+  end
+
+  # Optional club group photo shown on the club page: {file, alt, eventId (or null)}.
+  def check_team_photo(site, event_ids, errors)
+    tp = site.is_a?(Hash) ? site['teamPhoto'] : nil
+    return if tp.nil?
+    return errors << 'site.json: "teamPhoto" must be null or {file, alt, eventId}' unless tp.is_a?(Hash)
+
+    check_photos('site.json', '"teamPhoto"', [tp], errors)
+    if tp['eventId'] && !event_ids.include?(tp['eventId'])
+      errors << "site.json: \"teamPhoto\": eventId \"#{tp['eventId']}\" not found in events.json"
     end
   end
 

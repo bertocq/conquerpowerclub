@@ -5,8 +5,13 @@
   featured = site.featured_athletes(6)
   home_events = (site.upcoming_events + site.organised_events + site.attended_events.first(1)).uniq
   on_sale = site.on_sale
+  photo_event = site.latest_photo_event
 -%>
     <section class="hero">
+<%# Decorative, muted loop behind the title. Hidden under prefers-reduced-motion (the CSS shows the poster). -%>
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="<%= h u('assets/video/hero-poster.jpg') %>" aria-hidden="true">
+        <source src="<%= h u('assets/video/hero.mp4') %>" type="video/mp4">
+      </video>
       <div class="container hero-inner">
         <span class="eyebrow">Club de powerlifting · <%= h fed['short'] %> / <%= h fed['international'] %></span>
         <h1>Conquer<br><span class="accent">Power Club</span></h1>
@@ -36,15 +41,15 @@
 
     <section class="section section--alt">
       <div class="container">
-        <span class="eyebrow">Empieza aquí</span>
+        <span class="eyebrow">Empieza en el powerlifting</span>
         <h2>Tres pasos para empezar</h2>
         <ol class="steps">
           <li class="card"><span class="num-tag" aria-hidden="true">01</span><h3>Escríbenos</h3><p class="muted">Un DM por Instagram: dinos en qué gimnasio entrenas y tu experiencia, aunque sea cero.</p></li>
-          <li class="card"><span class="num-tag" aria-hidden="true">02</span><h3>Ven a entrenar</h3><p class="muted">Entrena con el grupo de tu gimnasio y aprende la técnica de los tres movimientos con cargas cómodas.</p></li>
+          <li class="card"><span class="num-tag" aria-hidden="true">02</span><h3>Ven a entrenar</h3><p class="muted">Entrena en tu gimnasio Conquer, coincide con otros atletas del club y aprende la técnica de los tres movimientos con cargas cómodas.</p></li>
           <li class="card"><span class="num-tag" aria-hidden="true">03</span><h3>Compite si quieres</h3><p class="muted">Cuando te sientas preparado, te ayudamos con la licencia <%= h fed['short'] %> y tu primer campeonato <a href="<%= h glossary_url('glosario-niveles') %>">AEP-3</a> (de iniciación).</p></li>
         </ol>
         <p class="muted">Material para empezar: <%= h eur(p['kitMin']) %>–<%= h eur(p['kitMax']) %>. Licencia <%= h fed['short'] %>: <%= h eur(p['aepLicence']) %> al año. Primer AEP-3: unos <%= h eur(p['firstCompAep3']) %>.</p>
-        <a class="link-arrow" href="<%= h u('empieza.html') %>">Todos los detalles en Empieza aquí</a>
+        <a class="link-arrow" href="<%= h u('empieza.html') %>">Todo lo necesario para empezar</a>
       </div>
     </section>
 
@@ -69,6 +74,17 @@
         </div>
 <%- if st[:since] -%>
         <p class="muted more">Compitiendo en la <%= h fed['short'] %> desde <%= st[:since] %>. <a class="link-arrow" href="<%= h u('eventos.html') %>">Ver competiciones</a></p>
+<%- end -%>
+<%- if photo_event -%>
+<%- featured_photos = photo_event['photos'].select { |ph| ph['featured'] } -%>
+<%- featured_photos = photo_event['photos'].first(5) if featured_photos.empty? -%>
+<%- event_medals = site.medals(site.results_for_event(photo_event['id'])) -%>
+        <div class="section-sub">
+          <h3>El club en acción</h3>
+          <p class="muted"><%= h photo_event['name'] %>, <%= h photo_event['city'] %>, <%= h date(photo_event['date']) %>.<% if event_medals['total'] > 0 %> <%= medal_summary(event_medals, empty: '') %><% end %></p>
+<%= partial('gallery', photos: featured_photos, label: "Fotos: #{photo_event['name']}") %>
+          <a class="link-arrow" href="<%= h event_url(photo_event) %>">Resultados y todas las fotos</a>
+        </div>
 <%- end -%>
       </div>
     </section>
@@ -114,7 +130,7 @@
         <span class="eyebrow">Dónde entrenamos</span>
         <h2>Tres gimnasios, un equipo</h2>
         <p class="lead">Entrenamos en los gimnasios Conquer y tenemos la sede en <strong><%= h config['hqCity'] %></strong>.</p>
-        <ul class="grid">
+        <ul class="grid gym-row">
 <%- site.locations.each do |l| -%>
           <li class="card">
 <%- if l['hq'] -%>

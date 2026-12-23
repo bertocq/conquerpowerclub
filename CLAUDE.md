@@ -36,7 +36,8 @@ committed output: commit it together with the source change.
 - `tools/check_data.rb`: validations (`CheckData.run`), also run by `build.rb`.
 - `templates/layout.erb`, `templates/partials/_*.erb`, `templates/pages/*.erb` (ERB, `trim_mode: '-'`).
   Call partials with `partial('name', key: value)`.
-- `assets/css/site.css` (single stylesheet), `assets/img/` (copied to `docs/assets/`).
+- `assets/css/site.css` (single stylesheet), `assets/img/`, `assets/video/` (hero loop + poster; copied to
+  `docs/assets/`). Photos: max 1080 px long side, JPEG q~75, metadata stripped; video muted, no audio track, < 2 MB.
 - `docs/`: generated, never edit by hand. Contains `.nojekyll` and `404.html`.
 
 ## Data files (`data/`)
@@ -45,12 +46,15 @@ committed output: commit it together with the source change.
   `ig.me/m/<handle>`), gymInstagramHandle, basePath (URL path the site is served from, used only by `404.html`:
   `"/conquerpowerclub/"` on GitHub Pages; change to `"/"` if a custom domain serves the site at the root), gymWebsite,
   whatsappNumber (digits, e.g. `"34600000000"`, or `null` to hide every WhatsApp button), email (`null` hides it;
-  shown in the footer when set), federation, pricing (kitMin, kitMax, aepLicence, firstCompAep3), openDay.
+  shown in the footer when set), federation, pricing (kitMin, kitMax, aepLicence, firstCompAep3), openDay,
+  teamPhoto (`{file, alt, eventId}` or null: group photo on the club page).
 - `athletes.json`: `{id, name, sex: "M"|"F", startYear, endYear (null = active), openpowerlifting, listed, profile,
   instagram (handle only, or null), bio (text, blank line = new paragraph, or null), photos: [{file, alt}]}`.
-- `events.json`: `{id, name, date: "YYYY-MM-DD", city, region, level, organisedByClub, resultsUrl, notes}`; organised
-  events may also have `chronicle` (text or null), `photos: [{file, alt}]`, `stats: {athletes, clubs, spectators}`
-  or null. An event is "upcoming" when its date is after the build date.
+- `events.json`: `{id, name, date: "YYYY-MM-DD", city, region, level, organisedByClub, resultsUrl, notes}`. Any event
+  may have `photos: [{file, alt, featured}]` (files under `assets/img/club/`; shown in a collapsed gallery on its
+  card; `featured: true` photos of the most recent past event with photos make the home "El club en acción" strip).
+  Organised events may also have `chronicle` (text or null) and `stats: {athletes, clubs, spectators}` or null. An
+  event is "upcoming" when its date is after the build date. Photo alts describe the scene without naming people.
 - `results.json`: one row per athlete per event: `{eventId, athleteId, division, weightClass, bodyweight, squat,
   bench, deadlift, total, place, event: "SBD"|"B"|..., medal: "gold"|"silver"|"bronze"|null, trophies: []}`.
   Weight classes use IPF notation: `-83`, `120+`, `84+`. Totals only count for `SBD`.
