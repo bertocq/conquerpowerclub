@@ -1,7 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Diseño de camiseta de ejemplo 2">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Diseño de sudadera de ejemplo">
   <rect width="400" height="400" fill="#18181b"/>
-  <path d="M130 70 L170 55 Q200 80 230 55 L270 70 L340 120 L305 170 L280 150 L280 345 L120 345 L120 150 L95 170 L60 120 Z" fill="#27272a" stroke="#f5f5f4" stroke-width="4" stroke-linejoin="round"/>
-  <text x="200" y="210" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="30" fill="#f5f5f4">CONQUER</text>
-  <text x="200" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="16" letter-spacing="5" fill="#f5f5f4">POWER CLUB</text>
-  <text x="200" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#71717a">DISEÑO DE EJEMPLO 2</text>
+  <!-- Body and long sleeves -->
+  <path d="M150 78 Q200 98 250 78 L300 98 Q322 108 328 140 L350 300 Q352 316 336 318 L312 320 Q300 318 298 304 L282 190 L282 330 Q282 345 268 345 L132 345 Q118 345 118 330 L118 190 L102 304 Q100 318 88 320 L64 318 Q48 316 50 300 L72 140 Q78 108 100 98 Z" fill="#27272a" stroke="#fafafa" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Hood -->
+  <path d="M150 80 Q148 38 200 32 Q252 38 250 80 Q238 112 200 114 Q162 112 150 80 Z" fill="#1c1c21" stroke="#fafafa" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M168 84 Q200 104 232 84" fill="none" stroke="#fafafa" stroke-width="3" stroke-linecap="round"/>
+  <!-- Drawstrings -->
+  <path d="M188 104 L186 150 M212 104 L214 150" stroke="#fafafa" stroke-width="3" stroke-linecap="round"/>
+  <!-- Kangaroo pocket, cuffs and waistband -->
+  <path d="M150 270 L250 270 L268 322 L132 322 Z" fill="none" stroke="#71717a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M118 328 H282 M66 300 L98 302 M302 302 L334 300" stroke="#71717a" stroke-width="3"/>
+  <text x="200" y="205" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="26" fill="#fafafa">CONQUER</text>
+  <text x="200" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="5" fill="#fafafa">POWER CLUB</text>
+  <text x="200" y="385" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#71717a">DISEÑO DE EJEMPLO 2</text>
 </svg>

@@ -53,18 +53,6 @@
       "tier": null,
       "status": "propuesto",
       "visible": true
-    },
-    {
-      "id": "paula-baudach-fisio",
-      "name": "Paula Baudach Fisioterapia",
-      "url": "https://paularbaudachfisio.es",
-      "sector": "Fisioterapia",
-      "city": "Noreña",
-      "description": "Clínica de fisioterapia en Noreña.",
-      "logo": "sponsors/paula-baudach-fisio.svg",
-      "tier": null,
-      "status": "propuesto",
-      "visible": true
     }
   ]
 }
