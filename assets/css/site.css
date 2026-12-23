@@ -610,6 +610,9 @@ tr.is-former th {
   font-variant-numeric: tabular-nums;
   margin-right: 0.35rem;
 }
+.record-card .holder {
+  display: block;
+}
 .record-card .is-total dt {
   color: var(--text);
   font-weight: 800;
