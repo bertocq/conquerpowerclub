@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Run the site tools inside a Ruby container (Docker via Colima), so no local Ruby is needed.
+#
+#   ./dev check             # validate data/
+#   ./dev build             # regenerate docs/
+#   ./dev build --draft     # tmp/preview/ with all athletes (never publish)
+#   ./dev shell             # bash inside the container
+#
+# BUILD_DATE=YYYY-MM-DD ./dev build   overrides "today", as with plain `ruby build.rb`.
+set -euo pipefail
+
+IMAGE="ruby:4.0-slim"   # the only place the Ruby version is set
+
+cd "$(dirname "$0")"
+
+die() { printf '%s\n' "$*" >&2; exit 1; }
+
+usage() {
+  sed -n '4,9s/^# \{0,1\}//p' "$0"
+  exit "${1:-0}"
+}
+
+case "${1:-}" in
+  check | build | shell) ;;
+  -h | --help | help) usage 0 ;;
+  *) usage 1 ;;
+esac
+
+command -v docker >/dev/null || die "docker not found. Install it with: brew install colima docker"
+
+if ! docker info >/dev/null 2>&1; then
+  if command -v colima >/dev/null && ! colima status >/dev/null 2>&1; then
+    die "Colima is not running. Start it with: colima start"
+  fi
+  die "Docker is not responding. If Colima is running, point Docker at it with: docker context use colima"
+fi
+
+# TZ: containers run in UTC; Spain's date decides which events are upcoming.
+args=(--rm -i -v "$PWD":/app -w /app -e TZ=Europe/Madrid)
+[[ -n "${BUILD_DATE:-}" ]] && args+=(-e "BUILD_DATE=$BUILD_DATE")
+[[ -t 0 && -t 1 ]] && args+=(-t)
+
+cmd="$1"
+shift
+case "$cmd" in
+  check) exec docker run "${args[@]}" "$IMAGE" ruby tools/check_data.rb "$@" ;;
+  build) exec docker run "${args[@]}" "$IMAGE" ruby build.rb "$@" ;;
+  shell) exec docker run "${args[@]}" "$IMAGE" bash ;;
+esac

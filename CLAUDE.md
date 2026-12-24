@@ -27,6 +27,10 @@ ruby build.rb --draft      # tmp/preview/: ALL athletes incl. no consent, yellow
 BUILD_DATE=2026-01-01 ruby build.rb   # override "today" (decides which events are upcoming)
 ```
 
+No local Ruby needed: `./dev check`, `./dev build [--draft]`, `./dev shell` run the same commands in a
+`ruby:4.0-slim` container (Docker via Colima, `TZ=Europe/Madrid`, passes `BUILD_DATE` through). The image tag in
+`dev` is the single place the Ruby version is set. Code must work on Ruby >= 3.0 (macOS system Ruby 2.6 cannot run it).
+
 After every change: run the check and the build, then review `git diff docs/` before committing. `docs/` is
 committed output: commit it together with the source change.
 

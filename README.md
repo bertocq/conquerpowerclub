@@ -7,7 +7,54 @@ carpeta que publica GitHub Pages. No hace falta Node, npm ni ninguna gema: solo 
 
 ## Requisitos
 
-- Ruby (cualquier versión reciente; probado con Ruby 4.0).
+- Ruby 3.0 o superior (probado con Ruby 4.0), **o bien** Docker con [Colima](https://colima.run), sin instalar
+  Ruby en tu ordenador (ver la sección siguiente).
+
+## Usarla en local con Colima (sin instalar Ruby)
+
+Colima es una alternativa gratuita y de código abierto a Docker Desktop para macOS: arranca una pequeña máquina
+virtual con Docker dentro. Así no hace falta instalar ni gestionar versiones de Ruby: cada comando se ejecuta en un
+contenedor con la imagen oficial `ruby:4.0-slim`, que se descarga sola la primera vez.
+
+### Instalar Colima (una sola vez)
+
+Con [Homebrew](https://brew.sh):
+
+```bash
+brew install colima docker   # Colima + el cliente de Docker (no instala Docker Desktop)
+colima start                 # arranca la máquina virtual (tarda un poco la primera vez)
+docker run --rm hello-world  # comprobación: debe imprimir «Hello from Docker!»
+```
+
+- `colima start` hay que ejecutarlo después de cada reinicio del ordenador. Si prefieres que arranque solo:
+  `brew services start colima`.
+- `colima stop` la detiene y libera memoria cuando no la uses.
+- Si `docker` dice «Cannot connect to the Docker daemon», comprueba `colima status`. Si no está arrancada, ejecuta
+  `colima start`. Si está arrancada, Docker apunta a otro sitio (pasa tras desinstalar Docker Desktop): ejecuta
+  `docker context use colima`.
+
+### Comandos
+
+Desde la carpeta del repositorio, con el script `./dev`:
+
+```bash
+./dev check                          # comprobar los datos
+./dev build                          # generar la web en docs/
+./dev build --draft                  # vista previa con todos los atletas (tmp/preview/, nunca se publica)
+BUILD_DATE=2026-01-01 ./dev build    # simular otra fecha («hoy» decide qué competiciones son próximas)
+./dev shell                          # abrir una terminal dentro del contenedor
+```
+
+`./dev` comprueba que Colima esté arrancada (y, si no, dice qué hacer) y ejecuta el comando en un contenedor
+`ruby:4.0-slim`. Es lo mismo que escribir, por ejemplo:
+
+```bash
+docker run --rm -i -v "$PWD":/app -w /app -e TZ=Europe/Madrid ruby:4.0-slim ruby build.rb
+```
+
+Qué hace cada parte: `--rm` borra el contenedor al terminar; `-v "$PWD":/app -w /app` le da acceso a la carpeta del
+repositorio (los ficheros generados aparecen directamente en `docs/`); `-e TZ=Europe/Madrid` usa la hora de España
+(los contenedores van en UTC y, cerca de medianoche, «hoy» sería el día equivocado).
 
 ## Editar contenido
 
