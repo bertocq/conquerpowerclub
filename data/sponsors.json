@@ -31,13 +31,25 @@
   ],
   "sponsors": [
     {
+      "id": "conquer-fitclub",
+      "name": "Conquer Fitclub",
+      "url": "https://conquerfitclub.es/",
+      "sector": "Los mejores gimnasios de powerlifting en Oviedo, Gijón y León",
+      "city": null,
+      "description": "El gimnasio donde entrena el club.",
+      "logo": "sponsors/conquer-fitclub.png",
+      "tier": null,
+      "status": "propuesto",
+      "visible": true
+    },
+    {
       "id": "mistersalud",
       "name": "MisterSalud",
       "url": "https://mistersalud.es",
       "sector": "Nutrición y entrenamiento personal",
       "city": "Oviedo",
       "description": "Tienda de nutrición deportiva y entrenamiento personalizado. Forma parte del mismo grupo de empresas que Conquer.",
-      "logo": "sponsors/mistersalud.svg",
+      "logo": "sponsors/mistersalud.png",
       "tier": null,
       "status": "propuesto",
       "visible": true
@@ -49,7 +61,7 @@
       "sector": "Hostelería",
       "city": "Lugones",
       "description": "Hamburguesería en Lugones.",
-      "logo": "sponsors/cheat-meal-burger.svg",
+      "logo": "sponsors/cheat-meal-burger.webp",
       "tier": null,
       "status": "propuesto",
       "visible": true

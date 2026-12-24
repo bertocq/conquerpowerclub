@@ -17,12 +17,12 @@
     "city": "Oviedo",
     "region": "Asturias",
     "level": "AEP-3",
-    "organisedByClub": true,
+    "organisedByClub": false,
     "resultsUrl": "https://powerliftingspain.es/aep-3-campeonato-grind-team-oviedo-asturias-2025/",
-    "notes": "Organizado junto a Grind Team Gijón (pendiente de confirmar). Celebrado el 21 y 22 de junio de 2025.",
-    "chronicle": null,
-    "photos": [],
-    "stats": null
+    "notes": "Organizado por Grind Team. Celebrado el 21 y 22 de junio de 2025.",
+    "photos": [
+      { "file": "club/grind-team-oviedo-2025-01.jpg", "alt": "Una atleta se coloca en posición de salida para el peso muerto sobre una tarima roja, con discos Eleiko, mientras un compañero la observa al fondo", "credit": "sjstudio.oficial" }
+    ]
   },
   {
     "id": "young-ambition-cup-2025",
@@ -33,7 +33,10 @@
     "level": "AEP-3",
     "organisedByClub": false,
     "resultsUrl": "https://powerliftingspain.es/aep-3-the-young-ambition-cup-soto-de-la-marina-cantabria-2025/",
-    "notes": "Organiza: Young Ambition."
+    "notes": "Organiza: Young Ambition.",
+    "photos": [
+      { "file": "club/young-ambition-cup-2025-01.jpg", "alt": "Una atleta del club, con el singlet negro de Conquer y cinturón, sonríe con la barra cargada a la espalda en el rack de sentadilla mientras los cargadores la ayudan", "credit": "sjstudio.oficial" }
+    ]
   },
   {
     "id": "reino-de-leon-2025",
@@ -55,7 +58,8 @@
       { "file": "club/leon-2025-07.jpg", "alt": "Un atleta del club con muñequeras rosas sonríe junto a los discos" },
       { "file": "club/leon-2025-08.jpg", "alt": "Un atleta del club en lo más alto del podio, con la medalla al cuello, mientras le aplauden", "featured": true },
       { "file": "club/leon-2025-09.jpg", "alt": "Podio de una categoría de peso con atletas del club, junto a los jueces del campeonato" },
-      { "file": "club/leon-2025-10.jpg", "alt": "Foto de grupo del club al terminar el campeonato, con medallas y trofeo", "featured": true }
+      { "file": "club/leon-2025-10.jpg", "alt": "Foto de grupo del club al terminar el campeonato, con medallas y trofeo" },
+      { "file": "club/leon-2025-11.jpg", "alt": "Un atleta del club, con el singlet de Conquer, celebra a gritos con los puños apretados tras una sentadilla, con la barra cargada en el rack y el cartel del campeonato de León al fondo", "credit": "sadmanjahir", "featured": true }
     ]
   },
   {
@@ -69,7 +73,9 @@
     "resultsUrl": "https://powerliftingspain.es/aep-3-conquer-power-cup-gijon-asturias-2026/",
     "notes": "Organizado por Conquer Power Club en Conquer Fit Club Gijón (P.I. de Roces). AEP-3 de iniciación Noroeste-1 y clubes invitados.",
     "chronicle": null,
-    "photos": [],
+    "photos": [
+      { "file": "club/conquer-power-cup-2026-01.jpg", "alt": "Foto de grupo del club en el Conquer Power Cup de Gijón, con las camisetas negras de Conquer Power Club" }
+    ],
     "stats": null
   },
   {

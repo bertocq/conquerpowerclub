@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" role="img" aria-label="Zapatilla de suela plana apoyada por completo en el suelo">
+  <title>Zapatilla de suela plana apoyada por completo en el suelo</title>
+  <path d="M6 82H114" stroke="#71717a" stroke-width="2" stroke-linecap="round"/>
+  <!-- flat, hard sole: the whole foot touches the floor -->
+  <rect x="10" y="68" width="100" height="10" rx="3" fill="#71717a" stroke="#a1a1aa" stroke-width="2"/>
+  <path d="M13 68Q12 44 30 40L50 37Q58 26 70 28L84 46Q104 50 107 68Z" fill="none" stroke="#fafafa" stroke-width="3" stroke-linejoin="round"/>
+  <g stroke="#a1a1aa" stroke-width="2" stroke-linecap="round">
+    <path d="M58 38 66 34M62 44 70 40M66 50 74 46"/>
+  </g>
+</svg>

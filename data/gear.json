@@ -1,0 +1,84 @@
+{
+  "checkedOn": "2026-12-24",
+  "ipfApprovedList": {
+    "name": "IPF Approved List 2027–2030, V4.1",
+    "url": "https://www.powerlifting.sport/fileadmin/ipf/data/rules/approved-list/2027/IPF-APPROVED-LIST-2027-2030_V4-1.pdf"
+  },
+  "items": [
+    {
+      "id": "cinturon",
+      "name": "Cinturón lumbar",
+      "what": "Un cinturón ancho y rígido (10 mm de grosor es lo habitual). No te sujeta la espalda por sí solo: coges aire, empujas el abdomen contra el cinturón y esa presión dentro del abdomen estabiliza el tronco. Se usa en las series pesadas de sentadilla y peso muerto.",
+      "options": [
+        {
+          "tier": "budget",
+          "store": "Strength Shop",
+          "model": "Single Prong Belt 10 mm (hebilla de púa)",
+          "price": 71.12,
+          "currency": "EUR",
+          "url": "https://strengthshop.eu/en-es/products/single-prong-belt-10mm-black-ipf-approved",
+          "ipfApproved": true
+        },
+        {
+          "tier": "recommended",
+          "store": "SBD",
+          "model": "10mm Lever Belt (hebilla de palanca)",
+          "price": 229.99,
+          "currency": "GBP",
+          "url": "https://sbdapparel.com/products/10mm-lever-belt",
+          "ipfApproved": true
+        }
+      ]
+    },
+    {
+      "id": "rodilleras",
+      "name": "Rodilleras",
+      "what": "Mangas de neopreno que dan calor, compresión y sujeción a la rodilla en la sentadilla. En la IPF clásica se permiten rodilleras de neopreno de hasta 7 mm de grosor y 30 cm de largo. Se venden por pares.",
+      "options": [
+        {
+          "tier": "budget",
+          "store": "Strength Shop",
+          "model": "7mm Inferno Knee Sleeves (par)",
+          "price": 61.0,
+          "currency": "EUR",
+          "url": "https://strengthshop.eu/en-es/products/7mm-neoprene-black-knee-sleeve",
+          "ipfApproved": true
+        },
+        {
+          "tier": "recommended",
+          "store": "SBD",
+          "model": "7mm Knee Sleeves (par)",
+          "price": 74.99,
+          "currency": "GBP",
+          "url": "https://sbdapparel.com/products/knee-sleeves",
+          "ipfApproved": true
+        }
+      ]
+    },
+    {
+      "id": "munequeras",
+      "name": "Muñequeras",
+      "what": "Vendas que se enrollan en la muñeca para que no se doble hacia atrás bajo el peso de la barra, sobre todo en press banca y también en sentadilla. Para empezar bastan unas de rigidez media.",
+      "options": [
+        {
+          "tier": "budget",
+          "store": "Strength Shop",
+          "model": "Medium Wrist Wraps 60 cm (par)",
+          "price": 30.49,
+          "currency": "EUR",
+          "url": "https://strengthshop.eu/en-es/products/medium-wrist-wraps-handgelenkbandagen-black",
+          "ipfApproved": true
+        },
+        {
+          "tier": "recommended",
+          "store": "SBD",
+          "model": "Wrist Wraps (par)",
+          "price": 37.49,
+          "currency": "GBP",
+          "url": "https://sbdapparel.com/products/wrist-wraps",
+          "ipfApproved": true
+        }
+      ]
+    }
+  ]
+}

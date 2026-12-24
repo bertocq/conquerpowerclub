@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="Peso muerto: con la barra en el suelo y la cadera flexionada, la levantas hasta quedar de pie con rodillas y cadera bloqueadas">
+  <title>Peso muerto: con la barra en el suelo y la cadera flexionada, la levantas hasta quedar de pie con rodillas y cadera bloqueadas</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <path d="M8 150H312" stroke="#71717a" stroke-width="2" stroke-linecap="round"/>
+  <!-- up, then back down -->
+  <g fill="none" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round">
+    <path d="M124 62Q160 42 196 62" marker-end="url(#a)"/>
+    <path d="M196 92Q160 112 124 92" marker-end="url(#a)"/>
+  </g>
+  <!-- plates seen from the side: on the floor, then at mid-thigh -->
+  <g fill="#71717a" stroke="#a1a1aa" stroke-width="2">
+    <circle cx="72" cy="133" r="16"/>
+    <circle cx="255" cy="95" r="16"/>
+  </g>
+  <g fill="#a1a1aa"><circle cx="72" cy="133" r="3"/><circle cx="255" cy="95" r="3"/></g>
+  <g fill="none" stroke="#fafafa" stroke-linecap="round" stroke-linejoin="round">
+    <!-- start: hips hinged, back flat, shoulders just in front of the bar -->
+    <path d="M60 147H81M63 144 74 115 45 104" stroke-width="11"/>
+    <path d="M45 104 78 85" stroke-width="15"/>
+    <path d="M78 86 73 131" stroke-width="8"/>
+    <!-- lockout: standing tall, knees and hips locked -->
+    <path d="M238 147H259M241 144 243 111 241 79" stroke-width="11"/>
+    <path d="M241 79 239 43" stroke-width="15"/>
+    <path d="M243 46 254 92" stroke-width="8"/>
+  </g>
+  <circle cx="92" cy="77" r="10.5" fill="#fafafa"/>
+  <circle cx="241" cy="26" r="10.5" fill="#fafafa"/>
+</svg>

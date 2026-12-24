@@ -2,7 +2,6 @@
   st = site.stats
   fed = config['federation']
   team_photo = config['teamPhoto']
-  team_event = team_photo && team_photo['eventId'] && site.event(team_photo['eventId'])
 -%>
 <%= partial('page_header', eyebrow: 'El club', heading: 'Quiénes somos', lead: "Un club de powerlifting amateur afiliado a la #{fed['short']}, con sede en #{config['hqCity']} y atletas que entrenan en los gimnasios Conquer de Oviedo, Gijón y León.") %>
 
@@ -14,18 +13,32 @@
         <p>Conquer Power Club nació dentro de los gimnasios Conquer, cuando varios socios que entrenaban los tres movimientos del powerlifting decidieron competir juntos.</p>
         <p>El club aparece por primera vez en los resultados de la <%= h fed['short'] %> en marzo de <%= h config['foundedYear'] %>, en el campeonato de Caldas de Reis, con el nombre de <strong>Conquer Power Team Asturias</strong>. Desde entonces compite como Conquer Power Club, con sede en <%= h config['hqCity'] %>.</p>
 <%- if st[:competitions] > 0 -%>
-        <p>Hasta hoy hemos estado en <%= st[:competitions] %> competiciones<% if st[:organised] > 0 %> y hemos organizado <%= st[:organised] %> campeonatos<% end %>. Pero lo que nos define no son los kilos: es el ambiente de equipo, animar a cada compañero en su intento y celebrar cada récord personal como propio.</p>
+        <p>Hasta hoy hemos estado en <%= st[:competitions] %> competiciones<% if st[:organised] > 0 %> y hemos organizado <%= st[:organised] == 1 ? 'nuestro primer campeonato' : "#{st[:organised]} campeonatos" %><% end %>. Pero lo que nos define no son los kilos: es el ambiente de equipo, animar a cada compañero en su intento y celebrar cada récord personal como propio.</p>
 <%- end -%>
 <%- if team_photo -%>
-        <figure class="team-photo">
-          <%= photo_tag(team_photo) %>
-          <figcaption class="small muted"><% if team_event %>En el <a href="<%= h event_url(team_event) %>"><%= h team_event['name'] %></a>, <%= h date(team_event['date']) %>.<% end %><% if config['gymInstagramHandle'] %> Foto: <a class="handle" href="<%= h instagram_url(config['gymInstagramHandle']) %>" rel="noopener">@<%= h config['gymInstagramHandle'] %></a><% end %></figcaption>
-        </figure>
+<%= partial('photo_figure', photo: team_photo) %>
 <%- end -%>
       </div>
     </section>
 
-    <section class="section section--alt" id="gimnasios">
+    <section class="section section--alt" id="hazte-socio">
+      <div class="container prose">
+        <span class="eyebrow">Únete</span>
+        <h2>Cómo hacerte del club</h2>
+        <ol>
+          <li><strong>Escríbenos</strong> por <a href="<%= h instagram_dm_url %>" rel="noopener">Instagram</a> y cuéntanos en qué gimnasio entrenas.</li>
+          <li><strong>Entrena en un gimnasio Conquer.</strong> Para entrenar de forma habitual necesitas estar dado de alta en el gimnasio<% if config['gymInstagramHandle'] %> (<a href="<%= h instagram_url(config['gymInstagramHandle']) %>" rel="noopener">@<%= h config['gymInstagramHandle'] %></a>)<% end %>.</li>
+          <li><strong>Ven a un entreno o al día abierto</strong>: <%= h config['openDay'] %>.</li>
+          <li><strong>Si quieres competir</strong>, saca la licencia anual de la <%= h fed['short'] %> con el club. Te ayudamos con todo el proceso.</li>
+        </ol>
+        <p><a class="link-arrow" href="<%= h u('empieza.html') %>">Pasos, costes y preguntas frecuentes</a></p>
+<%- if (join_photo = config.dig('pagePhotos', 'club')) -%>
+<%= partial('photo_figure', photo: join_photo) %>
+<%- end -%>
+      </div>
+    </section>
+
+    <section class="section" id="gimnasios">
       <div class="container">
         <span class="eyebrow">Dónde entrenamos</span>
         <h2>Nuestros gimnasios</h2>
@@ -58,20 +71,6 @@
 <%- if config['gymWebsite'] -%>
         <p class="muted small more">Direcciones y horarios del gimnasio según <a href="<%= h config['gymWebsite'] %>" rel="noopener">la web de Conquer</a>. Cada atleta entrena cuando quiere; a menudo quedamos para coincidir y ayudarnos. Pregúntanos por Instagram cuándo solemos estar.</p>
 <%- end -%>
-      </div>
-    </section>
-
-    <section class="section" id="hazte-socio">
-      <div class="container prose">
-        <span class="eyebrow">Únete</span>
-        <h2>Cómo hacerte del club</h2>
-        <ol>
-          <li><strong>Escríbenos</strong> por <a href="<%= h instagram_dm_url %>" rel="noopener">Instagram</a> y cuéntanos en qué gimnasio entrenas.</li>
-          <li><strong>Entrena en un gimnasio Conquer.</strong> Para entrenar de forma habitual necesitas estar dado de alta en el gimnasio<% if config['gymInstagramHandle'] %> (<a href="<%= h instagram_url(config['gymInstagramHandle']) %>" rel="noopener">@<%= h config['gymInstagramHandle'] %></a>)<% end %>.</li>
-          <li><strong>Ven a un entreno o al día abierto</strong>: <%= h config['openDay'] %>.</li>
-          <li><strong>Si quieres competir</strong>, saca la licencia anual de la <%= h fed['short'] %> con el club. Te ayudamos con todo el proceso.</li>
-        </ol>
-        <p><a class="link-arrow" href="<%= h u('empieza.html') %>">Pasos, costes y preguntas frecuentes</a></p>
       </div>
     </section>
 

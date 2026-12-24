@@ -1,0 +1,6 @@
+<%- ev = photo['eventId'] && site.event(photo['eventId']) -%>
+<%- credit = photo['credit'] || config['gymInstagramHandle'] -%>
+        <figure class="<%= h(defined?(cls) && cls ? "team-photo #{cls}" : 'team-photo') %>">
+          <%= photo_tag(photo) %>
+          <figcaption class="small muted"><% if ev %>En el <a href="<%= h event_url(ev) %>"><%= h ev['name'] %></a>, <%= h date(ev['date']) %>.<% end %><% if credit %> Foto: <a class="handle" href="<%= h instagram_url(credit) %>" rel="noopener">@<%= h credit %></a><% end %></figcaption>
+        </figure>

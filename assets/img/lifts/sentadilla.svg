@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="Sentadilla: de pie con la barra en la espalda, bajas hasta que la cadera queda justo por debajo de la parte alta de la rodilla y vuelves a subir">
+  <title>Sentadilla: de pie con la barra en la espalda, bajas hasta que la cadera queda justo por debajo de la parte alta de la rodilla y vuelves a subir</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <path d="M8 150H312" stroke="#71717a" stroke-width="2" stroke-linecap="round"/>
+  <!-- down, then back up -->
+  <g fill="none" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round">
+    <path d="M114 62Q153 42 192 62" marker-end="url(#a)"/>
+    <path d="M192 92Q153 112 114 92" marker-end="url(#a)"/>
+  </g>
+  <!-- parallel guide at the top of the knee -->
+  <path d="M200 111H314" stroke="#71717a" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="314" y="104" font-family="Arial, sans-serif" font-size="13" fill="#a1a1aa" text-anchor="end">paralelo</text>
+  <!-- plates seen from the side -->
+  <g fill="#71717a" stroke="#a1a1aa" stroke-width="2">
+    <circle cx="54" cy="44" r="16"/>
+    <circle cx="250" cy="91" r="16"/>
+  </g>
+  <g fill="#a1a1aa"><circle cx="54" cy="44" r="3"/><circle cx="250" cy="91" r="3"/></g>
+  <g fill="none" stroke="#fafafa" stroke-linecap="round" stroke-linejoin="round">
+    <!-- standing -->
+    <path d="M57 147H76M60 144 62 111 59 80" stroke-width="11"/>
+    <path d="M59 80 60 44" stroke-width="15"/>
+    <path d="M60 44 48 58 54 45" stroke-width="8"/>
+    <!-- bottom: thigh just past parallel, hip crease slightly below the top of the knee (not a deep squat) -->
+    <path d="M239 147H260M244 144 262 116 231 119" stroke-width="11"/>
+    <path d="M231 119 256 93" stroke-width="15"/>
+    <path d="M256 93 243 101 250 91" stroke-width="8"/>
+  </g>
+  <circle cx="63" cy="27" r="10.5" fill="#fafafa"/>
+  <circle cx="268" cy="81" r="10.5" fill="#fafafa"/>
+</svg>

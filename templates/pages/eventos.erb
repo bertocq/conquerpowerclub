@@ -5,7 +5,7 @@
   lead = organised.any? ? "#{organised.size} #{organised.size == 1 ? 'campeonato organizado' : 'campeonatos organizados'} por el club y #{site.attended_events.size} competiciones más en las que hemos levantado." : 'Competiciones en las que ha levantado el club.'
 -%>
 <%- extra = %(        <p class="small muted">¿Qué significan AEP-3, AEP-2 u Open? <a href="#{h glossary_url('glosario-niveles')}">Míralo en el glosario</a>.</p>) -%>
-<%= partial('page_header', eyebrow: 'Eventos', heading: 'Organizamos y competimos', lead: lead, extra: extra) %>
+<%= partial('page_header', eyebrow: 'Eventos', heading: 'Organizamos y competimos', lead: lead, extra: extra, photo: config.dig('pagePhotos', 'eventos')) %>
 
 <%- if upcoming.any? -%>
     <section class="section">
@@ -19,9 +19,9 @@
 <%- end -%>
 
 <%- if organised.any? -%>
-    <section class="section<%= ' section--alt' if upcoming.any? %>">
+    <section id="organizados" class="section<%= ' section--alt' if upcoming.any? %>">
       <div class="container">
-        <h2>Organizados por el club</h2>
+        <h2><%= organised.size == 1 ? 'Organizado por el club' : 'Organizados por el club' %></h2>
 <%- organised.each do |e| -%>
 <%= partial('event_card', e: e, show_results: true) %>
 <%- end -%>
@@ -30,7 +30,7 @@
 <%- end -%>
 
 <%- if by_year.any? -%>
-    <section class="section<%= ' section--alt' unless upcoming.any? %>">
+    <section id="competiciones" class="section<%= ' section--alt' unless upcoming.any? %>">
       <div class="container">
         <h2>Competiciones en las que hemos participado</h2>
 <%- by_year.each do |year, list| -%>

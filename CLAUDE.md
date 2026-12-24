@@ -47,19 +47,30 @@ committed output: commit it together with the source change.
   `"/conquerpowerclub/"` on GitHub Pages; change to `"/"` if a custom domain serves the site at the root), gymWebsite,
   whatsappNumber (digits, e.g. `"34600000000"`, or `null` to hide every WhatsApp button), email (`null` hides it;
   shown in the footer when set), federation, pricing (kitMin, kitMax, aepLicence, firstCompAep3), openDay,
-  teamPhoto (`{file, alt, eventId}` or null: group photo on the club page).
+  teamPhoto (`{file, alt, eventId}` or null: group photo on the club page), pagePhotos (`{atletas|club|empieza|eventos:
+  {file, alt, eventId}}`: photo under that page's header, or for `club` in its "Cómo hacerte del club" section; same `_photo_figure` partial and credit as teamPhoto).
 - `athletes.json`: `{id, name, sex: "M"|"F", startYear, endYear (null = active), openpowerlifting, listed, profile,
   instagram (handle only, or null), bio (text, blank line = new paragraph, or null), photos: [{file, alt}]}`.
 - `events.json`: `{id, name, date: "YYYY-MM-DD", city, region, level, organisedByClub, resultsUrl, notes}`. Any event
-  may have `photos: [{file, alt, featured}]` (files under `assets/img/club/`; shown in a collapsed gallery on its
-  card; `featured: true` photos of the most recent past event with photos make the home "El club en acción" strip).
+  may have `photos: [{file, alt, featured, credit}]` (`credit`: photographer's IG handle without @; omitted = the gym's) (files under `assets/img/club/`; shown in a collapsed gallery on its
+  card; `featured: true` photos of the most recent past event with featured photos make the home "El club en acción" strip,
+  unless site.json `homePhotos` lists event photo files, from any events, in display order).
   Organised events may also have `chronicle` (text or null) and `stats: {athletes, clubs, spectators}` or null. An
   event is "upcoming" when its date is after the build date. Photo alts describe the scene without naming people.
 - `results.json`: one row per athlete per event: `{eventId, athleteId, division, weightClass, bodyweight, squat,
   bench, deadlift, total, place, event: "SBD"|"B"|..., medal: "gold"|"silver"|"bronze"|null, trophies: []}`.
   Weight classes use IPF notation: `-83`, `120+`, `84+`. Totals only count for `SBD`.
+  IPF GL points (`Site#gl_points`) are computed from SBD `total` + `bodyweight` with the **classic** coefficients
+  (there is no equipment field; the club competes in classic). The athletes page shows each athlete's best GL.
 - `locations.json` (gyms, `hq: true` for the seat), `shop.json` (`status: "on-sale"|"past"`; current items are
   placeholders), `sponsors.json` (`tiers`, `sponsors` with `visible`).
+- `gear.json`: training gear on the "Empieza" page (`#material`): `{checkedOn: "YYYY-MM-DD", ipfApprovedList: {name, url} (linked from the price note), items: [{id, name,
+  what, options: [{tier: "budget"|"recommended"|"best" (shown as Económico / Recomendado / El mejor), store (brand),
+  model (Spanish product name, no English), price (EUR number or null), url, ipfApproved, photo: {file, alt}}]}]}`.
+  Photos are product packshots under `assets/img/empieza/material/` (square tile, max 600 px, metadata stripped).
+  Only list EUR prices seen on the store's own product page (SBD: the Spanish store sbdapparel.es), and set
+  `ipfApproved` from the IPF Approved List; update `checkedOn` whenever prices are rechecked (the page prints its
+  month and year).
 - Image paths in data are relative to `assets/img/` (e.g. `"shop/x.svg"`, `"athletes/<id>-1.jpg"`).
 
 ## Common tasks

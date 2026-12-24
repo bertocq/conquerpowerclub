@@ -15,7 +15,7 @@
       <div class="container">
         <span class="eyebrow">Colabora</span>
         <h2>¿Quieres patrocinarnos?</h2>
-        <p class="lead">Llega a una comunidad que entrena, compite y se cuida<% if st[:athletes] > 0 %>: <%= st[:athletes] %> atletas<% if st[:organised] > 0 %>, <%= st[:organised] %> campeonatos organizados<% end %> y presencia en competiciones de toda España<% end %>.</p>
+        <p class="lead">Llega a una comunidad que entrena, compite y se cuida<% if st[:athletes] > 0 %>: <%= st[:athletes] %> atletas<% if st[:organised] > 0 %>, <%= st[:organised] %> <%= st[:organised] == 1 ? 'campeonato organizado' : 'campeonatos organizados' %><% end %> y presencia en competiciones de toda España<% end %>.</p>
 <%- if site.sponsor_tiers.any? -%>
         <ul class="tiers">
 <%- site.sponsor_tiers.each do |t| -%>
@@ -33,7 +33,7 @@
 <%- end -%>
         <p class="muted">También aceptamos patrocinio en especie: producto para premios, servicio de fisioterapia en eventos, catering para jueces y voluntarios… Cuéntanos tu idea.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="<%= h instagram_dm_url %>" rel="noopener">Escríbenos por Instagram</a>
+          <a class="btn btn--primary" href="<%= h instagram_dm_url %>" rel="noopener">Escríbenos por IG</a>
 <%- if config['email'] -%>
           <a class="btn btn--ghost" href="mailto:<%= h config['email'] %>">Escríbenos un email</a>
 <%- end -%>

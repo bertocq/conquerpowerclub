@@ -30,9 +30,12 @@ class Site
   MEDAL_EMOJI = { 'gold' => '🥇', 'silver' => '🥈', 'bronze' => '🥉' }.freeze
   MEDAL_LABEL = { 'gold' => 'oro', 'silver' => 'plata', 'bronze' => 'bronce' }.freeze
   SEX_LABEL = { 'F' => 'Mujeres', 'M' => 'Hombres' }.freeze
+  # IPF GL coefficients for classic (raw) powerlifting, SBD. results.json has no equipment field: the club
+  # competes in classic, so every result is scored as classic.
+  GL_COEFFICIENTS = { 'M' => [1199.72839, 1025.18162, 0.00921], 'F' => [610.32796, 1045.59282, 0.03048] }.freeze
 
   attr_reader :config, :draft, :today, :all_athletes, :athletes, :events, :results,
-              :locations, :shop, :sponsor_tiers, :sponsors
+              :locations, :shop, :sponsor_tiers, :sponsors, :gear
 
   def initialize(data, draft:, today:)
     @draft = draft
@@ -51,6 +54,7 @@ class Site
     @shop = data['shop']
     @sponsor_tiers = data['sponsors']['tiers']
     @sponsors = data['sponsors']['sponsors'].select { |s| s['visible'] }
+    @gear = data['gear']
   end
 
   def athlete(id) = @athlete_by_id[id]
@@ -105,6 +109,28 @@ class Site
 
   def bests(list) = LIFTS.to_h { |l| [l, best_of(list, l)] }
 
+  # IPF GL points of one result (classic SBD): total * 100 / (A - B * e^(-C * bodyweight)), rounded to 2 decimals.
+  # nil unless it is a full-power result with a total and a bodyweight.
+  def gl_points(result)
+    total = result['total']
+    bw = result['bodyweight']
+    sex = athlete(result['athleteId'])&.dig('sex')
+    return nil unless total.is_a?(Numeric) && total.positive? && bw.is_a?(Numeric) && bw.positive?
+    return nil unless Site.counts_for?(result, 'total') && GL_COEFFICIENTS.key?(sex)
+
+    a, b, c = GL_COEFFICIENTS[sex]
+    (total * 100.0 / (a - (b * Math.exp(-c * bw)))).round(2)
+  end
+
+  # Best GL score in a list of results, same shape as best_of ({value, event, ...}); first achieved wins ties.
+  def best_gl(list)
+    scored = list.filter_map { |r| (gl = gl_points(r)) && [gl, r] }
+    gl, r = scored.min_by { |g, x| [-g, *result_key(x)] }
+    return nil unless r
+
+    { value: gl, event: event(r['eventId']), athlete_id: r['athleteId'], weight_class: r['weightClass'] }
+  end
+
   def medals(list)
     c = { 'gold' => 0, 'silver' => 0, 'bronze' => 0 }
     list.each { |r| c[r['medal']] += 1 if r['medal'] }
@@ -115,15 +141,14 @@ class Site
     @summaries ||= {}
     @summaries[athlete['id']] ||= begin
       list = results_for_athlete(athlete['id'])
-      medal_dates = list.select { |r| r['medal'] }.map { |r| event(r['eventId'])['date'] }
       {
         athlete: athlete,
         results: list,
         bests: bests(list),
+        gl: best_gl(list),
         medals: medals(list),
         weight_class: latest_weight_class(list),
-        competitions: list.map { |r| r['eventId'] }.uniq.size,
-        last_medal: medal_dates.max
+        competitions: list.map { |r| r['eventId'] }.uniq.size
       }
     end
   end
@@ -152,13 +177,6 @@ class Site
            .sort_by { |r| [r[:sex] == 'F' ? 0 : 1, Site.class_order(r[:weight_class])] }
   end
 
-  # Featured: most recent medal first, then best total. Listed athletes only (via @athletes).
-  def featured_athletes(limit = 6)
-    athletes.map { |a| summary(a) }.select { |s| s[:bests]['total'] }
-            .sort_by { |s| [-(s[:last_medal] ? Date.iso8601(s[:last_medal]).jd : 0), -s[:bests]['total'][:value], s[:athlete]['name']] }
-            .first(limit)
-  end
-
   def stats
     @stats ||= {
       athletes: athletes.size,
@@ -172,7 +190,17 @@ class Site
   end
 
   # Most recent past event with photos (home "El club en acción" strip), or nil.
-  def latest_photo_event = past_events.find { |e| Array(e['photos']).any? }
+  # Home "El club en acción" strip when site.json "homePhotos" lists event photo files (any events, in order).
+  def home_photos
+    all = events.flat_map { |e| Array(e['photos']) }
+    Array(config['homePhotos']).filter_map { |f| all.find { |ph| ph['file'] == f } }
+  end
+
+  # Prefer the latest event with featured photos (home strip), else the latest with any photos.
+  def latest_photo_event
+    past_events.find { |e| Array(e['photos']).any? { |ph| ph['featured'] } } ||
+      past_events.find { |e| Array(e['photos']).any? }
+  end
 
   def on_sale = shop.select { |s| s['status'] == 'on-sale' }
   def past_designs = shop.select { |s| s['status'] == 'past' }.sort_by { |s| -(s['year'] || 0) }
@@ -192,6 +220,7 @@ class View
   include ERB::Util
 
   MONTHS = %w[enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre].freeze
+  GEAR_TIER_LABEL = { 'budget' => 'Económico', 'recommended' => 'Recomendado', 'best' => 'El mejor' }.freeze
   NAV = [
     ['club', 'club.html', 'Club'],
     ['atletas', 'atletas.html', 'Atletas'],
@@ -300,7 +329,11 @@ class View
   end
 
   def kg(v) = v.nil? ? '—' : "#{number(v)} kg"
+  # IPF GL points, always with two decimals (e.g. "91,57").
+  def gl(v) = v.nil? ? '—' : format('%.2f', v).tr('.', ',')
   def eur(v) = "#{number(v)} €"
+  # Rounded shelf price in euros for gear recommendations, e.g. "~71 €".
+  def approx_price(v) = "~#{eur(v.round)}"
 
   def date(iso)
     return 'Fecha por confirmar' unless iso

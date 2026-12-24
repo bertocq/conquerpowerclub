@@ -14,7 +14,8 @@ module CheckData
   DATA_DIR = File.join(ROOT, 'data')
   IMG_DIR = File.join(ROOT, 'assets', 'img')
 
-  FILES = %w[site athletes events results locations shop sponsors].freeze
+  FILES = %w[site athletes events results locations shop sponsors gear].freeze
+  GEAR_TIERS = %w[budget recommended best].freeze
 
   # IPF weight classes. -53 (M) and -43 (F) are only for sub-juniors and juniors.
   WEIGHT_CLASSES = {
@@ -52,9 +53,12 @@ module CheckData
     event_ids = check_events(data['events'], errors)
     check_results(data['results'], data['athletes'], athlete_ids, event_ids, errors)
     check_team_photo(data['site'], event_ids, errors)
+    check_page_photos(data['site'], event_ids, errors)
+    check_home_photos(data['site'], data['events'], errors)
     check_simple_list('locations', data['locations'], errors)
     check_shop(data['shop'], errors)
     check_sponsors(data['sponsors'], errors)
+    check_gear(data['gear'], errors)
     [data, errors]
   end
 
@@ -105,6 +109,9 @@ module CheckData
         next
       end
       check_image(file, "#{label} photos[#{i}]", ph['file'], errors)
+      if ph['credit'] && !(ph['credit'].is_a?(String) && ph['credit'].match?(/\A[a-z0-9._]+\z/))
+        errors << "#{file}: #{label}: photos[#{i}] \"credit\" must be an Instagram handle without @ (or omitted)"
+      end
       if ph.key?('featured') && !bool?(ph['featured'])
         errors << "#{file}: #{label}: photos[#{i}] \"featured\" must be true or false"
       end
@@ -143,6 +150,39 @@ module CheckData
     check_photos('site.json', '"teamPhoto"', [tp], errors)
     if tp['eventId'] && !event_ids.include?(tp['eventId'])
       errors << "site.json: \"teamPhoto\": eventId \"#{tp['eventId']}\" not found in events.json"
+    end
+  end
+
+  # Optional home strip: "homePhotos": ordered list of files that must exist in some event's "photos".
+  def check_home_photos(site, events, errors)
+    list = site.is_a?(Hash) ? site['homePhotos'] : nil
+    return if list.nil?
+    return errors << 'site.json: "homePhotos" must be an array of photo files' unless list.is_a?(Array)
+
+    known = Array(events).flat_map { |e| e.is_a?(Hash) ? Array(e['photos']) : [] }.map { |ph| ph.is_a?(Hash) ? ph['file'] : nil }
+    list.each do |f|
+      errors << "site.json: \"homePhotos\": \"#{f}\" is not in any event's photos in events.json" unless known.include?(f)
+    end
+  end
+
+  # Optional per-page photos: {"atletas"|"club"|"empieza"|"eventos": {file, alt, eventId}}. "club" goes in the
+  # club page's "Cómo hacerte del club" section; the others under the page header.
+  def check_page_photos(site, event_ids, errors)
+    pp = site.is_a?(Hash) ? site['pagePhotos'] : nil
+    return if pp.nil?
+    return errors << 'site.json: "pagePhotos" must be null or an object' unless pp.is_a?(Hash)
+
+    pp.each do |page, ph|
+      unless %w[atletas club empieza eventos].include?(page)
+        errors << "site.json: \"pagePhotos\": unknown page \"#{page}\" (use atletas, club, empieza or eventos)"
+        next
+      end
+      next errors << "site.json: \"pagePhotos\".#{page} must be {file, alt, eventId}" unless ph.is_a?(Hash)
+
+      check_photos('site.json', "\"pagePhotos\".#{page}", [ph], errors)
+      if ph['eventId'] && !event_ids.include?(ph['eventId'])
+        errors << "site.json: \"pagePhotos\".#{page}: eventId \"#{ph['eventId']}\" not found in events.json"
+      end
     end
   end
 
@@ -257,6 +297,44 @@ module CheckData
       tag = "\"#{s['id']}\""
       errors << "shop.json: #{tag}: \"status\" must be \"on-sale\" or \"past\"" unless %w[on-sale past].include?(s['status'])
       check_image('shop.json', tag, s['image'], errors)
+    end
+  end
+
+  # gear.json: recommended training gear on the "Empieza" page, with EUR prices checked on the store pages.
+  def check_gear(obj, errors)
+    unless obj.is_a?(Hash) && obj['items'].is_a?(Array)
+      return errors << 'gear.json: must be an object with an "items" array'
+    end
+
+    errors << 'gear.json: "checkedOn" must be a valid YYYY-MM-DD date' unless valid_date?(obj['checkedOn'])
+    al = obj['ipfApprovedList']
+    unless al.nil? || (al.is_a?(Hash) && al['name'].is_a?(String) && al['url'].is_a?(String) && al['url'].start_with?('https://'))
+      errors << 'gear.json: "ipfApprovedList" must be null or {name, url (https)}'
+    end
+    check_unique_ids('gear.json', obj['items'], errors)
+    obj['items'].each do |item|
+      tag = "\"#{item['id']}\""
+      %w[name what].each do |k|
+        errors << "gear.json: #{tag}: \"#{k}\" must be a non-empty string" unless item[k].is_a?(String) && !item[k].strip.empty?
+      end
+      next errors << "gear.json: #{tag}: \"options\" must be a non-empty array" unless item['options'].is_a?(Array) && !item['options'].empty?
+
+      item['options'].each_with_index do |o, i|
+        otag = "#{tag} options[#{i}]"
+        errors << "gear.json: #{otag}: \"tier\" must be one of #{GEAR_TIERS.join(', ')}" unless GEAR_TIERS.include?(o['tier'])
+        %w[store model].each do |k|
+          errors << "gear.json: #{otag}: \"#{k}\" must be a non-empty string" unless o[k].is_a?(String) && !o[k].strip.empty?
+        end
+        errors << "gear.json: #{otag}: \"price\" must be a positive number or null" unless o['price'].nil? || (o['price'].is_a?(Numeric) && o['price'].positive?)
+        errors << "gear.json: #{otag}: \"url\" must start with https://" unless o['url'].is_a?(String) && o['url'].start_with?('https://')
+        errors << "gear.json: #{otag}: \"ipfApproved\" must be true or false" unless bool?(o['ipfApproved'])
+        ph = o['photo']
+        if ph.is_a?(Hash) && ph['alt'].is_a?(String) && !ph['alt'].strip.empty?
+          check_image('gear.json', otag, ph['file'], errors)
+        else
+          errors << "gear.json: #{otag}: \"photo\" must be {file, alt} with a non-empty alt"
+        end
+      end
     end
   end
 

@@ -1,12 +1,13 @@
 <%#
   Photo strip: scrolls sideways inside itself on phones (scroll-snap, no JS), 5-column grid from 600px.
-  Locals: photos ([{file, alt}]), label (accessible name of the list).
+  Locals: photos ([{file, alt, credit}]; credit = photographer IG handle, default the gym's), label (accessible name of the list).
 -%>
           <ul class="photo-strip" aria-label="<%= h label %>">
 <%- photos.each do |ph| -%>
             <li><%= photo_tag(ph) %></li>
 <%- end -%>
           </ul>
-<%- if config['gymInstagramHandle'] -%>
-          <p class="photo-credit small muted">Fotos: <a class="handle" href="<%= h instagram_url(config['gymInstagramHandle']) %>" rel="noopener">@<%= h config['gymInstagramHandle'] %></a></p>
+<%- credits = photos.map { |ph| ph['credit'] || config['gymInstagramHandle'] }.compact.uniq -%>
+<%- if credits.any? -%>
+          <p class="photo-credit small muted">Fotos: <%= credits.map { |c| %(<a class="handle" href="#{h instagram_url(c)}" rel="noopener">@#{h c}</a>) }.join(', ') %></p>
 <%- end -%>

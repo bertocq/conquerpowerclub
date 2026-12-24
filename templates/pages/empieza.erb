@@ -1,54 +1,95 @@
 <%-
   fed = config['federation']
   p = config['pricing']
-  steps = [
-    ['Escríbenos', 'Mándanos un DM por Instagram contándonos en qué gimnasio entrenas (o te gustaría entrenar) y tu experiencia, aunque sea cero.'],
-    ['Ven a un entreno o al día abierto', "Queda con alguien del club en el gimnasio: te enseñamos la técnica de los tres movimientos con cargas cómodas. Día abierto: #{config['openDay']}."],
-    ['Entrena con el equipo', 'Entrena cuando te venga bien en tu gimnasio (Oviedo, Gijón o León) y coincide con otros atletas del club para ayudaros, compartir consejos y muchos ánimos.'],
-    ['Tu primera competición', "Cuando te sientas preparado, te ayudamos a sacar la licencia #{fed['short']} y a elegir un campeonato de nivel AEP-3, pensado para debutar."]
-  ]
   faq = [
     ['¿Necesito ser muy fuerte para empezar?', 'No. Todo el mundo empieza con la barra vacía o casi. En competición compites por categoría de peso y edad, y lo que más se celebra es tu récord personal.'],
     ['¿Tengo que ser socio de Conquer?', 'Entrenamos en los gimnasios Conquer, así que para entrenar con nosotros de forma habitual necesitas estar dado de alta en el gimnasio. Para venir a probar, escríbenos y lo vemos.'],
-    ['¿Qué material necesito?', "Para empezar, ropa cómoda y zapatillas planas: #{eur(p['kitMin'])}. Si te engancha, lo básico (cinturón, rodilleras, muñequeras) ronda los #{eur(p['kitMax'])}. Para competir necesitas material homologado por la IPF; te asesoramos antes de comprar nada."],
-    ['¿Cuánto cuesta competir?', "La licencia anual de la #{fed['short']} cuesta unos #{eur(p['aepLicence'])} al año y la inscripción a un AEP-3 ronda los #{eur(p['firstCompAep3'])}. Precios orientativos: pueden cambiar cada temporada."],
+    ['¿Qué material necesito?', 'Para empezar, ropa cómoda y zapatillas de suela plana: no hace falta comprar nada especial. Cuando empieces a ponerte fuerte, un cinturón lumbar, rodilleras y muñequeras. Para competir, el material debe estar homologado por la IPF; pregúntanos antes de comprar nada.', ['Material y precios orientativos', '#material']],
+    ['¿Cuánto cuesta competir?', "La licencia anual de la #{fed['short']} cuesta unos #{eur(p['aepLicence'])} al año y la inscripción a un AEP-3 ronda los #{eur(p['firstCompAep3'])}. Precios orientativos: pueden cambiar cada temporada.", ['Para competir', '#competir']],
     ['¿Hay edad mínima o máxima?', 'Hay categorías desde subjunior (14 años) hasta máster 4 (70 años o más). Los menores necesitan autorización de su tutor.'],
     ['¿Es un deporte peligroso?', 'Con buena técnica y una progresión sensata, es de los deportes de fuerza más seguros. Por eso empezamos despacio y nos corregimos la técnica entre compañeros.'],
     ['¿Y si no quiero competir?', 'Perfecto también. Puedes entrenar con nosotros, aprender y venir a animar a los compañeros. La comunidad es para todos.']
   ]
-  extra = %(        <div class="btn-row">\n          <a class="btn btn--primary" href="#{h instagram_dm_url}" rel="noopener">Quiero probar</a>\n          <a class="btn btn--ghost" href="#{h u('club.html')}">Dónde entrenamos</a>\n        </div>)
+  extra = %(        <div class="btn-row">\n          <a class="btn btn--primary" href="#{h instagram_dm_url}" rel="noopener">Escríbenos por IG</a>\n          <a class="btn btn--ghost" href="#{h u('club.html')}">Dónde entrenamos</a>\n        </div>\n        <nav class="step-nav" aria-label="En esta página">\n          <ol>\n            <li><a href="#minimo"><span class="h-num" aria-hidden="true">1</span>Lo mínimo para empezar</a></li>\n            <li><a href="#entrenador"><span class="h-num" aria-hidden="true">2</span>Lo mejor para progresar</a></li>\n            <li><a href="#material"><span class="h-num" aria-hidden="true">3</span>Lo ideal para cuando empieces a ponerte fuerte</a></li>\n            <li><a href="#competir"><span class="h-num" aria-hidden="true">4</span>Para competir</a></li>\n          </ol>\n        </nav>)
 -%>
-<%= partial('page_header', eyebrow: 'Empieza en el powerlifting', heading: 'Prueba el power', lead: 'No hace falta experiencia ni ser el más fuerte del gimnasio. Solo ganas de aprender y de pasarlo bien levantando con un equipo.', extra: extra) %>
+<%= partial('page_header', eyebrow: 'Empieza en el powerlifting', heading: 'Prueba el power', lead: 'No hace falta experiencia ni ser el más fuerte del gimnasio. Solo ganas de aprender y de pasarlo bien levantando con un equipo.', extra: extra, photo: config.dig('pagePhotos', 'empieza')) %>
 
-    <section class="section">
+<%- gym_ig = config['gymInstagramHandle'] -%>
+    <section id="minimo" class="section">
       <div class="container">
-        <h2>Cuatro pasos</h2>
-        <ol class="steps">
-<%- steps.each_with_index do |(t, txt), i| -%>
-          <li class="card"><span class="num-tag" aria-hidden="true"><%= format('%02d', i + 1) %></span><h3><%= h t %></h3><p class="muted"><%= h txt %></p></li>
-<%- end -%>
-        </ol>
+        <h2><span class="h-num" aria-hidden="true">1</span>Lo mínimo para empezar</h2>
+        <p class="lead">No tienes que comprar nada especial: con esto ya puedes empezar a entrenar.</p>
+        <ul class="kit-icons">
+          <li><img src="<%= h img('empieza/ropa.svg') %>" width="120" height="90" alt="" loading="lazy" decoding="async"><span>Ropa cómoda</span></li>
+          <li><img src="<%= h img('empieza/calzado.svg') %>" width="120" height="90" alt="" loading="lazy" decoding="async"><span>Calzado de suela plana</span></li>
+          <li><img src="<%= h img('empieza/rack-banco.svg') %>" width="120" height="90" alt="" loading="lazy" decoding="async"><span>Rack y banco</span></li>
+          <li><img src="<%= h img('empieza/plataforma.svg') %>" width="120" height="90" alt="" loading="lazy" decoding="async"><span>Zona de peso muerto</span></li>
+        </ul>
+        <div class="prose">
+          <ul>
+            <li><strong>Un gimnasio</strong> con rack para la sentadilla, banco de press y una zona o plataforma donde hacer peso muerto. Los gimnasios Conquer de <a href="<%= h u('club.html#gimnasios') %>">Oviedo, Gijón y León</a> tienen todo lo necesario<% if gym_ig %>; las tarifas están en las historias destacadas de <a class="handle" href="<%= h instagram_url(gym_ig) %>" rel="noopener">@<%= h gym_ig %></a><% end %>.</li>
+            <li><strong>Ropa cómoda</strong> que te deje moverte: camiseta y pantalón corto o mallas.</li>
+            <li><strong>Zapatillas de suela plana y dura.</strong> Te dan estabilidad: con una suela blanda, como la de las zapatillas de correr, el pie se hunde y se tambalea bajo la barra; con una suela plana apoyas todo el pie firme en el suelo y empujas mejor. Valen unas zapatillas de lona de suela plana, tipo Converse o Vans, o unos escarpines de powerlifting: calzado minimalista de suela muy fina, con cierre de velcro, que muchos usan para el peso muerto.</li>
+          </ul>
+        </div>
+        <ul class="kit-icons kit-icons--pair">
+          <li><img src="<%= h img('empieza/calzado.svg') %>" width="120" height="90" alt="" loading="lazy" decoding="async"><span>Lona de suela plana</span><small class="muted">Tipo Converse o Vans</small></li>
+          <li><img src="<%= h img('empieza/minimo/escarpines.svg') %>" width="120" height="90" alt="" loading="lazy" decoding="async"><span>Escarpines de powerlifting</span><small class="muted">Suela fina y velcro</small></li>
+        </ul>
       </div>
     </section>
 
-    <section class="section section--alt">
+    <section id="entrenador" class="section section--alt">
       <div class="container">
-        <h2>Lo que cuesta</h2>
-        <p class="muted">Precios orientativos, revisados cada temporada.</p>
-        <div class="stats">
-          <div class="stat"><strong><%= h p['kitMin'] %>–<%= h eur(p['kitMax']) %></strong><span>material para empezar</span></div>
-          <div class="stat"><strong><%= h eur(p['aepLicence']) %></strong><span>licencia <%= h fed['short'] %> al año</span></div>
-          <div class="stat"><strong><%= h eur(p['firstCompAep3']) %></strong><span>inscripción a tu primer AEP-3</span></div>
+        <h2><span class="h-num" aria-hidden="true">2</span>Lo mejor para progresar</h2>
+        <p class="lead">Un entrenador. Es lo que más rápido te hace mejorar, y con menos riesgo.</p>
+        <ul class="grid">
+          <li class="card"><span class="num-tag" aria-hidden="true">01</span><h3>Técnica correcta</h3><p class="muted">Te enseña a moverte bien desde el primer día y te corrige antes de que un mal gesto se convierta en costumbre o en lesión.</p></li>
+          <li class="card"><span class="num-tag" aria-hidden="true">02</span><h3>Planificación</h3><p class="muted">Te programa las sesiones: qué ejercicios, cuántas series y con cuánto peso, para que progreses semana a semana sin estancarte.</p></li>
+          <li class="card"><span class="num-tag" aria-hidden="true">03</span><h3>Puntos débiles</h3><p class="muted">Detecta dónde fallas y te pone trabajo específico para corregirlo y sacar el máximo de tus levantamientos.</p></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="<%= h instagram_dm_url %>" rel="noopener">Pregúntanos por entrenador</a>
         </div>
-<%- if config['gymInstagramHandle'] -%>
-        <p class="muted more">Cuota del gimnasio: consulta las tarifas en las historias destacadas de <a class="handle" href="<%= h instagram_url(config['gymInstagramHandle']) %>" rel="noopener">@<%= h config['gymInstagramHandle'] %></a>.</p>
+      </div>
+    </section>
+
+    <section id="material" class="section">
+      <div class="container">
+        <h2><span class="h-num" aria-hidden="true">3</span>Lo ideal para cuando empieces a ponerte fuerte</h2>
+        <p class="lead">No lo necesitas el primer día. Cuando los pesos empiecen a subir, estas tres piezas marcan la diferencia.</p>
+        <ul class="grid">
+<%- site.gear['items'].each do |item| -%>
+          <li class="card" id="material-<%= h item['id'] %>">
+            <h3><%= h item['name'] %></h3>
+            <p class="muted"><%= h item['what'] %></p>
+            <ul class="gear-options">
+<%- item['options'].each do |o| -%>
+              <li class="gear-option">
+                <img class="gear-photo" src="<%= h img(o['photo']['file']) %>" width="96" height="96" alt="<%= h o['photo']['alt'] %>" loading="lazy" decoding="async">
+                <div><span class="gear-tier"><%= h View::GEAR_TIER_LABEL.fetch(o['tier']) %></span><a href="<%= h o['url'] %>" rel="noopener"><%= h o['model'] %></a><br><span class="muted small"><%= h o['store'] %><%= " · #{h approx_price(o['price'])}" if o['price'] %><%= ' · homologado IPF' if o['ipfApproved'] %></span></div>
+              </li>
 <%- end -%>
+            </ul>
+          </li>
+<%- end -%>
+        </ul>
+<%- checked = Date.iso8601(site.gear['checkedOn']) -%>
+        <p class="small muted gear-note">Precios orientativos consultados en <%= h View::MONTHS[checked.month - 1] %> de <%= checked.year %>; pueden cambiar. Para competir, el material debe estar homologado por la <%= h fed['international'] %>: todos los modelos de esta lista aparecen en su <% if (al = site.gear['ipfApprovedList']) %><a href="<%= h al['url'] %>" rel="noopener">lista de material aprobado</a> (<%= h al['name'] %>, PDF)<% else %>lista de material aprobado<% end %>. Antes de comprar, pregúntanos.</p>
+      </div>
+    </section>
+
+    <section id="competir" class="section section--alt">
+      <div class="container">
+        <h2><span class="h-num" aria-hidden="true">4</span>Para competir</h2>
+        <p class="lead">Competir es opcional. Si te animas, tienes dos gastos más.</p>
+        <ul class="grid">
+          <li class="card"><p class="cost-price"><%= h eur(p['aepLicence']) %><span class="muted small"> al año</span></p><h3>Licencia <%= h fed['short'] %></h3><p class="muted">Para competir tienes que estar federado en la <%= h fed['short'] %>. La licencia es anual y se tramita a través del club: escríbenos y te explicamos los pasos.</p></li>
+          <li class="card"><p class="cost-price">~<%= h eur(p['firstCompAep3']) %></p><h3>Inscripción a un AEP-3</h3><p class="muted">Cada competición tiene su inscripción. La de un AEP-3, el nivel de iniciación, ronda los <%= h eur(p['firstCompAep3']) %>.</p></li>
+        </ul>
         <div class="prose section-sub">
-          <h3>Material mínimo</h3>
-          <ul>
-            <li><strong>Para empezar (<%= h eur(p['kitMin']) %>):</strong> ropa cómoda y zapatillas de suela plana. La barra y los discos los pone el gimnasio.</li>
-            <li><strong>Si te engancha (hasta unos <%= h eur(p['kitMax']) %>):</strong> cinturón, rodilleras y muñequeras. Pregúntanos antes de comprar: para competir el material debe estar homologado por la <%= h fed['international'] %>.</li>
-          </ul>
+          <h3>Por qué empezar por un AEP-3</h3>
+          <p>Son campeonatos de iniciación: no piden marcas mínimas, así que compites con los pesos que mueves hoy, y el ambiente es muy cercano. Es la mejor forma de vivir tu primera competición (pesaje, intentos y jueces) sin presión. <a href="<%= h glossary_url('glosario-niveles') %>">Los niveles AEP-3, AEP-2 y AEP-1, en el glosario</a>.</p>
         </div>
       </div>
     </section>
@@ -80,13 +121,13 @@
           <dt><%= h fed['short'] %> e <%= h fed['international'] %></dt>
           <dd>La <%= h fed['name'] %> organiza las competiciones en España y es miembro de la <%= h fed['international'] %> (Federación Internacional de Powerlifting), que fija las reglas y el material homologado.</dd>
           <dt id="glosario-niveles">AEP-3, AEP-2 y AEP-1</dt>
-          <dd><strong>AEP-3:</strong> campeonatos de iniciación, ideales para debutar. <strong>AEP-2:</strong> campeonatos regionales. <strong>AEP-1</strong> y <strong>Campeonato de España:</strong> nivel nacional, con marcas mínimas para participar.</dd>
+          <dd><strong>AEP-3:</strong> campeonatos de iniciación y el mejor sitio para debutar: no piden marcas mínimas, así que compites con los pesos que mueves hoy, y el ambiente es muy cercano. <strong>AEP-2:</strong> campeonatos regionales. <strong>AEP-1</strong> y <strong>Campeonato de España:</strong> nivel nacional, con marcas mínimas para participar.</dd>
           <dt>Categorías de peso</dt>
           <dd>Compites con gente de tu peso corporal. «−69 kg» significa hasta 69 kg; «84+ kg» o «120+ kg», más de 84 o de 120 kg. Te pesas el mismo día de la competición.</dd>
           <dt>Divisiones por edad</dt>
           <dd><strong>Subjúnior</strong> (14 a 18 años), <strong>Júnior</strong> (19 a 23), <strong>Open</strong> (la categoría absoluta, abierta a cualquier edad) y <strong>Máster 1 a 4</strong> (a partir de 40 años, por tramos de diez).</dd>
-          <dt>Puntos <abbr title="International Powerlifting Federation">IPF</abbr> GL</dt>
-          <dd>Una fórmula que compara a levantadores de distinto peso corporal y sexo. Sirve para elegir al mejor levantador de un campeonato.</dd>
+          <dt id="glosario-gl">Puntos <abbr title="International Powerlifting Federation">IPF</abbr> GL</dt>
+          <dd>Una fórmula que compara a levantadores de distinto peso corporal y sexo a partir del total y del peso corporal. Sirve para elegir al mejor levantador de un campeonato; en la página de atletas mostramos los mejores puntos GL de cada uno.</dd>
           <dt>Jueces, banderas e intento nulo</dt>
           <dd>Tres jueces valoran cada intento con luz (o bandera) blanca si es válido o roja si no lo es. Con dos blancas el intento cuenta; si no, es un «intento nulo» y no suma.</dd>
         </dl>
@@ -97,14 +138,14 @@
       <div class="container prose">
         <h2>Preguntas frecuentes</h2>
         <div class="faq">
-<%- faq.each do |q, a| -%>
-          <details>
-            <summary><%= h q %></summary>
-            <p><%= h a %></p>
-          </details>
+<%- faq.each do |q, a, link| -%>
+          <div class="faq-item">
+            <h3><%= h q %></h3>
+            <p><%= h a %><% if link %> <a class="link-arrow" href="<%= h link[1] %>"><%= h link[0] %></a><% end %></p>
+          </div>
 <%- end -%>
         </div>
       </div>
     </section>
 
-<%= partial('cta', title: 'Tu primer entreno te espera', label: 'Escríbenos y te guardamos sitio') %>
+<%= partial('cta', title: 'Tu primer entreno te espera') %>

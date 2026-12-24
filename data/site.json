@@ -25,8 +25,37 @@
   },
   "openDay": "Primer sábado de cada mes (fecha por confirmar)",
   "teamPhoto": {
-    "file": "club/leon-2025-10.jpg",
-    "alt": "Foto de grupo del club al terminar el IV Campeonato Reino de León, con medallas y trofeo",
-    "eventId": "reino-de-leon-2025"
+    "file": "club/conquer-power-cup-2026-01.jpg",
+    "alt": "Foto de grupo del club en el Conquer Power Cup de Gijón, con las camisetas negras de Conquer Power Club",
+    "eventId": "conquer-power-cup-2026"
+  },
+  "homePhotos": [
+    "club/leon-2025-01.jpg",
+    "club/young-ambition-cup-2025-01.jpg",
+    "club/leon-2025-03.jpg",
+    "club/grind-team-oviedo-2025-01.jpg",
+    "club/leon-2025-11.jpg"
+  ],
+  "pagePhotos": {
+    "club": {
+      "file": "club/leon-2025-10.jpg",
+      "alt": "Foto de grupo del club al terminar el IV Campeonato Reino de León, con medallas y trofeo",
+      "eventId": "reino-de-leon-2025"
+    },
+    "atletas": {
+      "file": "club/leon-2025-09.jpg",
+      "alt": "Podio de una categoría de peso con atletas del club, junto a los jueces del campeonato",
+      "eventId": "reino-de-leon-2025"
+    },
+    "empieza": {
+      "file": "club/gimnasio-peso-muerto-01.jpg",
+      "alt": "Un atleta hace peso muerto en la plataforma del gimnasio, bajo el cartel luminoso de Conquer Fitclub",
+      "eventId": null
+    },
+    "eventos": {
+      "file": "club/leon-2025-01.jpg",
+      "alt": "Atletas del club con el singlet negro de Conquer celebrando en la zona de calentamiento",
+      "eventId": "reino-de-leon-2025"
+    }
   }
 }

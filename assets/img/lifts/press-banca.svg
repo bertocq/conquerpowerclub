@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="Press banca: tumbado en el banco con los brazos estirados, bajas la barra hasta tocar el pecho, haces una pausa y la empujas arriba">
+  <title>Press banca: tumbado en el banco con los brazos estirados, bajas la barra hasta tocar el pecho, haces una pausa y la empujas arriba</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <path d="M8 150H312" stroke="#71717a" stroke-width="2" stroke-linecap="round"/>
+  <!-- down, then back up -->
+  <g fill="none" stroke="#a1a1aa" stroke-width="3" stroke-linecap="round">
+    <path d="M136 62Q160 48 184 62" marker-end="url(#a)"/>
+    <path d="M184 86Q160 100 136 86" marker-end="url(#a)"/>
+  </g>
+  <!-- benches -->
+  <g fill="none" stroke="#71717a" stroke-linecap="round">
+    <path d="M24 124H102M190 124H268" stroke-width="7"/>
+    <path d="M34 127V149M92 127V149M200 127V149M258 127V149" stroke-width="4"/>
+  </g>
+  <!-- plates seen from the side: arms locked over the shoulders, then on the chest -->
+  <g fill="#71717a" stroke="#a1a1aa" stroke-width="2">
+    <circle cx="46" cy="52" r="16"/>
+    <circle cx="222" cy="98" r="16"/>
+  </g>
+  <g fill="#a1a1aa"><circle cx="46" cy="52" r="3"/><circle cx="222" cy="98" r="3"/></g>
+  <!-- pause marker -->
+  <g fill="#a1a1aa"><rect x="208" y="61" width="4" height="13" rx="1.5"/><rect x="215" y="61" width="4" height="13" rx="1.5"/></g>
+  <text x="224" y="73" font-family="Arial, sans-serif" font-size="13" fill="#a1a1aa">pausa</text>
+  <g fill="none" stroke="#fafafa" stroke-linecap="round" stroke-linejoin="round">
+    <!-- lockout -->
+    <path d="M42 114Q64 103 86 115" stroke-width="15"/>
+    <path d="M86 115 116 114 111 146H124" stroke-width="11"/>
+    <path d="M45 111 46 54" stroke-width="8"/>
+    <!-- bar on the chest -->
+    <path d="M208 114Q230 103 252 115" stroke-width="15"/>
+    <path d="M252 115 282 114 277 146H290" stroke-width="11"/>
+    <path d="M210 112 215 135 221 101" stroke-width="8"/>
+  </g>
+  <circle cx="28" cy="112" r="10.5" fill="#fafafa"/>
+  <circle cx="194" cy="112" r="10.5" fill="#fafafa"/>
+</svg>

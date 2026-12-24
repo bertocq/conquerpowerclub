@@ -28,6 +28,8 @@
   --tier-1: var(--grey);
   --tier-2: var(--muted);
   --tier-3: var(--white);
+  /* Sponsor logo tile: pure black so logos supplied on black blend in */
+  --logo-tile: #000000;
   /* Off-brand on purpose */
   --whatsapp: #25d366;
   --whatsapp-ink: #062b14;
@@ -223,7 +225,7 @@ p {
   letter-spacing: 0.06em;
 }
 .nav-list a:not(.btn):hover,
-.nav-list a[aria-current='page'] {
+.nav-list a[aria-current='page']:not(.btn) {
   color: var(--white);
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -429,7 +431,7 @@ a.handle:hover {
   font-weight: 700;
 }
 .link-arrow::after {
-  content: ' →';
+  content: '\00a0→';
 }
 .more {
   margin-top: 2rem;
@@ -646,6 +648,15 @@ tr.is-former th {
 .record-card .holder {
   display: block;
 }
+/* Phones: holder only; the competition note appears from 600px to keep the cards short. */
+.record-card .cell-sub {
+  display: none;
+}
+@media (min-width: 600px) {
+  .record-card .cell-sub {
+    display: block;
+  }
+}
 .record-card .is-total dt {
   color: var(--text);
   font-weight: 800;
@@ -689,7 +700,7 @@ tr.is-former th {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: 'name total' 'name medals';
+  grid-template-areas: 'name total' 'name sub';
   align-items: center;
   gap: 0.1rem 0.75rem;
   padding: 0.75rem 2.4rem 0.75rem 0.9rem;
@@ -725,10 +736,18 @@ tr.is-former th {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.ar-medals {
-  grid-area: medals;
+.ar-sub {
+  grid-area: sub;
   justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-size: 0.9rem;
+  white-space: nowrap;
+}
+.ar-gl {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .athlete-list details > :not(summary) {
   margin-inline: 0.9rem;
@@ -810,6 +829,32 @@ tr.is-former th {
   color: var(--muted);
   font-size: 0.95rem;
 }
+/* Each stat links to its page: whole block is the tap target */
+a.stat {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+}
+a.stat .stat-label {
+  display: block;
+}
+a.stat .stat-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a.stat .stat-link::after {
+  content: '\00a0→';
+}
+a.stat:hover {
+  border-left-color: var(--white);
+}
+a.stat:hover .stat-link {
+  color: var(--white);
+}
 .stat .medal-split {
   display: block;
   margin-top: 0.35rem;
@@ -854,7 +899,76 @@ tr.is-former th {
   font-size: clamp(2.8rem, 13vw, 8.5rem);
   line-height: 0.9;
 }
-.steps,
+/* "Empieza" page: cost figure on the "Para competir" cards */
+.cost-price {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  line-height: 1;
+  color: var(--text);
+  margin: 0 0 0.6rem;
+}
+.cost-price .small {
+  font-family: var(--font-body);
+}
+/* "Lo mínimo para empezar": pictograms with HTML labels (legible on phones) */
+.kit-icons {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.kit-icons li {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 0.6rem;
+  text-align: center;
+}
+.kit-icons img {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+  margin: 0 auto 0.5rem;
+}
+.kit-icons span {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+@media (min-width: 760px) {
+  .kit-icons {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* "Lo ideal...": budget / recommended model per gear item */
+.gear-options {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  border-top: 1px solid var(--border);
+}
+.gear-options li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.gear-note {
+  margin-top: 1.25rem;
+}
+.gear-tier {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
 .lifts-grid {
   list-style: none;
   padding: 0;
@@ -863,33 +977,11 @@ tr.is-former th {
   gap: 1.25rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
 }
-.event-list {
-  list-style: none;
-  padding: 0;
-  margin: 2rem 0;
-  display: grid;
-  gap: 0.75rem;
-}
-.event-list li {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.4rem 1rem;
-  padding: 1rem 1.2rem;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-.event-list a {
-  color: var(--text);
-  font-weight: 700;
-}
-@media (min-width: 600px) {
-  .event-list li {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-  }
+.lift-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.4rem 0 0.8rem;
 }
 .split {
   display: grid;
@@ -930,19 +1022,7 @@ tr.is-former th {
   font-weight: 700;
 }
 
-/* ---------- Athlete cards & profile ---------- */
-.athlete-card h3 a {
-  color: var(--text);
-  text-decoration: none;
-}
-.athlete-card h3 a:hover {
-  color: var(--white);
-  text-decoration: underline;
-}
-.athlete-card .meta {
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-}
+/* ---------- Athlete profile ---------- */
 .lifts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1001,6 +1081,27 @@ tr.is-former th {
   flex-wrap: wrap;
   gap: 0 1.5rem;
   font-weight: 700;
+}
+/* Numbered sections (Empieza): small number before the heading and a quick index in the page header. */
+.h-num {
+  margin-right: 0.35em;
+  color: var(--muted);
+}
+.step-nav ol {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+.step-nav a {
+  display: inline-flex;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+  font-weight: 700;
+}
+.step-nav .h-num {
+  display: inline-block; /* keeps the link underline off the number */
+  margin-right: 0;
+  min-width: 0.8em;
 }
 .jump {
   display: flex;
@@ -1077,6 +1178,29 @@ tr.is-former th {
   object-fit: cover;
   object-position: center 65%;
   border-radius: var(--radius);
+}
+.page-photo {
+  margin: 1.5rem 0 0;
+}
+.page-photo img {
+  object-position: center 40%;
+}
+/* Desktop: photo sits beside the header text instead of under it, so it never pushes content off the first screen. */
+@media (min-width: 900px) {
+  .page-header--photo .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    column-gap: 3rem;
+    align-items: start;
+  }
+  .page-header--photo .container > * {
+    grid-column: 1;
+  }
+  .page-header--photo .container > .page-photo {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    margin: 0;
+  }
 }
 .team-photo figcaption {
   margin-top: 0.6rem;
@@ -1187,10 +1311,21 @@ figcaption {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
 }
 .sponsor > a {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2 / 1;
+  padding: 1rem;
+  background: var(--logo-tile);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
   opacity: 0.9;
+}
+.sponsor > a img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .sponsor > a:hover {
   opacity: 1;
@@ -1279,19 +1414,25 @@ address {
   gap: 0.75rem;
   margin-top: 1.5rem;
 }
-.faq details {
+/* Always open: questions and answers are visible without tapping. */
+.faq-item {
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 0 1.2rem;
+  padding: 1rem 1.2rem;
 }
-.faq summary {
-  cursor: pointer;
+.faq-item h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
   font-weight: 700;
-  padding: 1rem 0;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.4;
+  margin: 0 0 0.4rem;
 }
-.faq details p {
+.faq-item p {
   color: var(--muted);
+  margin: 0;
 }
 
 /* ---------- Utilities ---------- */

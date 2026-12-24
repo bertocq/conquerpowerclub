@@ -1,4 +1,4 @@
-    <header class="page-header">
+    <header class="page-header<%= defined?(photo) && photo ? ' page-header--photo' : '' %>">
       <div class="container">
 <%- if defined?(eyebrow) && eyebrow -%>
         <span class="eyebrow"><%= h eyebrow %></span>
@@ -8,5 +8,8 @@
         <p class="lead"><%= h lead %></p>
 <%- end -%>
 <%= defined?(extra) && extra ? extra : '' %>
+<%- if defined?(photo) && photo -%>
+<%= partial('photo_figure', photo: photo, cls: 'page-photo') %>
+<%- end -%>
       </div>
     </header>
