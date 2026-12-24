@@ -28,6 +28,8 @@
   --tier-1: var(--grey);
   --tier-2: var(--muted);
   --tier-3: var(--white);
+  /* Gear product photo tile: light neutral so store packshots on white sit cleanly */
+  --photo-tile: #f4f4f5;
   /* Sponsor logo tile: pure black so logos supplied on black blend in */
   --logo-tile: #000000;
   /* Off-brand on purpose */
@@ -933,6 +935,13 @@ a.stat:hover .stat-link {
   height: auto;
   margin: 0 auto 0.5rem;
 }
+.kit-icons small {
+  display: block;
+  margin-top: 0.2rem;
+}
+.kit-icons--pair {
+  margin-top: 1.25rem;
+}
 .kit-icons span {
   font-family: var(--font-heading);
   font-weight: 700;
@@ -944,18 +953,37 @@ a.stat:hover .stat-link {
   .kit-icons {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+  .kit-icons--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 50%;
+  }
 }
-/* "Lo ideal...": budget / recommended model per gear item */
+/* "Lo ideal...": budget / recommended / best model per gear item */
 .gear-options {
   list-style: none;
   padding: 0;
   margin: 1rem 0 0;
   border-top: 1px solid var(--border);
 }
-.gear-options li {
-  padding: 0.7rem 0;
+.gear-option {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 0;
   border-bottom: 1px solid var(--border);
+}
+.gear-option > div {
+  min-width: 0;
   overflow-wrap: anywhere;
+}
+.gear-photo {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  padding: 0.35rem;
+  background: var(--photo-tile);
+  border-radius: calc(var(--radius) / 2);
 }
 .gear-note {
   margin-top: 1.25rem;

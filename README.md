@@ -3,14 +3,10 @@
 Web del club de powerlifting Conquer Power Club (Oviedo, AEP/IPF).
 
 Es una web estática: un pequeño script en Ruby lee los datos de `data/` y genera páginas HTML en `docs/`, que es la
-carpeta que publica GitHub Pages. No hace falta Node, npm ni ninguna gema: solo Ruby.
+carpeta que publica GitHub Pages. No hace falta Node, npm ni ninguna gema, y tampoco instalar Ruby: todo se ejecuta
+en un contenedor de Docker con [Colima](https://colima.run).
 
-## Requisitos
-
-- Ruby 3.0 o superior (probado con Ruby 4.0), **o bien** Docker con [Colima](https://colima.run), sin instalar
-  Ruby en tu ordenador (ver la sección siguiente).
-
-## Usarla en local con Colima (sin instalar Ruby)
+## Usarla en local con Colima
 
 Colima es una alternativa gratuita y de código abierto a Docker Desktop para macOS: arranca una pequeña máquina
 virtual con Docker dentro. Así no hace falta instalar ni gestionar versiones de Ruby: cada comando se ejecuta en un
@@ -79,8 +75,8 @@ por escrito (y el de su tutor si es menor).
 ## Generar la web
 
 ```bash
-ruby tools/check_data.rb   # comprueba que los datos son correctos
-ruby build.rb              # comprueba los datos y regenera docs/ por completo
+./dev check   # comprueba que los datos son correctos
+./dev build   # comprueba los datos y regenera docs/ por completo
 ```
 
 Si hay un error en los datos, el script lo explica y no genera nada.
@@ -90,7 +86,7 @@ Para ver el resultado, abre `docs/index.html` con doble clic en el navegador.
 ## Vista previa con todos los atletas
 
 ```bash
-ruby build.rb --draft
+./dev build --draft
 ```
 
 Genera `tmp/preview/` con todos los atletas, también los que aún no han dado su consentimiento, y una página propia
@@ -99,7 +95,7 @@ revisar; **nunca se publica** (la carpeta `tmp/` no se sube al repositorio).
 
 ## Publicar en GitHub Pages
 
-1. Edita los datos, ejecuta `ruby build.rb` y revisa los cambios en `docs/`.
+1. Edita los datos, ejecuta `./dev build` y revisa los cambios en `docs/`.
 2. Sube los cambios (incluida la carpeta `docs/`) a la rama `master`.
 3. La primera vez: en GitHub, **Settings → Pages → Build and deployment → Source: Deploy from a branch**, rama
    `master`, carpeta `/docs`, y guarda.

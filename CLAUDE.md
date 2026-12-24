@@ -10,7 +10,7 @@ comments and this file are English.
 - **Never publish profile data without consent.** An athlete's own page, bio, photos and Instagram only appear with
   `"profile": true`, which the club sets only after written consent (guardian consent for minors).
   `"listed": false` removes the athlete and all their results from the public site.
-- **Never publish a draft.** `ruby build.rb --draft` writes to `tmp/preview/` (gitignored). Never copy it into `docs/`.
+- **Never publish a draft.** `./dev build --draft` writes to `tmp/preview/` (gitignored). Never copy it into `docs/`.
 - All internal links are **relative** (use the `u()` / `img()` helpers). The site must work opened via `file://`
   and under the GitHub Pages sub-path `/conquerpowerclub/`. Never write `href="/..."`. Only exception: `404.html`
   (GitHub Pages serves it at the missing URL, so it is rendered with absolute links from `site.json` `basePath`).
@@ -20,16 +20,20 @@ comments and this file are English.
 
 ## Commands
 
+**Never use a local Ruby in this repo** (no `ruby …`, `bundle`, rbenv/asdf/Homebrew Ruby, and don't install
+one). Always run the tools through `./dev`, which runs them in a `ruby:4.0-slim` container (Docker via Colima,
+`TZ=Europe/Madrid`, passes `BUILD_DATE` through). If Docker isn't responding, tell the user to run `colima start`
+rather than falling back to a local Ruby.
+
 ```bash
-ruby tools/check_data.rb   # validate data/ (exit 1 with clear messages on error)
-ruby build.rb              # check data, then regenerate docs/ from scratch (this is what GitHub Pages serves)
-ruby build.rb --draft      # tmp/preview/: ALL athletes incl. no consent, yellow banner, noindex, "Borrador" badges
-BUILD_DATE=2026-01-01 ruby build.rb   # override "today" (decides which events are upcoming)
+./dev check                     # validate data/ (exit 1 with clear messages on error)
+./dev build                     # check data, then regenerate docs/ from scratch (this is what GitHub Pages serves)
+./dev build --draft             # tmp/preview/: ALL athletes incl. no consent, yellow banner, noindex, "Borrador" badges
+BUILD_DATE=2026-01-01 ./dev build   # override "today" (decides which events are upcoming)
+./dev shell                     # bash inside the container
 ```
 
-No local Ruby needed: `./dev check`, `./dev build [--draft]`, `./dev shell` run the same commands in a
-`ruby:4.0-slim` container (Docker via Colima, `TZ=Europe/Madrid`, passes `BUILD_DATE` through). The image tag in
-`dev` is the single place the Ruby version is set. Code must work on Ruby >= 3.0 (macOS system Ruby 2.6 cannot run it).
+The image tag in `dev` is the single place the Ruby version is set. Code must work on Ruby >= 3.0.
 
 After every change: run the check and the build, then review `git diff docs/` before committing. `docs/` is
 committed output: commit it together with the source change.
@@ -70,9 +74,9 @@ committed output: commit it together with the source change.
   placeholders), `sponsors.json` (`tiers`, `sponsors` with `visible`).
 - `gear.json`: training gear on the "Empieza" page (`#material`): `{checkedOn: "YYYY-MM-DD", ipfApprovedList: {name, url} (linked from the price note), items: [{id, name,
   what, options: [{tier: "budget"|"recommended"|"best" (shown as Económico / Recomendado / El mejor), store (brand),
-  model (Spanish product name, no English), price (EUR number or null), url, ipfApproved, photo: {file, alt}}]}]}`.
+  model (Spanish product name, no English), price (EUR number or null), url, ipfApproved, photo: {file, alt} (optional)}]}]}`. For now only the Strength Shop ("budget") options are listed.
   Photos are product packshots under `assets/img/empieza/material/` (square tile, max 600 px, metadata stripped).
-  Only list EUR prices seen on the store's own product page (SBD: the Spanish store sbdapparel.es), and set
+  Only list EUR prices seen on the store's own product page, and set
   `ipfApproved` from the IPF Approved List; update `checkedOn` whenever prices are rechecked (the page prints its
   month and year).
 - Image paths in data are relative to `assets/img/` (e.g. `"shop/x.svg"`, `"athletes/<id>-1.jpg"`).
@@ -84,7 +88,7 @@ committed output: commit it together with the source change.
 2. Add one row per club athlete to `results.json` (take numbers from the official AEP table). New athletes go in
    `athletes.json` with `"listed": true, "profile": false` unless told otherwise.
 3. Set `medal` from the place in the athlete's class and division (1 gold, 2 silver, 3 bronze).
-4. `ruby tools/check_data.rb && ruby build.rb`, then review the `docs/` diff.
+4. `./dev check && ./dev build`, then review the `docs/` diff.
 
 **Grant consent for a profile page**: set `"profile": true` (and `"listed": true`), optionally `bio`, `instagram`,
 `photos` (files under `assets/img/athletes/`). Build: `docs/atletas/<id>.html` appears and the name gets linked.

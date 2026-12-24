@@ -66,7 +66,9 @@
             <ul class="gear-options">
 <%- item['options'].each do |o| -%>
               <li class="gear-option">
+<%- if o['photo'] -%>
                 <img class="gear-photo" src="<%= h img(o['photo']['file']) %>" width="96" height="96" alt="<%= h o['photo']['alt'] %>" loading="lazy" decoding="async">
+<%- end -%>
                 <div><span class="gear-tier"><%= h View::GEAR_TIER_LABEL.fetch(o['tier']) %></span><a href="<%= h o['url'] %>" rel="noopener"><%= h o['model'] %></a><br><span class="muted small"><%= h o['store'] %><%= " · #{h approx_price(o['price'])}" if o['price'] %><%= ' · homologado IPF' if o['ipfApproved'] %></span></div>
               </li>
 <%- end -%>

@@ -329,10 +329,12 @@ module CheckData
         errors << "gear.json: #{otag}: \"url\" must start with https://" unless o['url'].is_a?(String) && o['url'].start_with?('https://')
         errors << "gear.json: #{otag}: \"ipfApproved\" must be true or false" unless bool?(o['ipfApproved'])
         ph = o['photo']
-        if ph.is_a?(Hash) && ph['alt'].is_a?(String) && !ph['alt'].strip.empty?
+        next if ph.nil?
+
+        if ph.is_a?(Hash) && ph['file'].is_a?(String) && ph['alt'].is_a?(String) && !ph['alt'].strip.empty?
           check_image('gear.json', otag, ph['file'], errors)
         else
-          errors << "gear.json: #{otag}: \"photo\" must be {file, alt} with a non-empty alt"
+          errors << "gear.json: #{otag}: \"photo\" must be omitted or {file, alt} with a non-empty alt"
         end
       end
     end

@@ -13,20 +13,14 @@
         {
           "tier": "budget",
           "store": "Strength Shop",
-          "model": "Single Prong Belt 10 mm (hebilla de púa)",
+          "model": "Cinturón de púa simple 10 mm",
           "price": 71.12,
-          "currency": "EUR",
           "url": "https://strengthshop.eu/en-es/products/single-prong-belt-10mm-black-ipf-approved",
-          "ipfApproved": true
-        },
-        {
-          "tier": "recommended",
-          "store": "SBD",
-          "model": "10mm Lever Belt (hebilla de palanca)",
-          "price": 229.99,
-          "currency": "GBP",
-          "url": "https://sbdapparel.com/products/10mm-lever-belt",
-          "ipfApproved": true
+          "ipfApproved": true,
+          "photo": {
+            "file": "empieza/material/cinturon-strengthshop.jpg",
+            "alt": "Cinturón lumbar negro de 10 mm con hebilla de púa"
+          }
         }
       ]
     },
@@ -38,20 +32,14 @@
         {
           "tier": "budget",
           "store": "Strength Shop",
-          "model": "7mm Inferno Knee Sleeves (par)",
+          "model": "Rodilleras de neopreno 7 mm (par)",
           "price": 61.0,
-          "currency": "EUR",
           "url": "https://strengthshop.eu/en-es/products/7mm-neoprene-black-knee-sleeve",
-          "ipfApproved": true
-        },
-        {
-          "tier": "recommended",
-          "store": "SBD",
-          "model": "7mm Knee Sleeves (par)",
-          "price": 74.99,
-          "currency": "GBP",
-          "url": "https://sbdapparel.com/products/knee-sleeves",
-          "ipfApproved": true
+          "ipfApproved": true,
+          "photo": {
+            "file": "empieza/material/rodilleras-strengthshop.jpg",
+            "alt": "Par de rodilleras negras de neopreno de 7 mm"
+          }
         }
       ]
     },
@@ -63,19 +51,9 @@
         {
           "tier": "budget",
           "store": "Strength Shop",
-          "model": "Medium Wrist Wraps 60 cm (par)",
+          "model": "Muñequeras de rigidez media 60 cm (par)",
           "price": 30.49,
-          "currency": "EUR",
           "url": "https://strengthshop.eu/en-es/products/medium-wrist-wraps-handgelenkbandagen-black",
-          "ipfApproved": true
-        },
-        {
-          "tier": "recommended",
-          "store": "SBD",
-          "model": "Wrist Wraps (par)",
-          "price": 37.49,
-          "currency": "GBP",
-          "url": "https://sbdapparel.com/products/wrist-wraps",
           "ipfApproved": true
         }
       ]
