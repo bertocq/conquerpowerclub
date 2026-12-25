@@ -1,0 +1,17 @@
+            <ul class="<%= h(defined?(cls) && cls ? "gear-options #{cls}" : 'gear-options') %>">
+<%- options.each do |o| -%>
+<%- photos = o['photos'] || [] -%>
+<%- credits = photos.filter_map { |ph| ph['credit'] } -%>
+<%- meta = [o['store'] && h(o['store']), o['price']&.positive? && h(gear_price(o['price'])), o['ipfApproved'] && 'homologado IPF'].select(&:itself) -%>
+              <li class="gear-option">
+<%- if photos.any? -%>
+                <span class="gear-photos">
+<%- photos.each do |ph| -%>
+                  <img class="gear-photo" src="<%= h img(ph['file']) %>" width="96" height="96" alt="<%= h ph['alt'] %>" loading="lazy" decoding="async">
+<%- end -%>
+                </span>
+<%- end -%>
+                <div><% if o['tier'] %><span class="gear-tier"><%= h View::GEAR_TIER_LABEL.fetch(o['tier']) %></span><% end %><% if o['url'] %><a href="<%= h o['url'] %>" rel="noopener"><%= h o['model'] %></a><% else %><strong><%= h o['model'] %></strong><% end %><% if meta.any? %><br><span class="muted small"><%= meta.join(' · ') %></span><% end %><% if credits.any? %><br><span class="muted gear-credit"><%= credits.size == 1 ? 'Foto' : 'Fotos' %>: <%= credits.map { |c| %(<a href="#{h c['url']}" rel="noopener">#{h c['author']}</a>, #{h c['license']}) }.join('; ') %></span><% end %></div>
+              </li>
+<%- end -%>
+            </ul>

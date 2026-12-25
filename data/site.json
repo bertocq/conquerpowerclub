@@ -21,7 +21,10 @@
     "kitMin": 0,
     "kitMax": 80,
     "aepLicence": 75,
-    "firstCompAep3": 30
+    "firstCompAep3": 30,
+    "gymMonthlyMin": 35,
+    "gymMonthlyMax": 40,
+    "coachMonthly": 50
   },
   "openDay": "Primer sábado de cada mes (fecha por confirmar)",
   "teamPhoto": {

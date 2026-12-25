@@ -928,52 +928,6 @@ a.stat:hover .stat-link {
 .cost-price .small {
   font-family: var(--font-body);
 }
-/* "Lo mínimo para empezar": pictograms with HTML labels (legible on phones) */
-.kit-icons {
-  list-style: none;
-  padding: 0;
-  margin: 2rem 0;
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.kit-icons li {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0.9rem 0.6rem;
-  text-align: center;
-}
-.kit-icons img {
-  display: block;
-  width: 100%;
-  max-width: 120px;
-  height: auto;
-  margin: 0 auto 0.5rem;
-}
-.kit-icons small {
-  display: block;
-  margin-top: 0.2rem;
-}
-.kit-icons--pair {
-  margin-top: 1.25rem;
-}
-.kit-icons span {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-@media (min-width: 760px) {
-  .kit-icons {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .kit-icons--pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 50%;
-  }
-}
 /* "Lo ideal...": budget / recommended / best model per gear item */
 .gear-options {
   list-style: none;
@@ -1000,6 +954,33 @@ a.stat:hover .stat-link {
   padding: 0.35rem;
   background: var(--photo-tile);
   border-radius: calc(var(--radius) / 2);
+}
+.gear-photos {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 0.5rem;
+}
+.gear-credit {
+  font-size: 0.75rem;
+}
+/* "Lo mínimo para empezar": footwear options with wider photos */
+.gear-pick {
+  margin-top: 2rem;
+}
+.gear-pick h3 {
+  margin-bottom: 0.4rem;
+}
+.gear-options--wide .gear-option {
+  flex-wrap: wrap;
+}
+.gear-options--wide .gear-photo {
+  width: 128px;
+  height: 96px;
+}
+@media (min-width: 760px) {
+  .gear-options--wide .gear-option {
+    flex-wrap: nowrap;
+  }
 }
 .gear-note {
   margin-top: 1.25rem;
@@ -1539,4 +1520,118 @@ address {
   .hero {
     background: url('../video/hero-poster.jpg') center / cover no-repeat, var(--bg);
   }
+}
+
+/* "Empieza" page: per-section and overall cost totals */
+.cost-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 2rem 0 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+}
+.cost-total-label {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cost-total strong {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.cost-total .small {
+  flex-basis: 100%;
+}
+.cost-summary {
+  margin-top: 2rem;
+}
+.cost-summary dl {
+  margin: 1rem 0;
+}
+.cost-summary dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.cost-summary dt {
+  color: var(--muted);
+}
+.cost-summary dd {
+  margin: 0;
+  font-weight: 700;
+}
+.cost-summary .cost-summary-total {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.cost-summary .cost-summary-total dd {
+  white-space: nowrap;
+}
+.cost-summary .cost-summary-total:last-child {
+  border-bottom: 0;
+}
+.cost-summary .cost-summary-total dt .small {
+  display: block;
+  font-family: var(--font-body);
+}
+.cost-summary .cost-summary-total dt,
+.cost-summary .cost-summary-total dd {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text);
+  font-weight: 400;
+}
+
+/* "Empieza" page: "Lo que usan los experimentados" kit bag */
+.bag-list {
+  margin: 1rem 0 0;
+  padding-left: 1.1rem;
+}
+.bag-list li + li {
+  margin-top: 0.4rem;
+}
+
+/* "Lo mínimo para empezar": example outfits */
+.outfit-photos {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 30rem;
+}
+.outfit-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 0.4rem;
+}
+.outfit-photos--gym {
+  max-width: none;
+}
+@media (min-width: 760px) {
+  .outfit-photos--gym {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.cost-note {
+  margin: 2rem 0 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
 }

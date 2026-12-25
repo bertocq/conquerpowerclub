@@ -16,6 +16,7 @@ module CheckData
 
   FILES = %w[site athletes events results locations shop sponsors gear].freeze
   GEAR_TIERS = %w[budget recommended best].freeze
+  GEAR_SECTIONS = %w[minimo material competir].freeze
 
   # IPF weight classes. -53 (M) and -43 (F) are only for sub-juniors and juniors.
   WEIGHT_CLASSES = {
@@ -136,8 +137,9 @@ module CheckData
       errors << 'site.json: "basePath" must be the URL path where the site is served, starting and ending with "/" (e.g. "/conquerpowerclub/" or "/")'
     end
     pricing = site['pricing']
-    unless pricing.is_a?(Hash) && %w[kitMin kitMax aepLicence firstCompAep3].all? { |k| pricing[k].is_a?(Numeric) }
-      errors << 'site.json: "pricing" needs numeric kitMin, kitMax, aepLicence and firstCompAep3'
+    pricing_keys = %w[kitMin kitMax aepLicence firstCompAep3 gymMonthlyMin gymMonthlyMax coachMonthly]
+    unless pricing.is_a?(Hash) && pricing_keys.all? { |k| pricing[k].is_a?(Numeric) }
+      errors << "site.json: \"pricing\" needs numeric #{pricing_keys.join(', ')}"
     end
   end
 
@@ -300,7 +302,7 @@ module CheckData
     end
   end
 
-  # gear.json: recommended training gear on the "Empieza" page, with EUR prices checked on the store pages.
+  # gear.json: gear on the "Empieza" page, with EUR prices checked on the store pages.
   def check_gear(obj, errors)
     unless obj.is_a?(Hash) && obj['items'].is_a?(Array)
       return errors << 'gear.json: must be an object with an "items" array'
@@ -317,24 +319,31 @@ module CheckData
       %w[name what].each do |k|
         errors << "gear.json: #{tag}: \"#{k}\" must be a non-empty string" unless item[k].is_a?(String) && !item[k].strip.empty?
       end
-      next errors << "gear.json: #{tag}: \"options\" must be a non-empty array" unless item['options'].is_a?(Array) && !item['options'].empty?
+      errors << "gear.json: #{tag}: \"section\" must be one of #{GEAR_SECTIONS.join(', ')}" unless GEAR_SECTIONS.include?(item['section'])
+      next errors << "gear.json: #{tag}: \"options\" must be an array (empty = no product suggestions)" unless item['options'].is_a?(Array)
 
       item['options'].each_with_index do |o, i|
         otag = "#{tag} options[#{i}]"
-        errors << "gear.json: #{otag}: \"tier\" must be one of #{GEAR_TIERS.join(', ')}" unless GEAR_TIERS.include?(o['tier'])
-        %w[store model].each do |k|
-          errors << "gear.json: #{otag}: \"#{k}\" must be a non-empty string" unless o[k].is_a?(String) && !o[k].strip.empty?
-        end
-        errors << "gear.json: #{otag}: \"price\" must be a positive number or null" unless o['price'].nil? || (o['price'].is_a?(Numeric) && o['price'].positive?)
-        errors << "gear.json: #{otag}: \"url\" must start with https://" unless o['url'].is_a?(String) && o['url'].start_with?('https://')
-        errors << "gear.json: #{otag}: \"ipfApproved\" must be true or false" unless bool?(o['ipfApproved'])
-        ph = o['photo']
-        next if ph.nil?
+        errors << "gear.json: #{otag}: \"tier\" must be omitted or one of #{GEAR_TIERS.join(', ')}" unless o['tier'].nil? || GEAR_TIERS.include?(o['tier'])
+        errors << "gear.json: #{otag}: \"model\" must be a non-empty string" unless o['model'].is_a?(String) && !o['model'].strip.empty?
+        errors << "gear.json: #{otag}: \"store\" must be omitted or a non-empty string" unless o['store'].nil? || (o['store'].is_a?(String) && !o['store'].strip.empty?)
+        errors << "gear.json: #{otag}: \"price\" must be a number >= 0 or null" unless o['price'].nil? || (o['price'].is_a?(Numeric) && o['price'] >= 0)
+        errors << "gear.json: #{otag}: \"url\" must be omitted or start with https://" unless o['url'].nil? || (o['url'].is_a?(String) && o['url'].start_with?('https://'))
+        errors << "gear.json: #{otag}: \"ipfApproved\" must be omitted, true or false" unless o['ipfApproved'].nil? || bool?(o['ipfApproved'])
+        next if o['photos'].nil?
+        next errors << "gear.json: #{otag}: \"photos\" must be omitted or an array" unless o['photos'].is_a?(Array)
 
-        if ph.is_a?(Hash) && ph['file'].is_a?(String) && ph['alt'].is_a?(String) && !ph['alt'].strip.empty?
-          check_image('gear.json', otag, ph['file'], errors)
-        else
-          errors << "gear.json: #{otag}: \"photo\" must be omitted or {file, alt} with a non-empty alt"
+        o['photos'].each_with_index do |ph, j|
+          ptag = "#{otag} photos[#{j}]"
+          unless ph.is_a?(Hash) && ph['file'].is_a?(String) && ph['alt'].is_a?(String) && !ph['alt'].strip.empty?
+            next errors << "gear.json: #{ptag}: must be {file, alt, credit (optional)} with a non-empty alt"
+          end
+
+          check_image('gear.json', ptag, ph['file'], errors)
+          cr = ph['credit']
+          next if cr.nil? || (cr.is_a?(Hash) && %w[author license url].all? { |k| cr[k].is_a?(String) && !cr[k].strip.empty? } && cr['url'].start_with?('https://'))
+
+          errors << "gear.json: #{ptag}: \"credit\" must be omitted or {author, license, url (https)}"
         end
       end
     end

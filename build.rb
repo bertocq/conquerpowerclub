@@ -334,6 +334,41 @@ class View
   def eur(v) = "#{number(v)} €"
   # Rounded shelf price in euros for gear recommendations, e.g. "~71 €".
   def approx_price(v) = "~#{eur(v.round)}"
+  # Price of a gear.json option: "0 €" for what you already have, otherwise rounded ("~61 €").
+  # Prices under 10 € keep one decimal ("~7,5 €"); the rest are rounded ("~71 €").
+  def gear_price(v)
+    return eur(0) if v.zero?
+
+    v < 10 ? "~#{eur(v.round(1))}" : approx_price(v)
+  end
+  # gear.json items shown in one section of the "Empieza" page ("minimo", "material" or "competir").
+  def gear_items(section) = site.gear['items'].select { |it| it['section'] == section }
+
+  # One-off cost of a gear item for the totals: [once, cheapest, dearest] option price, nil when none has a price.
+  def gear_cost(item)
+    prices = item['options'].filter_map { |o| o['price'] }
+    prices.empty? ? nil : ['once', prices.min.round, prices.max.round]
+  end
+
+  # Cost totals on the "Empieza" page. Each cost is [period, min, max]; periods are summed separately because
+  # monthly fees, one-off purchases and yearly fees can't be added together. E.g. "95–100 €/mes + ~162 € una vez".
+  COST_PERIODS = { 'month' => '/mes', 'once' => ' una vez', 'year' => '/año', 'comp' => ' por competición' }.freeze
+  def cost_total(costs) = cost_parts(costs).join(' + ')
+
+  def cost_parts(costs) = cost_amounts(costs).map { |period, amount| "#{amount}#{COST_PERIODS[period]}" }
+
+  # Ordered [[period, "35–40 €"], ...] with the costs of each period summed (one-off amounts get a "~").
+  def cost_amounts(costs)
+    COST_PERIODS.keys.filter_map do |period|
+      cs = costs.select { |c| c[0] == period }
+      next if cs.empty?
+
+      lo = cs.sum { |c| c[1] }
+      hi = cs.sum { |c| c[2] }
+      amount = lo == hi ? eur(lo) : "#{number(lo)}–#{eur(hi)}"
+      [period, "#{period == 'once' ? '~' : ''}#{amount}"]
+    end
+  end
 
   def date(iso)
     return 'Fecha por confirmar' unless iso

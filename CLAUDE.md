@@ -38,6 +38,10 @@ The image tag in `dev` is the single place the Ruby version is set. Code must wo
 After every change: run the check and the build, then review `git diff docs/` before committing. `docs/` is
 committed output: commit it together with the source change.
 
+## Copy tone
+
+- Site copy speaks positively: talk about progress, technique and enjoyment, not risk, injuries or problems.
+
 ## Layout
 
 - `build.rb`: data model (`Site`: bests, medals, records, groups, stats), view helpers (`View`) and the page list.
@@ -54,7 +58,7 @@ committed output: commit it together with the source change.
   `ig.me/m/<handle>`), gymInstagramHandle, basePath (URL path the site is served from, used only by `404.html`:
   `"/conquerpowerclub/"` on GitHub Pages; change to `"/"` if a custom domain serves the site at the root), gymWebsite,
   whatsappNumber (digits, e.g. `"34600000000"`, or `null` to hide every WhatsApp button), email (`null` hides it;
-  shown in the footer when set), federation, pricing (kitMin, kitMax, aepLicence, firstCompAep3), openDay,
+  shown in the footer when set), federation, pricing (kitMin, kitMax, aepLicence, firstCompAep3, gymMonthlyMin, gymMonthlyMax, coachMonthly: example figures summed by `cost_total` into the "Empieza" per-section and overall totals), openDay,
   teamPhoto (`{file, alt, eventId}` or null: group photo on the club page), pagePhotos (`{atletas|club|empieza|eventos:
   {file, alt, eventId}}`: photo under that page's header, or for `club` in its "Cómo hacerte del club" section; same `_photo_figure` partial and credit as teamPhoto).
 - `athletes.json`: `{id, name, sex: "M"|"F", startYear, endYear (null = active), openpowerlifting, listed, profile,
@@ -72,13 +76,18 @@ committed output: commit it together with the source change.
   (there is no equipment field; the club competes in classic). The athletes page shows each athlete's best GL.
 - `locations.json` (gyms, `hq: true` for the seat), `shop.json` (`status: "on-sale"|"past"`; current items are
   placeholders), `sponsors.json` (`tiers`, `sponsors` with `visible`).
-- `gear.json`: training gear on the "Empieza" page (`#material`): `{checkedOn: "YYYY-MM-DD", ipfApprovedList: {name, url} (linked from the price note), items: [{id, name,
-  what, options: [{tier: "budget"|"recommended"|"best" (shown as Económico / Recomendado / El mejor), store (brand),
-  model (Spanish product name, no English), price (EUR number or null), url, ipfApproved, photo: {file, alt} (optional)}]}]}`. For now only the Strength Shop ("budget") options are listed.
-  Photos are product packshots under `assets/img/empieza/material/` (square tile, max 600 px, metadata stripped).
-  Only list EUR prices seen on the store's own product page, and set
-  `ipfApproved` from the IPF Approved List; update `checkedOn` whenever prices are rechecked (the page prints its
-  month and year).
+- `gear.json`: gear on the "Empieza" page: `{checkedOn: "YYYY-MM-DD", ipfApprovedList: {name, url} (linked from the
+  price note), items: [{id, section: "minimo"|"material"|"competir" (#minimo footwear, #material cards, #competir
+  "Material para competir" cards), name, what, options: [{model (Spanish product name, no English), price (EUR number,
+  0 = what you already have, or null), and optional tier: "budget"|"recommended"|"best" (shown as Económico /
+  Recomendado / El mejor), store, url (plain, no tracking parameters; omitted = no link), ipfApproved (true prints
+  "homologado IPF"), photos: [{file, alt, credit: {author, license, url} (shown for CC BY/BY-SA photos)}]}]}]}`.
+  `options` may be empty (explanation only). Section totals read option prices from here (`gear_cost`: one-off,
+  cheapest to dearest option; `#material` counts only the cheapest); items with no price are left out of the totals.
+  Packshots live under `assets/img/empieza/material/` or `minimo/` (max 600 px, metadata stripped). Store prices are
+  the EUR prices seen on the store's own product page (the `#minimo` deadlift shoes are an approximate figure);
+  set `ipfApproved` from the IPF Approved List; update `checkedOn` whenever prices are rechecked (the page prints
+  its month and year).
 - Image paths in data are relative to `assets/img/` (e.g. `"shop/x.svg"`, `"athletes/<id>-1.jpg"`).
 
 ## Common tasks

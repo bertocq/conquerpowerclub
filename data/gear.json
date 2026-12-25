@@ -6,55 +6,172 @@
   },
   "items": [
     {
-      "id": "cinturon",
-      "name": "Cinturón lumbar",
-      "what": "Un cinturón ancho y rígido (10 mm de grosor es lo habitual). No te sujeta la espalda por sí solo: coges aire, empujas el abdomen contra el cinturón y esa presión dentro del abdomen estabiliza el tronco. Se usa en las series pesadas de sentadilla y peso muerto.",
+      "id": "calzado",
+      "section": "minimo",
+      "name": "Calzado de suela plana",
+      "what": "Valen las zapatillas de suela plana que ya tengas, tipo Vans o Converse. Si quieres algo específico, unas zapatillas básicas de peso muerto cuestan unos 40 €. Con una suela plana y firme apoyas todo el pie en el suelo y empujas mejor.",
       "options": [
         {
-          "tier": "budget",
+          "model": "Zapatillas que ya tengas, de suela plana",
+          "price": 0,
+          "photos": [
+            {
+              "file": "empieza/minimo/zapatillas-lona-converse.jpg",
+              "alt": "Zapatillas de lona rojas de suela plana, tipo Converse",
+              "credit": {
+                "author": "Rachmaninoff",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Converse_All_Star_low_top_red.jpg"
+              }
+            },
+            {
+              "file": "empieza/minimo/zapatillas-lona-vans.jpg",
+              "alt": "Zapatillas de lona negras de suela plana, tipo Vans",
+              "credit": {
+                "author": "Mediatrotter",
+                "license": "CC BY-SA 4.0",
+                "url": "https://commons.wikimedia.org/wiki/File:Vans_Authentic_schwarz.jpg"
+              }
+            }
+          ]
+        },
+        {
+          "model": "Zapatillas básicas de peso muerto",
+          "price": 40,
+          "photos": [
+            {
+              "file": "empieza/minimo/zapatillas-peso-muerto.jpg",
+              "alt": "Zapatillas rojas de peso muerto con suela muy fina y cierre de velcro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cinturon",
+      "section": "material",
+      "name": "Cinturón lumbar",
+      "what": "Un cinturón ancho y rígido de 10 mm. Coges aire, empujas el abdomen contra él y el tronco queda firme en las series pesadas de sentadilla y peso muerto. Con hebilla de palanca se abrocha en un segundo.",
+      "options": [
+        {
+          "tier": "recommended",
           "store": "Strength Shop",
-          "model": "Cinturón de púa simple 10 mm",
-          "price": 71.12,
-          "url": "https://strengthshop.eu/en-es/products/single-prong-belt-10mm-black-ipf-approved",
+          "model": "Cinturón de palanca 10 mm",
+          "price": 90,
+          "url": "https://strengthshop.eu/en-es/products/10mm-lever-belt-dreikampfguertel-kdk-powerlifterguertel-10-mm-dick-10-16-cm-breit-schwarz-mit-klappschnalle",
           "ipfApproved": true,
-          "photo": {
-            "file": "empieza/material/cinturon-strengthshop.jpg",
-            "alt": "Cinturón lumbar negro de 10 mm con hebilla de púa"
-          }
+          "photos": [
+            {
+              "file": "empieza/material/cinturon-palanca-strengthshop.jpg",
+              "alt": "Cinturón lumbar negro con hebilla de palanca"
+            }
+          ]
         }
       ]
     },
     {
       "id": "rodilleras",
+      "section": "material",
       "name": "Rodilleras",
-      "what": "Mangas de neopreno que dan calor, compresión y sujeción a la rodilla en la sentadilla. En la IPF clásica se permiten rodilleras de neopreno de hasta 7 mm de grosor y 30 cm de largo. Se venden por pares.",
+      "what": "Mangas de neopreno que comprimen y sujetan la rodilla en la sentadilla. En la IPF clásica se permiten de hasta 7 mm de grosor y 30 cm de largo.",
       "options": [
         {
-          "tier": "budget",
+          "tier": "recommended",
           "store": "Strength Shop",
           "model": "Rodilleras de neopreno 7 mm (par)",
           "price": 61.0,
           "url": "https://strengthshop.eu/en-es/products/7mm-neoprene-black-knee-sleeve",
           "ipfApproved": true,
-          "photo": {
-            "file": "empieza/material/rodilleras-strengthshop.jpg",
-            "alt": "Par de rodilleras negras de neopreno de 7 mm"
-          }
+          "photos": [
+            {
+              "file": "empieza/material/rodilleras-strengthshop.jpg",
+              "alt": "Par de rodilleras negras de neopreno de 7 mm"
+            }
+          ]
         }
       ]
     },
     {
       "id": "munequeras",
+      "section": "material",
       "name": "Muñequeras",
       "what": "Vendas que se enrollan en la muñeca para que no se doble hacia atrás bajo el peso de la barra, sobre todo en press banca y también en sentadilla. Para empezar bastan unas de rigidez media.",
       "options": [
         {
-          "tier": "budget",
+          "tier": "recommended",
           "store": "Strength Shop",
           "model": "Muñequeras de rigidez media 60 cm (par)",
           "price": 30.49,
           "url": "https://strengthshop.eu/en-es/products/medium-wrist-wraps-handgelenkbandagen-black",
-          "ipfApproved": true
+          "ipfApproved": true,
+          "photos": [
+            {
+              "file": "empieza/material/munequeras-strengthshop.jpg",
+              "alt": "Par de muñequeras negras enrolladas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magnesio",
+      "section": "material",
+      "name": "Magnesio líquido",
+      "what": "Solo lo necesitas cuando, en el peso muerto, la barra empieza a pesar más de lo que tus manos sujetan con comodidad. Te lo extiendes por las manos, se seca en segundos y deja un agarre seco y firme.",
+      "options": [
+        {
+          "store": "Decathlon",
+          "model": "Magnesio líquido de escalada",
+          "price": 7.5,
+          "url": "https://www.decathlon.es/es/p/magnesio-liquido-de-escalada-v2/338080/m8734478",
+          "ipfApproved": false,
+          "photos": [
+            {
+              "file": "empieza/material/magnesio-liquido-decathlon.jpg",
+              "alt": "Bote blanco y azul de magnesio líquido de 125 ml"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "singlet",
+      "section": "competir",
+      "name": "Singlet",
+      "what": "El maillot de una pieza con el que se compite: es obligatorio en la tarima.",
+      "options": [
+        {
+          "store": "Strength Shop",
+          "model": "Singlet negro unisex",
+          "price": 71,
+          "url": "https://strengthshop.eu/en-es/products/black-singlet-unisex-ipf-approved",
+          "ipfApproved": true,
+          "photos": [
+            {
+              "file": "empieza/material/singlet-strengthshop.jpg",
+              "alt": "Singlet negro de una pieza"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medias",
+      "section": "competir",
+      "name": "Medias de peso muerto",
+      "what": "Calcetines altos que cubren la espinilla, obligatorios en el peso muerto: la barra sube pegada a las piernas y así se desliza mejor. Valen unos calcetines deportivos altos.",
+      "options": [
+        {
+          "store": "Strength Shop",
+          "model": "Medias de peso muerto",
+          "price": 15,
+          "url": "https://strengthshop.eu/en-es/products/deadlift-weightlifting-socks-kreuzheber-gewichtheberstruempfe",
+          "photos": [
+            {
+              "file": "empieza/material/medias-peso-muerto-strengthshop.jpg",
+              "alt": "Par de calcetines altos negros hasta la rodilla"
+            }
+          ]
         }
       ]
     }
