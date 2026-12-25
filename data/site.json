@@ -53,7 +53,8 @@
     "empieza": {
       "file": "club/gimnasio-peso-muerto-01.jpg",
       "alt": "Un atleta hace peso muerto en la plataforma del gimnasio, bajo el cartel luminoso de Conquer Fitclub",
-      "eventId": null
+      "eventId": null,
+      "credit": "soypowercampi"
     },
     "eventos": {
       "file": "club/leon-2025-01.jpg",

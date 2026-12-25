@@ -91,6 +91,9 @@
 <%- if item['options'].any? -%>
 <%= partial('gear_options', options: item['options']) -%>
 <%- end -%>
+<%- if item['id'] == 'singlet' -%>
+            <p class="small muted gear-note">Muy pronto, el singlet del club con nuestro logo: lo tendrás <a href="<%= h u('tienda.html') %>">en la tienda, bajo pedido</a>.</p>
+<%- end -%>
           </li>
 <%- end -%>
         </ul>
@@ -108,6 +111,7 @@
           <li class="card"><p class="cost-price"><%= h eur(p['aepLicence']) %><span class="muted small"> al año</span></p><h3>Licencia <%= h fed['short'] %></h3><p class="muted">Para competir tienes que estar federado en la <%= h fed['short'] %>. La licencia es anual y se tramita a través del club: escríbenos y te explicamos los pasos.</p></li>
           <li class="card"><p class="cost-price">~<%= h eur(p['firstCompAep3']) %></p><h3>Inscripción a un AEP-3</h3><p class="muted">Cada competición tiene su inscripción. La de un AEP-3, el nivel de iniciación, ronda los <%= h eur(p['firstCompAep3']) %>.</p></li>
         </ul>
+<%- if gear['competir'].any? -%>
         <h3 class="section-sub">Material para competir</h3>
         <ul class="grid">
 <%- gear['competir'].each do |item| -%>
@@ -123,6 +127,7 @@
           </li>
 <%- end -%>
         </ul>
+<%- end -%>
         <div class="prose section-sub">
           <h3>Por qué empezar por un AEP-3</h3>
           <p>Son campeonatos de iniciación: no piden marcas mínimas, así que compites con los pesos que mueves hoy, y el ambiente es muy cercano. Es la mejor forma de vivir tu primera competición (pesaje, intentos y jueces) sin presión. <a href="<%= h glossary_url('glosario-niveles') %>">Los niveles AEP-3, AEP-2 y AEP-1, en el glosario</a>.</p>

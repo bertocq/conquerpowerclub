@@ -136,7 +136,7 @@
     },
     {
       "id": "singlet",
-      "section": "competir",
+      "section": "material",
       "name": "Singlet",
       "what": "El maillot de una pieza con el que se compite: es obligatorio en la tarima.",
       "options": [
@@ -157,7 +157,7 @@
     },
     {
       "id": "medias",
-      "section": "competir",
+      "section": "material",
       "name": "Medias de peso muerto",
       "what": "Calcetines altos que cubren la espinilla, obligatorios en el peso muerto: la barra sube pegada a las piernas y así se desliza mejor. Valen unos calcetines deportivos altos.",
       "options": [
