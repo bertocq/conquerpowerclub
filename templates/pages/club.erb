@@ -15,6 +15,9 @@
 <%- if st[:competitions] > 0 -%>
         <p>Hasta hoy hemos estado en <%= st[:competitions] %> competiciones<% if st[:organised] > 0 %> y hemos organizado <%= st[:organised] == 1 ? 'nuestro primer campeonato' : "#{st[:organised]} campeonatos" %><% end %>. Pero lo que nos define no son los kilos: es el ambiente de equipo, animar a cada compañero en su intento y celebrar cada récord personal como propio.</p>
 <%- end -%>
+<%- if (community_photo = config.dig('pagePhotos', 'comunidad')) -%>
+<%= partial('photo_figure', photo: community_photo, cls: 'team-photo--crowd') %>
+<%- end -%>
 <%- if team_photo -%>
 <%= partial('photo_figure', photo: team_photo) %>
 <%- end -%>

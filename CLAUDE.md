@@ -59,8 +59,9 @@ committed output: commit it together with the source change.
   `"/conquerpowerclub/"` on GitHub Pages; change to `"/"` if a custom domain serves the site at the root), gymWebsite,
   whatsappNumber (digits, e.g. `"34600000000"`, or `null` to hide every WhatsApp button), email (`null` hides it;
   shown in the footer when set), federation, pricing (kitMin, kitMax, aepLicence, firstCompAep3, gymMonthlyMin, gymMonthlyMax, coachMonthly: example figures summed by `cost_total` into the "Empieza" per-section and overall totals), openDay,
-  teamPhoto (`{file, alt, eventId}` or null: group photo on the club page), pagePhotos (`{atletas|club|empieza|eventos:
-  {file, alt, eventId}}`: photo under that page's header, or for `club` in its "Cómo hacerte del club" section; same `_photo_figure` partial and credit as teamPhoto).
+  teamPhoto (`{file, alt, eventId}` or null: group photo on the club page), pagePhotos (`{atletas|club|comunidad|empieza|eventos:
+  {file, alt, eventId}}`: photo under that page's header, or for `club` in its "Cómo hacerte del club" section and for
+  `comunidad` in the club page's history section (after the team-spirit paragraph); same `_photo_figure` partial and credit as teamPhoto).
 - `athletes.json`: `{id, name, sex: "M"|"F", startYear, endYear (null = active), openpowerlifting, listed, profile,
   instagram (handle only, or null), bio (text, blank line = new paragraph, or null), photos: [{file, alt}]}`.
 - `events.json`: `{id, name, date: "YYYY-MM-DD", city, region, level, organisedByClub, resultsUrl, notes}`. Any event

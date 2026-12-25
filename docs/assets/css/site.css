@@ -1227,6 +1227,10 @@ a.stat:hover .stat-link {
     margin: 0;
   }
 }
+/* Club page crowd photo: portrait original, keep the cheering faces in the crop. */
+.team-photo--crowd img {
+  object-position: center 15%;
+}
 .team-photo figcaption {
   margin-top: 0.6rem;
   font-weight: 400;

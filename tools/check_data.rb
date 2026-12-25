@@ -175,8 +175,8 @@ module CheckData
     return errors << 'site.json: "pagePhotos" must be null or an object' unless pp.is_a?(Hash)
 
     pp.each do |page, ph|
-      unless %w[atletas club empieza eventos].include?(page)
-        errors << "site.json: \"pagePhotos\": unknown page \"#{page}\" (use atletas, club, empieza or eventos)"
+      unless %w[atletas club comunidad empieza eventos].include?(page)
+        errors << "site.json: \"pagePhotos\": unknown page \"#{page}\" (use atletas, club, comunidad, empieza or eventos)"
         next
       end
       next errors << "site.json: \"pagePhotos\".#{page} must be {file, alt, eventId}" unless ph.is_a?(Hash)
