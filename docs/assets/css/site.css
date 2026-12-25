@@ -189,11 +189,27 @@ p {
 }
 .logo {
   display: inline-flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
   text-decoration: none;
   color: var(--text);
   line-height: 1;
   margin: 0;
+}
+.logo-text {
+  display: inline-flex;
+  flex-direction: column;
+}
+.logo-img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+}
+.logo-img--lg {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
 }
 .logo-mark {
   font-family: var(--font-display);

@@ -110,6 +110,7 @@ the athlete entirely. Rebuild: `build.rb` wipes `docs/` first, so the old page i
   Anton (display), Barlow Condensed (nav, buttons, labels), Barlow (body). Never load fonts or any other asset from
   third-party servers (Google Fonts, CDNs): the site makes no external requests, so it needs no cookie/consent banner.
 
-## TODO
+## Brand
 
-- Replace text logo with official club logo files once provided by the club.
+- Club logo (crowned skull, "Power Club Conquer"): `assets/img/brand/` (`logo-160.jpg` header, `logo-480.jpg`
+  footer, `favicon-48.png`, `apple-touch-icon.png`), generated from the official square JPG kept outside the repo.
