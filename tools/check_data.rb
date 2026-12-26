@@ -350,11 +350,10 @@ module CheckData
   end
 
   def check_sponsors(obj, errors)
-    unless obj.is_a?(Hash) && obj['sponsors'].is_a?(Array) && obj['tiers'].is_a?(Array)
-      return errors << 'sponsors.json: must be an object with "tiers" and "sponsors" arrays'
+    unless obj.is_a?(Hash) && obj['sponsors'].is_a?(Array)
+      return errors << 'sponsors.json: must be an object with a "sponsors" array'
     end
 
-    check_unique_ids('sponsors.json (tiers)', obj['tiers'], errors)
     check_unique_ids('sponsors.json (sponsors)', obj['sponsors'], errors)
     obj['sponsors'].each do |s|
       check_image('sponsors.json', "\"#{s['id']}\"", s['logo'], errors)

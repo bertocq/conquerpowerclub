@@ -24,10 +24,6 @@
   --accent: var(--white);
   --accent-ink: var(--bg);
   --accent-hover: var(--chrome);
-  /* Sponsor tiers (monochrome steps, labelled in text) */
-  --tier-1: var(--grey);
-  --tier-2: var(--muted);
-  --tier-3: var(--white);
   /* Gear product photo tile: light neutral so store packshots on white sit cleanly */
   --photo-tile: #f4f4f5;
   /* Sponsor logo tile: pure black so logos supplied on black blend in */
@@ -1365,36 +1361,6 @@ figcaption {
 .sponsor .info h3 {
   margin-bottom: 0.2rem;
 }
-.tiers {
-  list-style: none;
-  padding: 0;
-  margin: 2rem 0;
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-}
-.tier {
-  border-top: 4px solid var(--border);
-}
-.tier--bronce {
-  border-top-color: var(--tier-1);
-}
-.tier--plata {
-  border-top-color: var(--tier-2);
-}
-.tier--oro {
-  border-top-color: var(--tier-3);
-}
-.tier .price {
-  color: var(--text);
-  font-size: 1.6rem;
-}
-.tier ul {
-  padding-left: 1.1rem;
-  margin: 0;
-  color: var(--muted);
-}
-
 /* ---------- Club & Empieza ---------- */
 .gym-name {
   margin-top: 0.75rem;

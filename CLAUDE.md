@@ -77,7 +77,7 @@ committed output: commit it together with the source change.
   IPF GL points (`Site#gl_points`) are computed from SBD `total` + `bodyweight` with the **classic** coefficients
   (there is no equipment field; the club competes in classic). The athletes page shows each athlete's best GL.
 - `locations.json` (gyms, `hq: true` for the seat), `shop.json` (`status: "on-sale"|"past"`; current items are
-  placeholders), `sponsors.json` (`tiers`, `sponsors` with `visible`).
+  placeholders), `sponsors.json` (`sponsors` with `visible`).
 - `gear.json`: gear on the "Empieza" page: `{checkedOn: "YYYY-MM-DD", ipfApprovedList: {name, url} (linked from the
   price note), items: [{id, section: "minimo"|"material"|"competir" (#minimo footwear, #material cards, #competir
   "Material para competir" cards), name, what, options: [{model (Spanish product name, no English), price (EUR number,

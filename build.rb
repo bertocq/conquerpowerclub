@@ -35,7 +35,7 @@ class Site
   GL_COEFFICIENTS = { 'M' => [1199.72839, 1025.18162, 0.00921], 'F' => [610.32796, 1045.59282, 0.03048] }.freeze
 
   attr_reader :config, :draft, :today, :all_athletes, :athletes, :events, :results,
-              :locations, :shop, :sponsor_tiers, :sponsors, :gear
+              :locations, :shop, :sponsors, :gear
 
   def initialize(data, draft:, today:)
     @draft = draft
@@ -52,7 +52,6 @@ class Site
                               .map { |r| r.merge('trophies' => Array(r['trophies'])) }
     @locations = data['locations'].sort_by { |l| l['hq'] ? 0 : 1 }
     @shop = data['shop']
-    @sponsor_tiers = data['sponsors']['tiers']
     @sponsors = data['sponsors']['sponsors'].select { |s| s['visible'] }
     @gear = data['gear']
   end
