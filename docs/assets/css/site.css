@@ -928,7 +928,7 @@ a.stat:hover .stat-link {
 .cost-price .small {
   font-family: var(--font-body);
 }
-/* "Lo ideal...": budget / recommended / best model per gear item */
+/* Gear options on the "Empieza" page */
 .gear-options {
   list-style: none;
   padding: 0;

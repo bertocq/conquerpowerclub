@@ -58,7 +58,7 @@ committed output: commit it together with the source change.
   `ig.me/m/<handle>`), gymInstagramHandle, basePath (URL path the site is served from, used only by `404.html`:
   `"/conquerpowerclub/"` on GitHub Pages; change to `"/"` if a custom domain serves the site at the root), gymWebsite,
   whatsappNumber (digits, e.g. `"34600000000"`, or `null` to hide every WhatsApp button), email (`null` hides it;
-  shown in the footer when set), federation, pricing (kitMin, kitMax, aepLicence, firstCompAep3, gymMonthlyMin, gymMonthlyMax, coachMonthly: example figures summed by `cost_total` into the "Empieza" per-section and overall totals), openDay,
+  shown in the footer when set), federation, pricing (aepLicence, firstCompAep3, gymMonthlyMin, gymMonthlyMax, coachMonthly: example figures summed by `cost_total` into the "Empieza" per-section and overall totals), openDay,
   teamPhoto (`{file, alt, eventId}` or null: group photo on the club page), pagePhotos (`{atletas|club|comunidad|empieza|eventos:
   {file, alt, eventId}}`: photo under that page's header, or for `club` in its "Cómo hacerte del club" section and for
   `comunidad` in the club page's history section (after the team-spirit paragraph); same `_photo_figure` partial and credit as teamPhoto).
@@ -80,8 +80,8 @@ committed output: commit it together with the source change.
 - `gear.json`: gear on the "Empieza" page: `{checkedOn: "YYYY-MM-DD", ipfApprovedList: {name, url} (linked from the
   price note), items: [{id, section: "minimo"|"material"|"competir" (#minimo footwear, #material cards, #competir
   "Material para competir" cards), name, what, options: [{model (Spanish product name, no English), price (EUR number,
-  0 = what you already have, or null), and optional tier: "budget"|"recommended"|"best" (shown as Económico /
-  Recomendado / El mejor), store, url (plain, no tracking parameters; omitted = no link), ipfApproved (true prints
+  0 = what you already have, or null), and optional tier: "recommended" (shown as
+  Recomendado), store, url (plain, no tracking parameters; omitted = no link), ipfApproved (true prints
   "homologado IPF"), photos: [{file, alt, credit: {author, license, url} (shown for CC BY/BY-SA photos)}]}]}]}`.
   `options` may be empty (explanation only). Section totals read option prices from here (`gear_cost`: one-off,
   cheapest to dearest option; `#material` counts only the cheapest); items with no price are left out of the totals.

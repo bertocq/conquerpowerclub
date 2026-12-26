@@ -220,7 +220,7 @@ class View
   include ERB::Util
 
   MONTHS = %w[enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre].freeze
-  GEAR_TIER_LABEL = { 'budget' => 'Económico', 'recommended' => 'Recomendado', 'best' => 'El mejor' }.freeze
+  GEAR_TIER_LABEL = { 'recommended' => 'Recomendado' }.freeze
   NAV = [
     ['club', 'club.html', 'Club'],
     ['atletas', 'atletas.html', 'Atletas'],

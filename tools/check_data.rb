@@ -15,7 +15,7 @@ module CheckData
   IMG_DIR = File.join(ROOT, 'assets', 'img')
 
   FILES = %w[site athletes events results locations shop sponsors gear].freeze
-  GEAR_TIERS = %w[budget recommended best].freeze
+  GEAR_TIERS = %w[recommended].freeze
   GEAR_SECTIONS = %w[minimo material competir].freeze
 
   # IPF weight classes. -53 (M) and -43 (F) are only for sub-juniors and juniors.
@@ -137,7 +137,7 @@ module CheckData
       errors << 'site.json: "basePath" must be the URL path where the site is served, starting and ending with "/" (e.g. "/conquerpowerclub/" or "/")'
     end
     pricing = site['pricing']
-    pricing_keys = %w[kitMin kitMax aepLicence firstCompAep3 gymMonthlyMin gymMonthlyMax coachMonthly]
+    pricing_keys = %w[aepLicence firstCompAep3 gymMonthlyMin gymMonthlyMax coachMonthly]
     unless pricing.is_a?(Hash) && pricing_keys.all? { |k| pricing[k].is_a?(Numeric) }
       errors << "site.json: \"pricing\" needs numeric #{pricing_keys.join(', ')}"
     end

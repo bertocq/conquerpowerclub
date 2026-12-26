@@ -18,8 +18,6 @@
     "international": "IPF"
   },
   "pricing": {
-    "kitMin": 0,
-    "kitMax": 80,
     "aepLicence": 75,
     "firstCompAep3": 30,
     "gymMonthlyMin": 35,
