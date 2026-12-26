@@ -16,7 +16,8 @@ comments and this file are English.
   (GitHub Pages serves it at the missing URL, so it is rendered with absolute links from `site.json` `basePath`).
 - HTML-escape every data value in templates with `h(...)`. Only helper output that is already escaped
   (`athlete_link`, `medal_summary`, `medal_icon`, `partial`) is printed raw.
-- Research notes and raw research data live outside this repo; never copy them in.
+- Club organisation docs, research notes, reference PDFs and raw research data live in the private sibling repo
+  `../org`; never copy them into this public repo.
 
 ## Commands
 
